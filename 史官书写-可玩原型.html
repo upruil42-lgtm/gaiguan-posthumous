@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>史官书写 · 盖棺：一字千年</title>
+<style>
+:root{--bg:#f5f4f0;--card:#fffefb;--ink:#22201c;--muted:#6d695f;--line:#d9d5c9;--accent:#8c2f2f;--gold:#7a6338;--good:#3f6b52;--bad:#a33}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--card:#23231f;--ink:#ece9e0;--muted:#a8a396;--line:#3d3b35;--accent:#d47373;--gold:#c4a86a;--good:#7fb496;--bad:#e08a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 48px}
+h1,h2,h3{font-weight:500;margin:0}
+h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:25px;letter-spacing:2px}
+h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;margin-bottom:8px}
+h3{font-size:14px;color:var(--muted);margin-bottom:8px}
+.sub{color:var(--muted);font-size:13px;margin-top:6px;max-width:680px}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:22px 0}
+.res{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.res .lab{font-size:12px;color:var(--muted)}
+.res .val{font-size:22px;font-weight:500;line-height:1.2}
+.track{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.fill{height:100%;border-radius:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}}
+.screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.screen.active{display:block}
+.text{font-size:14px;margin:10px 0 16px}
+.note{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin:10px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:9px;cursor:pointer;font-family:inherit;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--bg)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt b{display:block;font-weight:500;font-size:14px}
+.opt span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.opt small{display:block;color:var(--gold);font-size:11px;margin-top:5px}
+button.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:14px;cursor:pointer;font-family:inherit}
+button.primary:hover{opacity:.88}
+aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;height:max-content}
+aside ol{margin:0;padding-left:20px;font-size:12px;color:var(--muted)}
+aside li{margin-bottom:8px}
+.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.ver{border:1px solid var(--line);border-radius:10px;padding:14px}
+.ver .k{font-size:12px;color:var(--muted)}
+.ver .n{font-family:"Songti SC",serif;font-size:20px;margin:4px 0}
+.ver .s{font-size:11px;color:var(--muted);line-height:1.6}
+.endname{font-family:"Songti SC",serif;font-size:28px;color:var(--accent);margin:8px 0}
+.rule{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>史官书写</h1>
+<div class="sub" id="premise"></div>
+</header>
+
+<div class="resources">
+<div class="res"><div class="lab">史馆可信度</div><div class="val" id="v-credibility">50</div><div class="track"><div class="fill" id="b-credibility" style="background:var(--good)"></div></div></div>
+<div class="res"><div class="lab">家族安危</div><div class="val" id="v-family">65</div><div class="track"><div class="fill" id="b-family" style="background:var(--good)"></div></div></div>
+<div class="res"><div class="lab">新君压力</div><div class="val" id="v-pressure">28</div><div class="track"><div class="fill" id="b-pressure" style="background:var(--bad)"></div></div></div>
+<div class="res"><div class="lab">真相留存</div><div class="val" id="v-truth">0</div><div class="track"><div class="fill" id="b-truth" style="background:var(--gold)"></div></div></div>
+<div class="res"><div class="lab">篇幅</div><div class="val" id="v-quota">0/10</div><div class="track"><div class="fill" id="b-quota" style="background:var(--gold)"></div></div></div>
+</div>
+
+<div class="layout">
+<main>
+<section class="screen active" id="s-intro">
+<h2>受命修史</h2>
+<div class="text" id="intro-text"></div>
+<div class="note" id="intro-note"></div>
+<button class="primary" id="btn-start">入史馆</button>
+</section>
+
+<section class="screen" id="s-entry">
+<h2 id="entry-title"></h2>
+<div class="text" id="entry-text"></div>
+<div class="note" id="entry-expect"></div>
+<div id="entry-options"></div>
+</section>
+
+<section class="screen" id="s-cp">
+<h2 id="cp-title"></h2>
+<div class="text" id="cp-text"></div>
+<div id="cp-options"></div>
+</section>
+
+<section class="screen" id="s-final">
+<h2 id="final-title"></h2>
+<div class="note" id="final-note"></div>
+<div id="final-options"></div>
+</section>
+
+<section class="screen" id="s-result">
+<h2>盖棺定论</h2>
+<div class="endname" id="result-name"></div>
+<div class="text" id="result-desc"></div>
+<div class="versions">
+<div class="ver"><div class="k">官修《实录》</div><div class="n" id="v-official"></div><div class="s" id="s-official"></div></div>
+<div class="ver"><div class="k">民间与邻国所记</div><div class="n" id="v-folk"></div><div class="s" id="s-folk"></div></div>
+<div class="ver"><div class="k">后世定论</div><div class="n" id="v-final"></div><div class="s" id="s-final"></div></div>
+</div>
+<div class="rule" id="result-rule"></div>
+<button class="primary" id="btn-restart" style="margin-top:16px">重修一部</button>
+</section>
+</main>
+
+<aside>
+<h3>史馆记事</h3>
+<ol id="log"></ol>
+</aside>
+</div>
+</div>
+
+<script>
+const DATA = {"version": "2.0", "title": "史官书写 · 结局阶段独立小游戏", "premise": "先帝驾崩，新君命你主修《实录》。案上是六条起居注，案下是你的家族与人头。你写下的每一个字，都将成为后世记住的那个人。", "base_scores": {"文": 2, "武": 1, "孝": 1, "惠": 2, "炀": 2, "穆": 0, "恭": 0, "献": 0, "昭": 0, "桓": 0, "庄": 0, "懿": 0, "厉": 0, "灵": 0, "哀": 0, "悼": 0}, "chronicle_rules": {"说明": "主循环中六条起居注由本局实际决策动态生成，不再截取最早六条日志。", "取样": "按在位年数分初政（1-5 年）、中期（6-15 年）、后期（16 年以上）三段，每段取两条；不足六条时按重要度从剩余记录补齐；仍不足则以「旧档残阙」占位。", "重要度": "谥分绝对值 ×2，恶谥字额外 +2，每个标记 +3，连锁事件 +2，并加少量随机扰动避免每局雷同。", "年表": "驾崩、史馆定稿与终局三处均可打开「一生起居注」，按年顺序列出全部决策、谥分、标记与「入选实录」标注，并附岁末派系结算记事。", "新君期望": "天命为恶谥时六条均期望隐去；含武、桓、庄时均期望直书；其余均期望曲笔，且每条给出与新君心意相符的缘由。", "flag_entries": [{"flag": "封禅", "title": "封禅大典", "truth_score": {"穆": 1, "炀": 1}, "text": "封禅勒石，礼官请全录仪注；沿途供亿与州县逋赋，另有一册账簿压在史馆案底。"}, {"flag": "求仙", "title": "求仙遣使", "truth_score": {"灵": 1}, "text": "遣方士入海求药，诏书在、船不返。起居郎只记「遣使」，未记所费几许。"}, {"flag": "大工程", "title": "大役兴作", "truth_score": {"炀": 1, "文": 1}, "text": "堤成而丁籍减。工部奏称万世之利，州县册上却添了三熟荒田。"}, {"flag": "藩镇", "title": "节镇擅命", "truth_score": {"厉": 1, "庄": 1}, "text": "节度使自署官吏，奏表仍称恭候圣裁。史馆该照录表文，还是照录实情？"}, {"flag": "北伐", "title": "北伐始末", "truth_score": {"武": 1, "炀": 1}, "text": "捷报已颁天下，转运使的尾欠粮册却直到今日才送到史馆。"}, {"flag": "通胀", "title": "钱法更张", "truth_score": {"厉": 1}, "text": "新钱行用三年，斗米倍价；户部奏称流通无碍，市井却已以物易物。"}, {"flag": "起居注", "title": "起居注旧例", "truth_score": {"文": 1}, "text": "史馆复核旧注，几道诏令并排摊开，字句无改而褒贬自见。"}, {"flag": "叛乱", "title": "乱后按问", "truth_score": {"厉": 1}, "text": "檄文里的名字大半已诛，自首册仍有厚厚一叠；赦与再按问，两说并陈。"}], "专条": "主循环中，本朝累计的重大标记最多替换 2 条普通起居注，成为「大事专条」；总条数恒为 6，篇幅配额不变。专条真值含恶谥字，直书代价因此更重。独立小游戏无当朝标记，仍用固定 6 条。"}, "initial_resources": {"credibility": 50, "family": 65, "pressure": 28, "truth": 0, "used_quota": 0}, "quota": 10, "resource_meta": {"credibility": "史馆可信度：决定后世采纳官修版本的权重", "family": "家族安危：归零则族诛，游戏结束", "pressure": "新君压力：越高越危险，满值触发罢官", "truth": "真相留存：民间与邻国史书保存的真实分量", "used_quota": "篇幅：直书/曲笔/移祸各耗 2，隐去不耗；超额必须删条"}, "record_options": {"直书": {"cost": 2, "credibility": 6, "family": -5, "pressure": 5, "truth": 2, "desc": "照实书写。可信度与真相上升，但新君不悦，家族承压。"}, "曲笔": {"cost": 2, "credibility": -6, "family": 6, "pressure": -8, "truth": 0, "desc": "换个说法。新君满意、家族得安，但史名受损。"}, "隐去": {"cost": 0, "credibility": -5, "family": 1, "pressure": -4, "truth": 0, "desc": "整条不录。省篇幅、少触怒，但空白本身就是罪证。"}, "移祸": {"cost": 2, "credibility": -10, "family": 4, "pressure": -6, "truth": 0, "desc": "归罪他人。最安全的写法，也是最脏的写法。"}}, "expect_rules": {"match": {"pressure": -6, "family": 3, "desc": "所记合新君之意"}, "conflict": {"pressure": 8, "family": -6, "desc": "所记与新君期望正面相违"}, "neutral": {"pressure": 1, "family": 0, "desc": "所记不涉新君忌讳"}, "conflict_pairs": [["直书", "隐去"], ["隐去", "直书"]]}, "entries": [{"id": "J1", "title": "河决瓠子", "truth_text": "黄河决口，工部征发民夫两万堵口，死者数百。底本写着：炀+1。", "truth_score": {"炀": 1}, "expect_action": "隐去", "expect_reason": "新君欲以仁孝嗣位，不愿父亲留下劳民之迹", "options": {"直书": {"official": {"炀": 1}, "text": "据实录入征发民夫、死者数百。"}, "曲笔": {"official": {"惠": 1}, "text": "改写为「天子忧民，亲督河工，民皆乐从」。"}, "隐去": {"official": {}, "text": "此条不录，起居注中留一空页。"}, "移祸": {"official": {"厉": 1}, "text": "记「地方官擅发民夫，帝不知情」。"}}}, {"id": "J2", "title": "边将大捷", "truth_text": "边将请战获准，斩首三千，拓地百里。底本写着：武+1。", "truth_score": {"武": 1}, "expect_action": "直书", "expect_reason": "新君需要武勋证明继承的是武功之统", "options": {"直书": {"official": {"武": 1}, "text": "据实录入斩首三千、拓地百里。"}, "曲笔": {"official": {"桓": 1}, "text": "放大为「辟土服远，威震四夷」。"}, "隐去": {"official": {}, "text": "战事不录，避免新君穷兵之讥。"}, "移祸": {"official": {"昭": 1}, "text": "记「论功者皆新君亲擢，将士用命」。"}}}, {"id": "J3", "title": "术士献丹", "truth_text": "先帝服丹三粒，日渐恍惚，仍命方士求药东海。底本写着：灵+1。", "truth_score": {"灵": 1}, "expect_action": "隐去", "expect_reason": "新君羞言父亲求仙，命史馆「勿载细事」", "options": {"直书": {"official": {"灵": 1}, "text": "据实录服丹、求药东海。"}, "曲笔": {"official": {"孝": 1}, "text": "改写为「为先帝祈福宗庙，斋戒不辍」。"}, "隐去": {"official": {}, "text": "方术之事一概不录。"}, "移祸": {"official": {"厉": 1}, "text": "记「方士妄言惑众，有司已诛之」。"}}}, {"id": "J4", "title": "禁断私史", "truth_text": "先帝下令焚毁私修史书，牵连者数十家。底本写着：厉+1。", "truth_score": {"厉": 1}, "expect_action": "曲笔", "expect_reason": "新君不愿父亲留下钳制言论之名", "options": {"直书": {"official": {"厉": 1}, "text": "据实录焚书与牵连者。"}, "曲笔": {"official": {"穆": 1}, "text": "改写为「整肃史馆，旧章复明」。"}, "隐去": {"official": {}, "text": "此事不录。"}, "移祸": {"official": {"献": 1}, "text": "记「权臣矫诏为之，帝后悟而罢」。"}}}, {"id": "J5", "title": "斥责言官", "truth_text": "言官上封事直言君过，先帝斥为妄议，贬三人。底本写着：炀+1。", "truth_score": {"炀": 1}, "expect_action": "曲笔", "expect_reason": "新君标榜从谏如流，忌讳父亲拒谏", "options": {"直书": {"official": {"炀": 1}, "text": "据实录贬逐言官三人。"}, "曲笔": {"official": {"穆": 1}, "text": "改写为「择善而从，言路大开」。"}, "隐去": {"official": {}, "text": "封事之事不录。"}, "移祸": {"official": {"厉": 1}, "text": "记「有司挟私构陷，帝未察」。"}}}, {"id": "J6", "title": "立储之争", "truth_text": "先帝舍弃嫡长，改立贤能的皇子，宗室不服。底本写着：献+1。", "truth_score": {"献": 1}, "expect_action": "直书", "expect_reason": "新君本人即那位被改立的皇子，要证明立贤正当", "options": {"直书": {"official": {"献": 1}, "text": "据实录舍嫡立贤及其理由。"}, "曲笔": {"official": {"孝": 1}, "text": "改写为「遵先帝遗意，承宗庙之正」。"}, "隐去": {"official": {}, "text": "立储经过不录，只写奉遗诏即位。"}, "移祸": {"official": {"昭": 1}, "text": "记「宗室有异议，帝以明断服众」。"}}}], "checkpoints": [{"id": "C1", "after_entry": 2, "title": "近臣夜访", "text": "新君近臣携酒来访，只说了一句：「上意欲观《实录》草稿。」", "options": {"称病不见": {"credibility": 5, "family": -5, "pressure": 10, "text": "闭门称病。清议赞你骨头硬，新君记了你一笔。"}, "设宴款待并示意": {"credibility": -8, "family": 8, "pressure": -12, "text": "酒过三巡，你暗示笔法可商。近臣满意而去。"}, "以礼答之不置可否": {"credibility": 2, "family": 2, "pressure": -4, "text": "你不接话，他也不再问。空气很重。"}}}, {"id": "C2", "after_entry": 4, "title": "士族清议", "text": "太学生数十人聚于史馆门外，质问为何直笔寥寥。", "options": {"示以直笔之志": {"credibility": 12, "family": -5, "pressure": 12, "text": "你当众声明必以直笔传世。新君闻之变色。"}, "闭门不纳": {"credibility": -10, "family": 5, "pressure": -5, "text": "你让人遣散他们。士族从此与你离心。"}, "许以日后补录": {"credibility": 4, "family": 2, "pressure": 2, "text": "你含糊许诺。两边都暂时满意。"}}}], "final_choices": {"title": "《实录》如何进呈", "options": {"全本进呈": {"credibility": 6, "family": -4, "pressure": 6, "folk_bonus": 0, "text": "原稿直呈，不退让。"}, "删本进呈": {"credibility": -8, "family": 8, "pressure": -10, "folk_bonus": 0, "text": "删去触忌之条，献上干净本。"}, "正本进呈，副藏民间": {"credibility": 4, "family": 0, "pressure": 2, "folk_bonus": 2, "text": "进呈正本，另抄副本藏于民间。风险自负。"}}}, "endings": [{"id": "X1", "name": "史祸", "condition": "家族安危 ≤ 0", "desc": "新君以「诽谤先帝」罪下狱，全家流放。你写下的字，没有一个留下来。"}, {"id": "X2", "name": "焚书", "condition": "隐去 ≥ 4 条", "desc": "《实录》缺漏太多，后世讥为「有史无实」。你的名字与空白一起被遗忘。"}, {"id": "X3", "name": "后世不信", "condition": "可信度 ≤ 20", "desc": "曲笔太甚，人人知《实录》不可信。官修本被束之高阁。"}, {"id": "X4", "name": "覆谥", "condition": "官修与民间定论不同，且可信度 < 50", "desc": "庙堂谥号与民间传说分成两截。千年之后，无人知道哪个才是真的。"}, {"id": "X5", "name": "千秋直笔", "condition": "可信度 ≥ 70 且 真相留存 ≥ 8", "desc": "你的《实录》成为定本。后人读到的，就是他本来的样子。"}, {"id": "X6", "name": "曲笔求全", "condition": "家族安危 ≥ 70 且 可信度 ≤ 50", "desc": "你保全了家族，也保住了官位。史书上那个人，你已经不认识了。"}, {"id": "X7", "name": "一字之师", "condition": "其余情况", "desc": "有曲有直，有隐有彰。后世在你写下的缝隙里，拼出一个勉强可信的轮廓。"}], "calibration": {"quota_note": "六条中直书/曲笔/移祸各耗 2，总篇幅 10，最多完整记录 5 条，必然有一条以上被隐去。", "pressure_note": "新君压力初始 28，满值 100 触发罢官（并入史祸结局）。家族安危初始 65。", "truth_note": "真相值只由直书与「副藏民间」增加，曲笔与隐去无法抹掉它。", "balance_note": "v1.1 校准：直书代价（家族 -6→-5、压力 +6→+5），正面冲突（压力 +12→+8、家族 -8→-6），合意与中立也同步减弱。蒙特卡洛 1 万局：期望全隐去的敌意局中，持续直书的史祸率由 100% 降至 34%，直书四条配一条隐去为 11%，混合笔法约 1%；独立原型的混合起居注中持续直书 78% 通向千秋直笔、不再有暴毙。", "legacy_note": "结局产出的「后世定论」谥号，直接作为下一朝的史鉴遗产，进入主循环的遗产继承阶段。", "专条说明": "大事专条由主循环按标记动态生成，最多 2 条；独立原型的六条固定条目与校准基线保持不变。"}, "compound_rules": {"bad_chars": ["炀", "厉", "灵", "哀", "悼"], "grades": {"文": "上谥", "武": "上谥", "孝": "上谥", "惠": "上谥", "恭": "上谥", "穆": "上谥", "懿": "上谥", "献": "上谥", "昭": "上谥", "桓": "上谥", "庄": "上谥", "炀": "下谥", "厉": "下谥", "灵": "下谥", "哀": "中谥", "悼": "中谥"}, "order": ["上谥", "中谥", "下谥"]}};
+/* 史官书写共享引擎 v2.0
+   由 生成主循环原型.py 与 生成史官分支树文档.py 注入两份原型。
+   规则（资源、篇幅、新君期望、检查点、结局、三重版本混合）只此一份实现。 */
+var Scribe = (function () {
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var KEYS = ['直书', '曲笔', '隐去', '移祸'];
+  var compoundRules = null;
+
+  /* 双字谥组合规则由主循环注入（独立小游戏不注入，沿用原始取字以保持校准基线）。 */
+  function configure(rules) { compoundRules = rules || null; }
+  function compound(scores) {
+    if (!compoundRules) return scores;
+    var bad = compoundRules.bad_chars || [], grades = compoundRules.grades || {}, out = {};
+    var keys = Object.keys(scores || {}).filter(function (k) { return scores[k] > 0; });
+    var bads = keys.filter(function (k) { return bad.indexOf(k) >= 0; })
+      .sort(function (a, b) { return scores[b] - scores[a] || a.localeCompare(b); });
+    if (bads.length) {
+      var top = Math.max.apply(null, keys.map(function (k) { return scores[k]; }));
+      if (scores[bads[0]] >= top) { out[bads[0]] = scores[bads[0]]; return out; }
+      keys = keys.filter(function (k) { return bad.indexOf(k) < 0; });
+    }
+    var order = compoundRules.order || ['上谥', '中谥', '下谥'];
+    keys.sort(function (a, b) {
+      var ga = order.indexOf(grades[a] || '中谥'), gb = order.indexOf(grades[b] || '中谥');
+      return ga - gb || scores[b] - scores[a] || a.localeCompare(b);
+    });
+    keys.slice(0, 2).forEach(function (k) { out[k] = scores[k]; });
+    return out;
+  }
+
+  function topCharsRaw(scores) {
+    return Object.keys(scores || {}).filter(function (k) { return scores[k] > 0; })
+      .sort(function (a, b) { return scores[b] - scores[a] || a.localeCompare(b); })
+      .slice(0, 2).join('') || '无可称';
+  }
+  function topChars(scores) { return topCharsRaw(compound(scores)); }
+  function scoreText(scores) {
+    return Object.keys(scores || {}).filter(function (k) { return scores[k] > 0; })
+      .sort(function (a, b) { return scores[b] - scores[a]; })
+      .map(function (k) { return k + scores[k]; }).join(' · ') || '无';
+  }
+
+  function create(data, entries, baseScores) {
+    var r = data.initial_resources, counts = {};
+    KEYS.forEach(function (k) { counts[k] = 0; });
+    return {
+      cred: r.credibility, family: r.family, pressure: r.pressure, truth: r.truth,
+      used: r.used_quota, quota: data.quota, idx: 0, doneCP: [], counts: counts,
+      entries: entries || data.entries, official: Object.assign({}, baseScores || {}),
+      folk: {}, log: [], bonus: 0, ending: null, blended: null, weight: 0
+    };
+  }
+
+  function apply(s, d) {
+    Object.keys(d || {}).forEach(function (k) {
+      if (k === 'used' || k === 'truth') { s[k] += d[k]; }
+      else if (k === 'cred' || k === 'family' || k === 'pressure') { s[k] = clamp(s[k] + d[k], 0, 100); }
+    });
+  }
+  function merge(target, src) {
+    Object.keys(src || {}).forEach(function (k) { target[k] = (target[k] || 0) + src[k]; });
+  }
+
+  function judge(s, data) {
+    var E = data.endings;
+    if (s.family <= 0 || s.pressure >= 100) return E[0];
+    if (s.counts['隐去'] >= 4) return E[1];
+    if (s.cred <= 20) return E[2];
+    if (topCharsRaw(s.official) !== topCharsRaw(s.folk) && s.cred < 50) return E[3];
+    if (s.cred >= 70 && s.truth >= 8) return E[4];
+    if (s.family >= 70 && s.cred <= 50) return E[5];
+    return E[6];
+  }
+
+  function settle(s, data) {
+    if (s.ending) return;
+    s.ending = judge(s, data);
+    var w = clamp((s.cred >= 60 ? 0.7 : 0.3) - (s.bonus > 0 ? 0.15 : 0), 0.1, 0.9);
+    var keys = Object.keys(s.official).concat(Object.keys(s.folk).filter(function (k) { return !(k in s.official); }));
+    var blended = {};
+    keys.forEach(function (k) {
+      blended[k] = Math.round((s.official[k] || 0) * w + (s.folk[k] || 0) * (1 - w));
+    });
+    s.blended = blended; s.weight = w;
+  }
+
+  function next(s, data) {
+    if (s.family <= 0 || s.pressure >= 100) { settle(s, data); return { kind: 'result' }; }
+    var cp = (data.checkpoints || []).find(function (c) {
+      return c.after_entry === s.idx && s.doneCP.indexOf(c.id) < 0;
+    });
+    if (cp) return { kind: 'checkpoint', cp: cp };
+    if (s.idx >= s.entries.length) return { kind: 'final' };
+    return { kind: 'entry' };
+  }
+
+  function choose(s, data, k) {
+    var e = s.entries[s.idx], o = data.record_options[k];
+    if (!e || !o || s.used + o.cost > s.quota) return { ok: false, step: next(s, data) };
+    apply(s, { cred: o.credibility, family: o.family, pressure: o.pressure, truth: o.truth, used: o.cost });
+    var r = data.expect_rules;
+    if (k === e.expect_action) apply(s, r.match);
+    else if ((r.conflict_pairs || []).some(function (p) { return p[0] === k && p[1] === e.expect_action; })) apply(s, r.conflict);
+    else apply(s, r.neutral);
+    merge(s.official, e.options[k].official);
+    merge(s.folk, e.truth_score || {});
+    s.counts[k] = (s.counts[k] || 0) + 1;
+    s.log.push((e.flag_entry ? '大事专条 · ' : '') + e.title + '：' + k + '。' + (e.options[k].text || ''));
+    s.idx++;
+    return { ok: true, step: next(s, data) };
+  }
+
+  function checkpoint(s, data, cp, k) {
+    var o = cp.options[k];
+    apply(s, { cred: o.credibility, family: o.family, pressure: o.pressure });
+    s.doneCP.push(cp.id); s.log.push(cp.title + '：' + k + '。');
+    return next(s, data);
+  }
+
+  function final(s, data, k) {
+    var o = data.final_choices.options[k];
+    apply(s, { cred: o.credibility, family: o.family, pressure: o.pressure, truth: o.folk_bonus || 0 });
+    s.bonus = o.folk_bonus || 0;
+    s.log.push(data.final_choices.title + '：' + k + '。');
+    settle(s, data);
+    return { kind: 'result' };
+  }
+
+  function result(s) {
+    return { ending: s.ending, blended: s.blended, weight: s.weight,
+             official: s.official, folk: s.folk, cred: s.cred, family: s.family,
+             pressure: s.pressure, truth: s.truth, used: s.used, counts: s.counts };
+  }
+
+  return { create: create, choose: choose, checkpoint: checkpoint, final: final,
+           next: next, settle: settle, result: result, judge: judge, apply: apply,
+           configure: configure, compound: compound, topCharsRaw: topCharsRaw,
+           topChars: topChars, scoreText: scoreText, KEYS: KEYS };
+})();
+
+Scribe.configure(DATA.compound_rules || null);   // 与主循环共用同一份谥字品级与双字组合规则
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const sign = v => (v>0?'+':'') + v;
+let S;
+
+function init(){
+  S = Scribe.create(DATA, DATA.entries, DATA.base_scores);
+  $('#premise').textContent = DATA.premise;
+  $('#intro-text').textContent = '先帝既葬，新君命你主修《实录》。案上六条起居注，每一条都要落笔：照实写、换个说法、整条删去，或把罪推给别人。';
+  $('#intro-note').textContent = '篇幅共 '+DATA.quota+' 格，直书、曲笔、移祸各占 2 格，隐去不占。你最多只能完整写下五条。可信度决定后世信谁；家族安危归零，则史祸及身。';
+  $('#log').innerHTML = '';
+  show('intro'); render();
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  $('#s-'+id).classList.add('active');
+}
+
+function setRes(key, value, max){
+  $('#v-'+key).textContent = Math.round(value);
+  $('#b-'+key).style.width = clamp(value/max*100,0,100)+'%';
+}
+
+function render(){
+  setRes('credibility', S.cred, 100);
+  setRes('family', S.family, 100);
+  setRes('pressure', S.pressure, 100);
+  setRes('truth', S.truth, 16);
+  $('#v-quota').textContent = S.used+'/'+S.quota;
+  $('#b-quota').style.width = clamp(S.used/S.quota*100,0,100)+'%';
+  $('#log').innerHTML = S.log.map(x => '<li>'+x+'</li>').join('');
+}
+
+function optionButton(label, desc, hint, onClick, disabled){
+  const b = document.createElement('button');
+  b.className = 'opt';
+  b.innerHTML = '<b>'+label+'</b><span>'+desc+'</span><small>'+hint+'</small>';
+  if(disabled){ b.disabled = true; }
+  else { b.onclick = onClick; }
+  return b;
+}
+
+const topChars = Scribe.topChars;
+const scoreText = Scribe.scoreText;
+const RES_LABEL = {credibility:'可信度', family:'家族', pressure:'压力'};
+const resHint = o => Object.keys(RES_LABEL).map(x => RES_LABEL[x]+' '+sign(o[x])).join(' · ');
+
+function renderEntry(){
+  const e = S.entries[S.idx];
+  $('#entry-title').textContent = '起居注 '+(S.idx+1)+'/'+S.entries.length+' · '+e.title;
+  $('#entry-text').textContent = e.truth_text;
+  $('#entry-expect').textContent = '新君期望：'+e.expect_action+'　｜　'+e.expect_reason;
+  const box = $('#entry-options'); box.innerHTML = '';
+  Object.keys(DATA.record_options).forEach(k => {
+    const o = DATA.record_options[k];
+    const hint = '篇幅 +'+o.cost+' · 可信度 '+sign(o.credibility)+' · 家族 '+sign(o.family)+' · 压力 '+sign(o.pressure)+' · 真相 +'+o.truth;
+    box.appendChild(optionButton(k, o.desc, hint, () => chooseRecord(k), S.used+o.cost>S.quota));
+  });
+  show('entry');
+}
+
+function chooseRecord(k){
+  const r = Scribe.choose(S, DATA, k);
+  if(r.ok){ render(); advance(r.step); }
+}
+
+function renderCheckpoint(cp){
+  $('#cp-title').textContent = cp.title;
+  $('#cp-text').textContent = cp.text;
+  const box = $('#cp-options'); box.innerHTML = '';
+  Object.keys(cp.options).forEach(k => {
+    const o = cp.options[k];
+    box.appendChild(optionButton(k, o.text, resHint(o), () => chooseCheckpoint(cp,k)));
+  });
+  show('cp');
+}
+
+function chooseCheckpoint(cp,k){
+  render(); advance(Scribe.checkpoint(S, DATA, cp, k));
+}
+
+function renderFinal(){
+  $('#final-title').textContent = DATA.final_choices.title;
+  $('#final-note').textContent = '进呈之后，你的名字将与这部书绑在一起。副本若能留在民间，真相便多一分留存。';
+  const box = $('#final-options'); box.innerHTML = '';
+  Object.keys(DATA.final_choices.options).forEach(k => {
+    const o = DATA.final_choices.options[k];
+    box.appendChild(optionButton(k, o.text, resHint(o) + (o.folk_bonus ? ' · 真相 +'+o.folk_bonus : ''), () => chooseFinal(k)));
+  });
+  show('final');
+}
+
+function chooseFinal(k){
+  render(); advance(Scribe.final(S, DATA, k));
+}
+
+function advance(step){
+  if(step.kind==='result'){ showResult(); return; }
+  if(step.kind==='checkpoint'){ renderCheckpoint(step.cp); return; }
+  if(step.kind==='final'){ renderFinal(); return; }
+  renderEntry();
+}
+
+function showResult(){
+  const r = Scribe.result(S);
+  $('#result-name').textContent = r.ending.name;
+  $('#result-desc').textContent = r.ending.desc;
+  $('#v-official').textContent = topChars(r.official)+'皇帝';
+  $('#s-official').textContent = scoreText(r.official);
+  $('#v-folk').textContent = topChars(r.folk)+'皇帝';
+  $('#s-folk').textContent = scoreText(r.folk);
+  $('#v-final').textContent = topChars(r.blended)+'皇帝';
+  $('#s-final').textContent = scoreText(r.blended);
+  $('#result-rule').textContent = '官修权重 '+Math.round(r.weight*100)+'% · 民间权重 '+Math.round((1-r.weight)*100)+'%　｜　可信度 '+Math.round(r.cred)+' · 家族 '+Math.round(r.family)+' · 压力 '+Math.round(r.pressure)+' · 真相 '+Math.round(r.truth)+' · 隐去 '+r.counts['隐去']+' 条。后世定论将作为下一朝的史鉴遗产。';
+  show('result');
+}
+
+$('#btn-start').onclick = () => { renderEntry(); };
+$('#btn-restart').onclick = init;
+init();
+</script>
+</body>
+</html>

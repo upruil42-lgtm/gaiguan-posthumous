@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>盖棺：一字千年 · 主循环原型</title>
+<style>
+:root{--bg:#f5f4f0;--card:#fffefb;--ink:#22201c;--muted:#6d695f;--line:#d9d5c9;--accent:#8c2f2f;--gold:#7a6338;--good:#3f6b52;--bad:#a33}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--card:#23231f;--ink:#ece9e0;--muted:#a8a396;--line:#3d3b35;--accent:#d47373;--gold:#c4a86a;--good:#7fb496;--bad:#e08a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+.wrap{max-width:1000px;margin:0 auto;padding:26px 20px 48px}
+h1,h2,h3{font-weight:500;margin:0}
+h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:25px;letter-spacing:2px}
+h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;margin-bottom:8px}
+h3{font-size:13px;color:var(--muted);margin:0 0 6px}
+.sub{color:var(--muted);font-size:13px;margin-top:4px}
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:9px;margin:16px 0}
+.res{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:10px 12px}
+.res .lab{font-size:12px;color:var(--muted)}
+.res .val{font-size:21px;font-weight:500;line-height:1.25}
+.track{height:4px;background:var(--line);border-radius:2px;margin-top:6px;overflow:hidden}
+.fill{height:100%;border-radius:2px}
+.stack{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.stack{grid-template-columns:1fr}}
+.screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
+.screen.active{display:block}
+.text{font-size:14px;margin:8px 0 14px}
+.note{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin:10px 0 14px}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:8px;cursor:pointer;font-family:inherit;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--bg)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt b{display:block;font-weight:500}
+.opt span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.opt small{display:block;color:var(--gold);font-size:11px;margin-top:4px}
+button.primary{background:var(--accent);color:#fff;border:0;border-radius:9px;padding:10px 20px;font-size:14px;cursor:pointer;font-family:inherit}
+button.primary:hover{opacity:.88}
+button.plain{background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-size:12px;cursor:pointer;font-family:inherit}
+aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;height:max-content}
+aside ol{margin:0;padding-left:19px;font-size:12px;color:var(--muted);max-height:420px;overflow:auto}
+aside li{margin-bottom:7px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:20px;padding:2px 9px;color:var(--muted)}
+.big{font-family:"Songti SC",serif;font-size:30px;color:var(--accent);margin:6px 0}
+.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.ver{border:1px solid var(--line);border-radius:9px;padding:12px}
+.ver .k{font-size:12px;color:var(--muted)}
+.ver .n{font-family:"Songti SC",serif;font-size:18px;margin:3px 0}
+.ver .s{font-size:11px;color:var(--muted)}
+.rule{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.endlist{columns:2;column-gap:22px;font-size:12px;color:var(--muted)}
+.endlist div{break-inside:avoid;margin-bottom:5px}
+.endlist b{color:var(--ink);font-weight:500}
+.fac{display:flex;align-items:center;gap:8px;font-size:12px;margin-bottom:7px}
+.fac .fn{width:34px;color:var(--muted);flex:none}
+.fac .fb{flex:1;height:5px;background:var(--line);border-radius:3px;position:relative;overflow:hidden}
+.fac .fb i{position:absolute;top:0;height:100%;border-radius:3px}
+.fac .fb::after{content:"";position:absolute;left:50%;top:0;width:1px;height:100%;background:var(--muted);opacity:.55}
+.fac .fv{width:28px;text-align:right;flex:none}
+.dg{font-size:12px;border-left:2px solid var(--line);padding:4px 0 4px 9px;margin-bottom:7px;color:var(--muted)}
+.dg b{display:block;font-weight:500;color:var(--ink)}
+.dg span{display:block;font-size:11px}
+.dg.warn{border-color:var(--gold)}
+.dg.warn b{color:var(--gold)}
+.dg.hot{border-color:var(--bad)}
+.dg.hot b{color:var(--bad)}
+.endlist .path{display:block;color:var(--muted);font-size:11px;margin-bottom:4px}
+.chron{max-height:460px;overflow:auto;font-size:12px;margin-top:12px}
+.chron .row{display:grid;grid-template-columns:78px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.chron .yr{color:var(--muted)}
+.chron .ph{font-size:11px;opacity:.8}
+.chron b{font-weight:500}
+.chron .tag{color:var(--accent);font-size:11px;border:1px solid var(--accent);border-radius:20px;padding:1px 7px;margin-left:6px}
+.codex{max-height:520px;overflow:auto;font-size:12px;margin-top:12px}
+.codex h3{margin:16px 0 6px}
+.codex .row{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.codex .row .yr{color:var(--muted)}
+.codex .row b{font-weight:500}
+.gchars{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 12px}
+.gchar{border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--muted)}
+.gchar.on{border-color:var(--accent);color:var(--accent)}
+.gchar.off{opacity:.4}
+.ach{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);color:var(--muted)}
+.ach.on b{color:var(--good)}
+.ach b{font-weight:500;color:var(--muted)}
+.same{border-left:2px solid var(--gold);padding-left:10px;margin:10px 0;font-size:12px;color:var(--muted)}
+.same b{color:var(--ink);font-weight:500}
+.timelife{font-size:12px;color:var(--bad)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top">
+  <div><h1>盖棺：一字千年</h1><div class="sub" id="header-sub"></div></div>
+  <div style="display:flex;gap:8px">
+    <button class="plain" id="btn-codex">历代图鉴</button>
+    <button class="plain" id="btn-endlist">结局一览</button>
+  </div>
+</div>
+
+<div class="resources">
+  <div class="res"><div class="lab">国库</div><div class="val" id="v-treasury">50</div><div class="track"><div class="fill" id="b-treasury" style="background:var(--gold)"></div></div></div>
+  <div class="res"><div class="lab">民望</div><div class="val" id="v-people">50</div><div class="track"><div class="fill" id="b-people" style="background:var(--good)"></div></div></div>
+  <div class="res"><div class="lab">军备</div><div class="val" id="v-army">50</div><div class="track"><div class="fill" id="b-army" style="background:var(--accent)"></div></div></div>
+  <div class="res"><div class="lab">朝堂</div><div class="val" id="v-court">50</div><div class="track"><div class="fill" id="b-court" style="background:var(--gold)"></div></div></div>
+  <div class="res"><div class="lab">礼法</div><div class="val" id="v-rite">50</div><div class="track"><div class="fill" id="b-rite" style="background:var(--gold)"></div></div></div>
+  <div class="res"><div class="lab">余寿（年）</div><div class="val" id="v-life">22</div><div class="track"><div class="fill" id="b-life" style="background:var(--bad)"></div></div></div>
+</div>
+
+<div class="stack">
+<main>
+<section class="screen active" id="s-intro">
+<h2 id="intro-title"></h2>
+<div class="text" id="intro-text"></div>
+<div class="note" id="intro-note"></div>
+<button class="primary" id="btn-start">即位</button>
+<button class="plain" id="btn-resume" style="margin-left:8px;display:none">续前朝</button>
+<button class="plain" id="btn-reset" style="margin-left:8px">重开本朝</button>
+</section>
+
+<section class="screen" id="s-play">
+<h2 id="play-title"></h2>
+<div class="text" id="play-text"></div>
+<div class="chips" id="play-flags"></div>
+<div class="note" id="play-note"></div>
+<div id="play-options"></div>
+</section>
+
+<section class="screen" id="s-yearend">
+<h2>岁末 · 礼部奏谥</h2>
+<div class="text" id="year-text"></div>
+<div class="chips" id="year-pred"></div>
+<div class="note" id="year-danger"></div>
+<button class="primary" id="btn-nextyear">又是一年</button>
+</section>
+
+<section class="screen" id="s-death">
+<h2 id="death-title"></h2>
+<div class="big" id="death-name"></div>
+<div class="text" id="death-text"></div>
+<div class="note" id="death-note"></div>
+<button class="primary" id="btn-scribe">付史馆</button>
+<button class="plain" id="btn-chronicle-death" style="margin-left:8px">阅起居注</button>
+</section>
+
+<section class="screen" id="s-entry">
+<h2 id="s-title"></h2>
+<div class="text" id="s-text"></div>
+<div class="note" id="s-expect"></div>
+<div id="s-options"></div>
+</section>
+
+<section class="screen" id="s-cp">
+<h2 id="cp-title"></h2>
+<div class="text" id="cp-text"></div>
+<div id="cp-options"></div>
+</section>
+
+<section class="screen" id="s-final">
+<h2 id="fin-title"></h2>
+<div class="note">副本留于民间，真相便多一分留存。</div>
+<div id="fin-options"></div>
+</section>
+
+<section class="screen" id="s-scribe-result">
+<h2>史馆定稿</h2>
+<div class="big" id="sr-name"></div>
+<div class="text" id="sr-text"></div>
+<div class="note" id="sr-note"></div>
+<div class="versions">
+  <div class="ver"><div class="k">官修《实录》</div><div class="n" id="sr-official"></div><div class="s" id="sr-os"></div></div>
+  <div class="ver"><div class="k">民间与邻国</div><div class="n" id="sr-folk"></div><div class="s" id="sr-fs"></div></div>
+  <div class="ver"><div class="k">后世定论</div><div class="n" id="sr-final"></div><div class="s" id="sr-ls"></div></div>
+</div>
+<button class="primary" id="btn-showending">盖棺</button>
+<button class="plain" id="btn-chronicle-result" style="margin-left:8px">阅一生年表</button>
+</section>
+
+<section class="screen" id="s-ending">
+<h2 id="end-title"></h2>
+<div class="big" id="end-name"></div>
+<div class="text" id="end-text"></div>
+<div class="versions">
+  <div class="ver"><div class="k">本朝结局</div><div class="n" id="end-reign"></div><div class="s" id="end-reign-s"></div></div>
+  <div class="ver"><div class="k">定谥</div><div class="n" id="end-post"></div><div class="s" id="end-post-s"></div></div>
+  <div class="ver"><div class="k">史官余波</div><div class="n" id="end-scribe"></div><div class="s" id="end-scribe-s"></div></div>
+  <div class="ver"><div class="k">天命判定</div><div class="n" id="end-fate"></div><div class="s" id="end-fate-s"></div></div>
+</div>
+<div class="note" id="end-fate-note"></div>
+<div class="same" id="end-same"></div>
+<div class="rule" id="end-rule"></div>
+<button class="primary" id="btn-next">下一朝</button>
+<button class="plain" id="btn-chronicle-end" style="margin-left:8px">阅一生年表</button>
+</section>
+
+<section class="screen" id="s-chronicle">
+<h2 id="chronicle-title">一生起居注</h2>
+<div class="note" id="chronicle-summary"></div>
+<div class="chron" id="chronicle-body"></div>
+<button class="primary" id="btn-chronicle-back" style="margin-top:16px">返回</button>
+</section>
+
+<section class="screen" id="s-endlist">
+<h2>结局一览</h2>
+<div class="endlist" id="endlist-body"></div>
+<button class="primary" id="btn-back" style="margin-top:16px">返回</button>
+</section>
+
+<section class="screen" id="s-codex">
+<h2>历代图鉴</h2>
+<div class="note" id="codex-summary"></div>
+<div class="codex" id="codex-body"></div>
+<button class="primary" id="btn-codex-back" style="margin-top:16px">返回</button>
+</section>
+</main>
+
+<aside>
+<h3>本朝</h3>
+<div class="note" id="dyn-feature" style="margin-top:0"></div>
+<h3 style="margin-top:14px">起居注</h3>
+<ol id="log"></ol>
+<h3 style="margin-top:20px">朝堂派系</h3>
+<div id="faction-list"></div>
+<div class="note" style="margin-top:12px">好感影响抽卡权重与岁末朝堂结算；绝对值 ≥ 3 的派系会留一半态度给下一朝。</div>
+<h3 style="margin-top:20px">危局 · 驾崩预判</h3>
+<div id="danger-list"></div>
+<div class="note" style="margin-top:10px">五种非正常驾崩的条件会随抉择实时变化；可据此主动趋近或避开。优先级由高到低判定，一朝只取一条。</div>
+</aside>
+</div>
+</div>
+
+<script>
+/*__SCRIBE_ENGINE__*/
+const CARDS = /*__CARDS__*/;
+const LIB = /*__LIB__*/;
+const SCR = /*__SCRIBE__*/;
+const END = /*__END__*/;
+const DYN = /*__DYN__*/;
+const CODEX = /*__CODEX__*/;
+const TIME = DYN.time_rules;
+const TRULE = END.target_rules;
+const GRADES = {}; LIB.chars.forEach(c => { GRADES[c.char] = c.grade; });
+Scribe.configure({ bad_chars:TRULE.bad_chars, grades:GRADES, order:LIB.compound_rules.order });
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const sign = v => (v>0?'+':'') + v;
+const pick = a => a[Math.floor(Math.random()*a.length)];
+const TARGETS = TRULE.pools['承平'].concat(TRULE.pools['矫弊']);
+const BAD_TARGET = new RegExp('['+TRULE.bad_chars.join('')+']');
+const LOCK_FLAG = {'北伐败':'S3', '宫变':'S5', '丹毒':'S1', '藩镇坐大':'S2', '诸王争立':'S4'};
+const STORE_KEY = 'gaiguan-codex-v2';
+const SAVE_KEY = 'gaiguan-save-v2';
+const SCREEN_LABEL = {intro:'受命',play:'议政',yearend:'岁末',death:'驾崩',entry:'史馆',cp:'检查点',final:'进呈','scribe-result':'定稿',ending:'终局',chronicle:'年表',endlist:'结局一览',codex:'图鉴'};
+
+function freshG(){ return { dynasty:1, target:TRULE.inherit['首朝'], legacy:{}, legacyName:'无',
+          history:[], chars:{}, endings:{}, crisis:{}, achieved:{}, badStreak:0, wasReign:false, nextTarget:'' }; }
+let G = freshG();
+let S;
+let READY = false, HAS_SAVE = false, SAVE_INFO = '';
+
+function loadCodex(){
+  try {
+    if(typeof localStorage==='undefined') return;
+    const raw = localStorage.getItem(STORE_KEY);
+    if(!raw) return;
+    const d = JSON.parse(raw);
+    G.history = d.history || []; G.chars = d.chars || {};
+    G.endings = d.endings || {}; G.crisis = d.crisis || {}; G.achieved = d.achieved || {};
+  } catch(e) { /* 本地存储不可用时退回内存记录 */ }
+}
+function saveCodex(){
+  try {
+    if(typeof localStorage==='undefined') return;
+    localStorage.setItem(STORE_KEY, JSON.stringify({
+      history:G.history, chars:G.chars, endings:G.endings, crisis:G.crisis, achieved:G.achieved
+    }));
+  } catch(e) { /* 隐私模式或容量不足时忽略 */ }
+}
+function saveGame(){
+  if(!READY || !S) return;
+  try{
+    if(typeof localStorage==='undefined') return;
+    const sel = (S.selected instanceof Set) ? Array.from(S.selected) : (S.selected||[]);
+    const snap = { v:2, G:G, S:Object.assign({},S,{selected:sel}),
+      info:'第 '+G.dynasty+' 朝 · '+S.era+S.year+' 年 · '+(SCREEN_LABEL[S.screen]||'本朝') };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(snap));
+    HAS_SAVE = true; SAVE_INFO = snap.info;
+  }catch(e){ /* 隐私模式、容量不足或测试环境无存储时退回内存 */ }
+}
+function loadGame(){
+  try{
+    if(typeof localStorage==='undefined') return;
+    const raw = localStorage.getItem(SAVE_KEY); if(!raw) return;
+    const d = JSON.parse(raw);
+    if(d && d.v===2 && d.G && d.S){ HAS_SAVE = true; SAVE_INFO = d.info || '未完成的本朝'; }
+  }catch(e){ /* 存档损坏时忽略，按新局处理 */ }
+}
+function clearSave(){
+  HAS_SAVE = false; SAVE_INFO = '';
+  try{ if(typeof localStorage!=='undefined') localStorage.removeItem(SAVE_KEY); }catch(e){}
+}
+function restoreGame(){
+  try{
+    if(typeof localStorage==='undefined') return;
+    const d = JSON.parse(localStorage.getItem(SAVE_KEY)||'null');
+    if(!d || d.v!==2 || !d.S) return;
+    G = Object.assign(freshG(), d.G||{});
+    S = d.S; S.selected = new Set(S.selected||[]);
+    S.screen = S.screen || 'intro';
+    restoreScreen(S.screen);
+  }catch(e){ clearSave(); }
+}
+function restoreScreen(id){
+  if(id==='intro') initIntro();
+  else if(id==='play') renderPlay();
+  else if(id==='yearend') renderYearEnd();
+  else if(id==='death') renderDeath();
+  else if(id==='entry') renderScribeEntry();
+  else if(id==='cp'){
+    const s=S.scribe, cp=SCR.checkpoints.find(c=>c.after_entry===s.idx && s.doneCP.indexOf(c.id)<0);
+    scribeStep(cp ? {kind:'checkpoint',cp} : Scribe.next(s,SCR));
+  }
+  else if(id==='final') scribeStep({kind:'final'});
+  else if(id==='scribe-result') sFinish();
+  else if(id==='ending') showEnding();
+  else if(id==='chronicle') openChronicle(S.chronicleBack||'death');
+  else if(id==='endlist'){ renderEndList(); show('endlist'); }
+  else if(id==='codex'){ renderCodex(); show('codex'); }
+  else initIntro();
+}
+
+function currentDynasty(){ return DYN.dynasties[(G.dynasty-1) % DYN.dynasties.length]; }
+function eraFor(year){
+  const list = currentDynasty().eras;
+  return list[Math.floor((year-1)/TIME.era_span) % list.length];
+}
+function isBadTarget(t){ return Array.from(t||'').some(ch => TRULE.bad_chars.indexOf(ch)>=0); }
+function pickDouble(pool){
+  if(Math.random() < 0.7){
+    const doubles=pool.filter(x=>Array.from(x).length>=2);
+    if(doubles.length) return pick(doubles);
+  }
+  return pick(pool);
+}
+function chooseNextTarget(lastTop, wasReign){
+  const P=TRULE.pools, I=TRULE.inherit;
+  if(wasReign) return pickDouble(P['矫弊']);
+  const bad = isBadTarget(lastTop);
+  if(bad){
+    if((G.badStreak||0) >= I['连续恶谥上限']) return pickDouble(P['矫弊']);
+    const r=Math.random();
+    if(r < I['恶谥沿用概率']) return normalizeTarget(Array.from(lastTop||'').slice(0,I['恶谥沿用截字']).join(''));
+    if(r < I['恶谥沿用概率'] + I['恶谥改入惩戒池概率']) return pick(P['惩戒']);
+    return pickDouble(P['矫弊']);
+  }
+  const inherited=normalizeTarget(lastTop);
+  if(Math.random() < I['美谥沿用概率'] && inherited){
+    if(Array.from(inherited).length>=2 || Math.random()<0.35) return inherited;
+  }
+  return pickDouble(P['承平']);
+}
+function normalizeTarget(t){
+  const chars = Array.from(new Set(Array.from(t||'').filter(ch => LIB.chars.some(c=>c.char===ch)))).slice(0,2);
+  if(!chars.length) return '';
+  if(chars.length===2){
+    const g = chars.map(ch => (LIB.chars.find(c=>c.char===ch)||{}).grade);
+    if((g[0]==='上谥'&&g[1]==='下谥') || (g[0]==='下谥'&&g[1]==='上谥')) return chars[0];
+    if(TRULE.bad_chars.indexOf(chars[0])>=0 && TRULE.bad_chars.indexOf(chars[1])>=0) return chars[0];
+  }
+  return chars.join('');
+}
+
+function initIntro(){
+  const d = currentDynasty();
+  const tilt = Object.keys(d.weights).filter(k=>d.weights[k]>1.2)
+    .sort((a,b)=>d.weights[b]-d.weights[a]).slice(0,3).join('、');
+  $('#intro-title').textContent = '第 '+G.dynasty+' 朝 · '+d.label+' · 受命';
+  $('#intro-text').textContent = '【'+d.label+'】'+d.intro+'　你即将成为这一朝的皇帝。上天预先掷下谥号「'+G.target+'」——那是后世给你写好的评语。你可以尽力活成它，也可以拼尽全力证明它错了。';
+  $('#intro-note').textContent = '上一朝遗产：'+G.legacyName+'。本朝余寿 '+TIME.initial_life+' 年，每年岁末减 1，寿数归零即驾崩定谥；服丹、求仙等续命抉择会真实延长在位。国库、民望、军备、朝堂、礼法任一触底则当场中止本朝。'
+    + (HAS_SAVE ? '　｜　已存有未完成的本朝：'+SAVE_INFO+'，点「续前朝」可接着写。' : '');
+  $('#btn-resume').style.display = HAS_SAVE ? '' : 'none';
+  $('#btn-resume').textContent = HAS_SAVE ? '续前朝 · '+SAVE_INFO : '续前朝';
+  $('#header-sub').textContent = '第 '+G.dynasty+' 朝 · '+d.name+' · 天命谥号 '+G.target;
+  $('#dyn-feature').textContent = d.label+'　｜　'+d.feature+'　｜　本朝多见：'+(tilt||'诸事持平')+'　｜　年号：'+d.eras[0]+'（每 '+TIME.era_span+' 年改元）';
+  renderStats();
+  show('intro');
+}
+
+function newDynasty(){
+  const d = currentDynasty();
+  const stats = {treasury:50,people:50,army:50,court:50,rite:50,life:TIME.initial_life};
+  const factions = {}, scores = {}, flags = {};
+  CARDS.factions.forEach(k => { factions[k]=0; });
+  LIB.chars.forEach(c => { scores[c.char]=0; });
+  let drawCount = 2;
+  Object.keys(G.legacy).forEach(k => {
+    if(k==='draw_count'){ drawCount += G.legacy[k]; return; }
+    if(k.startsWith('faction_')){ const n=k.slice(8); factions[n]=clamp((factions[n]||0)+G.legacy[k],-5,5); return; }
+    if(k.startsWith('score_')){ scores[k.slice(6)] = (scores[k.slice(6)]||0)+G.legacy[k]; return; }
+    if(k==='all_score'){ LIB.chars.forEach(c => scores[c.char]+=G.legacy[k]); return; }
+    if(k in stats){ stats[k] = clamp(stats[k]+G.legacy[k],0,100); }
+  });
+  Object.keys(d.stats).forEach(k => { stats[k] = clamp(stats[k]+d.stats[k],0,100); });
+  Object.keys(d.factions).forEach(k => { factions[k] = clamp((factions[k]||0)+d.factions[k],-5,5); });
+  S = { stats, factions, scores, flags, year:1, era:eraFor(1), drawCount,
+        cards:[], cardIdx:0, log:[], records:[], unlocked:{}, chainUsed:{}, dan:0, lock:null,
+        death:null, official:null, scribe:null, blended:null, fate:null, recorded:false,
+        echoQueue:[], echoCount:{}, selected:null, screen:'intro', chronicleBack:'death' };
+  initIntro();
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  $('#s-'+id).classList.add('active');
+  if(S) S.screen = id;
+  saveGame();
+}
+
+function renderFactions(){
+  const box=$('#faction-list'); if(!box) return;
+  box.innerHTML = CARDS.factions.map(k=>{
+    const v=Math.round(S.factions[k]||0);
+    const w=Math.min(50,Math.abs(v)/5*50);
+    const left=v>=0?50:50-w;
+    const color=v>=0?'var(--good)':'var(--bad)';
+    return '<div class="fac"><span class="fn">'+k+'</span><div class="fb"><i style="left:'+left+'%;width:'+w+'%;background:'+color+'"></i></div><span class="fv">'+sign(v)+'</span></div>';
+  }).join('');
+}
+
+function renderStats(){
+  ['treasury','people','army','court','rite','life'].forEach(k => {
+    $('#v-'+k).textContent = Math.round(S.stats[k]);
+    const w = k==='life' ? clamp(S.stats[k]/TIME.initial_life*100,0,100) : clamp(S.stats[k],0,100);
+    $('#b-'+k).style.width = w+'%';
+  });
+  $('#log').innerHTML = S.log.map(x => '<li>'+x+'</li>').join('');
+  renderFactions();
+  renderDanger();
+}
+
+function targetChars(){
+  return Array.from(new Set(G.target.split(''))).filter(ch => LIB.chars.some(c=>c.char===ch));
+}
+function hitOf(chars, got){
+  const set = new Set((got||[]).filter(Boolean));
+  return chars.filter(ch => set.has(ch)).length;
+}
+function verdictFor(got, chars){
+  const hit=hitOf(chars,got);
+  const full=chars.length>0 && hit===chars.length;
+  const bad=BAD_TARGET.test(G.target);
+  const type=full ? (bad?'应谶':'成谶') : (bad?'改命':(hit>0?'半谶':'未竟'));
+  const v=(END.fate_verdicts||[]).find(x=>x.type===type) || {type,desc:'',legacy:{},grade:''};
+  return {type, desc:v.desc, grade:v.grade, legacy:v.legacy||{}, hit, total:chars.length||1};
+}
+function computeFate(){
+  S.fate = { chars:targetChars(), official:verdictFor(S.official?S.official.top:[], targetChars()), final:null };
+}
+function finalizeFate(){
+  if(!S.fate) return;
+  S.fate.final = verdictFor(topChars(S.blended||{}).split(''), S.fate.chars);
+}
+function fateHitText(chars, got){
+  return chars.map(ch=>ch+'（'+(got.indexOf(ch)>=0?'合':'缺')+'）').join('、') || '无字可比';
+}
+
+function eligible(c){
+  if(c.chain){
+    if(S.chainUsed[c.id]) return false;
+    if(!(S.unlocked[c.id]>0)) return false;
+  }
+  const r = c.require;
+  if(!r) return true;
+  if(r.indexOf('flag:')===0){
+    const f=r.slice(5).match(/^(.+?)\s*(>=|<=|>|<)\s*(-?\d+)\s*$/);
+    if(f){ const v=S.flags[f[1]]||0, t=+f[3];
+      return f[2]==='>='?v>=t : f[2]==='<='?v<=t : f[2]==='>'?v>t : v<t; }
+    return (S.flags[r.slice(5)]||0)>0;
+  }
+  if(r.indexOf('faction:')===0){
+    const m=r.slice(8).match(/^(.+?)\s*(>=|<=|>|<)\s*(-?\d+)\s*$/);
+    if(m){ const v=S.factions[m[1]]||0, t=+m[3];
+      return m[2]==='>='?v>=t : m[2]==='<='?v<=t : m[2]==='>'?v>t : v<t; }
+    return true;
+  }
+  const m = r.match(/(\w+)\s*([<>])\s*(\d+)/);
+  if(m){ return m[2]==='<' ? S.stats[m[1]] < +m[3] : S.stats[m[1]] > +m[3]; }
+  return true;
+}
+
+function stageKey(){ return S.year<=5?'early':(S.year<=15?'mid':'late'); }
+
+function cardWeight(c){
+  let f=0;
+  c.options.forEach(o => Object.keys(o.faction||{}).forEach(k => {
+    const v=S.factions[k]||0;
+    if(Math.abs(v)>Math.abs(f)) f=v;
+  }));
+  const dynW = currentDynasty().weights[c.category] || 1;
+  return clamp((1+f*0.2)*dynW,0.4,3);
+}
+function weightedPick(pool){
+  if(!pool||!pool.length) return null;
+  const ws=pool.map(cardWeight), total=ws.reduce((a,b)=>a+b,0);
+  let r=Math.random()*total;
+  for(let i=0;i<pool.length;i++){ r-=ws[i]; if(r<=0) return pool[i]; }
+  return pool[pool.length-1];
+}
+
+function drawCards(){
+  const used=new Set(), out=[];
+  const chain=CARDS.cards.filter(c=>c.chain && eligible(c));
+  if(chain.length && out.length<S.drawCount){
+    const c=weightedPick(chain);
+    out.push(c); used.add(c.id); S.chainUsed[c.id]=true;
+  }
+  const poolA=CARDS.cards.filter(c=>!c.chain && c.stage==='any' && eligible(c));
+  const poolB=CARDS.cards.filter(c=>!c.chain && c.stage===stageKey() && eligible(c));
+  const a=weightedPick(poolA.filter(c=>!used.has(c.id)));
+  if(a && out.length<S.drawCount){ out.push(a); used.add(a.id); }
+  if(out.length<S.drawCount){
+    const b=weightedPick((poolB.length?poolB:poolA).filter(c=>!used.has(c.id)));
+    if(b){ out.push(b); used.add(b.id); }
+  }
+  while(out.length<S.drawCount){
+    const rest=CARDS.cards.filter(c=>eligible(c)&&!used.has(c.id));
+    if(!rest.length) break;
+    const c=weightedPick(rest); out.push(c); used.add(c.id);
+    if(c.chain) S.chainUsed[c.id]=true;
+  }
+  if(!out.length) out.push(CARDS.cards[0]);
+  S.cards=out; S.cardIdx=0;
+  renderPlay();
+}
+
+function renderPlay(){
+  const c = S.cards[S.cardIdx];
+  $('#play-title').textContent = S.era+' '+S.year+' 年 · 第 '+(S.cardIdx+1)+'/'+S.cards.length+' 事';
+  $('#play-text').textContent = c.text;
+  $('#play-note').textContent = c.context || '';
+  const flagNames = Object.keys(S.flags).filter(k=>S.flags[k]>0);
+  const pred = computeOfficial().top;
+  const chips = ['余寿 '+Math.round(S.stats.life)+' 年', '天命谥号 '+G.target+' · '+fateHitText(targetChars(),pred)]
+    .concat(flagNames.map(f => f+' ×'+S.flags[f]));
+  if(S.lock){ const lk=END.special_deaths.find(e=>e.id===S.lock); if(lk) chips.unshift('危局已锁定 · '+lk.name); }
+  $('#play-flags').innerHTML = chips.map(f => '<span class="chip">'+f+'</span>').join('');
+  const box = $('#play-options'); box.innerHTML = '';
+  c.options.forEach((o,i) => {
+    const ss = Object.keys(o.stats).map(k=>CARDS.stats[k]+sign(o.stats[k])).join(' · ');
+    const pp = Object.keys(o.posthumous).map(k=>k+sign(o.posthumous[k])).join(' · ');
+    const ff = Object.keys(o.faction||{}).map(k=>k+sign(o.faction[k])).join(' · ');
+    const fg = (o.flags||[]).map(k=>'标记 '+k).join(' · ');
+    box.appendChild(optionButton(o.label, ss+'　'+pp+(ff?'　'+ff:'')+(fg?'　'+fg:''), echoPreview(o), () => chooseOption(i)));
+  });
+  renderStats(); show('play');
+}
+
+function echoPreview(o){
+  const hits=(CARDS.echoes||[]).filter(r=>(o.flags||[]).indexOf(r.flag)>=0).slice(0,2);
+  return hits.length ? '后效（'+hits.map(r=>r.delay+' 年后 · '+r.preview).join('；')+'）' : '';
+}
+function queueEchoes(o, source){
+  (o.flags||[]).forEach(f => {
+    (CARDS.echoes||[]).filter(r=>r.flag===f).forEach(r=>{
+      const used=S.echoCount[r.id]||0;
+      if(used >= (r.max_per_reign||2)) return;
+      S.echoCount[r.id]=used+1;
+      S.echoQueue.push({ id:r.id, due:S.year+r.delay, rule:r, from:source });
+    });
+  });
+}
+function settleEchoes(){
+  const due=S.echoQueue.filter(e=>e.due<=S.year);
+  if(!due.length) return;
+  S.echoQueue=S.echoQueue.filter(e=>e.due>S.year);
+  due.forEach(e=>{
+    const r=e.rule;
+    Object.keys(r.stats||{}).forEach(k=>{ S.stats[k]=clamp(S.stats[k]+r.stats[k],0,100); });
+    Object.keys(r.posthumous||{}).forEach(k=>{ S.scores[k]=clamp((S.scores[k]||0)+r.posthumous[k],0,24); });
+    (r.flags||[]).forEach(f=>{ S.flags[f]=(S.flags[f]||0)+1; });
+    const rec={ year:S.year, era:S.era, stage:phaseOf(S.year), card:r.id, name:r.title,
+      label:'三年前那道诏令', scores:Object.assign({},r.posthumous||{}), flags:(r.flags||[]).slice(),
+      chain:false, echo:true, text:S.era+S.year+' · '+r.title+'：'+r.text };
+    S.records.push(rec); S.log.push(rec.text);
+  });
+}
+
+function optionButton(label, desc, hint, onClick, disabled){
+  const b = document.createElement('button'); b.className='opt';
+  b.innerHTML = '<b>'+label+'</b><span>'+desc+'</span>'+(hint?'<small>'+hint+'</small>':'');
+  if(disabled) b.disabled=true; else b.onclick=onClick;
+  return b;
+}
+
+function chooseOption(i){
+  const c = S.cards[S.cardIdx], o = c.options[i];
+  Object.keys(o.stats).forEach(k => { S.stats[k] = clamp(S.stats[k]+o.stats[k],0,100); });
+  Object.keys(o.posthumous).forEach(k => { S.scores[k] = clamp(S.scores[k]+o.posthumous[k],0,24); });
+  Object.keys(o.faction||{}).forEach(k => { S.factions[k] = clamp((S.factions[k]||0)+o.faction[k],-5,5); });
+  (o.flags||[]).forEach(f => {
+    S.flags[f] = (S.flags[f]||0)+1;
+    const lk = LOCK_FLAG[f];
+    if(lk && !S.lock){ S.lock = lk; S.log.push('危局锁定 · '+f+' → '+(END.special_deaths.find(e=>e.id===lk)||{}).name); }
+  });
+  (o.unlock||[]).forEach(id => { S.unlocked[id] = (S.unlocked[id]||0)+1; });
+  queueEchoes(o, c.name);
+  if(c.id==='E034' && o.label==='服丹') S.dan++;
+  const eff = Object.keys(o.posthumous).map(k=>k+sign(o.posthumous[k])).join('、')||'无';
+  const rec = { year:S.year, era:S.era, stage:stageKey(), card:c.id, name:c.name,
+                label:o.label, scores:Object.assign({},o.posthumous), flags:(o.flags||[]).slice(),
+                chain:!!c.chain, text:S.era+S.year+' · '+c.name+'：'+o.label+' → 谥分 '+eff };
+  S.records.push(rec); S.log.push(rec.text);
+  for(const k of ['treasury','people','army','court','rite']){
+    if(S.stats[k]<=0){ reignEnd(k); return; }
+  }
+  if(S.stats.life<=0){ S.log.push('寿数已尽 · 抉择折寿，'+S.era+S.year+' 年'); die(); return; }
+  S.cardIdx++;
+  if(S.cardIdx>=S.cards.length) yearEnd(); else renderPlay();
+}
+
+function reignEnd(k){
+  const e = END.reign_endings.find(x => x.trigger.indexOf(CARDS.stats[k])>=0) || END.reign_endings[0];
+  S.death = { kind:'reign', name:e.name, desc:e.desc };
+  S.official = computeOfficial();
+  S.blended = Object.assign({}, S.official.scores);
+  S.weight = 1;
+  S.fate = null;
+  S.scribeEnding = { name:'不予书写', condition:'在位中止，无实录' };
+  renderDeath();
+}
+
+function predict(){
+  const sc = Object.assign({},S.scores);
+  LIB.chars.forEach(c => c.suppresses.forEach(s => { if(sc[c.char]>=sc[s]) sc[s]=Math.max(0,sc[s]-1); }));
+  LIB.chars.forEach(c => {
+    const g=c.game||{};
+    Object.keys(g.stat_gate||{}).forEach(k=>{
+      const gate=g.stat_gate[k];
+      if(typeof gate!=='number' || k==='life') return;
+      const v=S.stats[k];
+      if(g.gate_op==='<' || g.gate_op==='<=') { if(v>=gate) sc[c.char]=Math.max(0,Math.min(sc[c.char],(g.threshold||3)-1)); }
+      else if(v>=gate) sc[c.char]+=1;
+      else sc[c.char]=Math.max(0,sc[c.char]-1);
+    });
+    (g.forbid_flags||[]).forEach(f=>{ if((S.flags[f]||0)>0) sc[c.char]=Math.max(0,sc[c.char]-2); });
+  });
+  return sc;
+}
+
+function ruleMet(c, sc){
+  if(c.type==='first_dynasty') return G.dynasty===1;
+  if(c.type==='score') return (sc[c.key]||0) >= c.min;
+  if(c.type==='score_sum') return (c.keys||[]).reduce((a,k)=>a+(sc[k]||0),0) >= c.min;
+  if(c.type==='flag') return (S.flags[c.key]||0) >= c.min;
+  if(c.type==='stat') return S.stats[c.key] >= c.min;
+  if(c.type==='year') return S.year >= c.min;
+  return false;
+}
+function templeName(sc){
+  const r=(LIB.temple_rules||[]).find(x => x.test && (x.test.default || (x.test.all||[]).every(c=>ruleMet(c,sc))));
+  return r ? r.name : '高宗';
+}
+function officialChars(sc){
+  const bad = TRULE.bad_chars;
+  const list = Object.keys(sc).filter(k=>sc[k]>0 && (LIB.chars.find(c=>c.char===k)||{}).game.threshold<=sc[k])
+    .sort((a,b)=>sc[b]-sc[a] || a.localeCompare(b));
+  const bads = list.filter(k=>bad.indexOf(k)>=0);
+  let pool = list;
+  if(bads.length){
+    const top = Math.max.apply(null, list.map(k=>sc[k]));
+    if(sc[bads[0]] >= top) return [bads[0]];
+    pool = list.filter(k=>bad.indexOf(k)<0);
+  }
+  const order = LIB.compound_rules.order;
+  return pool.sort((a,b)=>order.indexOf(GRADES[a])-order.indexOf(GRADES[b]) || sc[b]-sc[a] || a.localeCompare(b)).slice(0,2);
+}
+function computeOfficial(){
+  const sc = predict();
+  const top = officialChars(sc);
+  const temple = templeName(sc);
+  return { name: temple+(top.join('')||'无谥')+'皇帝', top, scores:sc, temple };
+}
+
+function condState(c){
+  let met=false, cur='';
+  if(c.type==='flag'){ const v=S.flags[c.key]||0; met=v>=(c.min||1); cur=c.key+' ×'+v; }
+  else if(c.type==='flag_any'){ const v=Math.max.apply(null,(c.keys||[]).map(k=>S.flags[k]||0)); met=v>=(c.min||1); cur='储位标记 ×'+v; }
+  else if(c.type==='stat'){ const v=S.stats[c.key];
+    met = c.max!==undefined ? v<=c.max : v>=(c.min||0);
+    cur=(CARDS.stats[c.key]||c.key)+' '+Math.round(v); }
+  else if(c.type==='dan'){ met=S.dan>=c.dan; cur='已服丹 '+S.dan+' 次'; }
+  else if(c.type==='noHeir'){ met=!S.log.some(x=>x.indexOf('立太子')>=0); cur=met?'未立储':'已立储'; }
+  return { met, cur, label:c.label };
+}
+function deathState(e){
+  let best=null;
+  (e.conds||[]).forEach(branch=>{
+    const st=branch.map(condState), hit=st.filter(x=>x.met).length, done=hit===st.length;
+    if(!best || (done && !best.done) || (done===best.done && hit>best.hit))
+      best={ st, hit, total:st.length, done };
+  });
+  return best;
+}
+function dangerList(){
+  return END.special_deaths.filter(e=>(e.conds||[]).length)
+    .sort((a,b)=>(a.priority||50)-(b.priority||50));
+}
+function specialDeath(){
+  if(S.lock){
+    const locked=END.special_deaths.find(e=>e.id===S.lock);
+    if(locked) return { e:locked, reason:'败局标记已锁定此结局（最早触发）' };
+  }
+  for(const e of dangerList()){
+    const st=deathState(e);
+    if(st && st.done) return { e, reason:st.st.filter(x=>x.met).map(x=>x.label).join('、') };
+  }
+  const rest=END.special_deaths.find(e=>!(e.conds||[]).length) || END.special_deaths[END.special_deaths.length-1];
+  return { e:rest, reason:'五条危局皆未应验' };
+}
+function renderDanger(){
+  const box=$('#danger-list'); if(!box) return;
+  box.innerHTML = dangerList().map(e=>{
+    const st=deathState(e), miss=st.st.filter(x=>!x.met);
+    let text, cls;
+    if(S.lock===e.id){ text='已锁定此结局 · 败局标记先到，不再被其他危局覆盖'; cls='hot'; }
+    else if(st.done){ text='危局已成 · '+st.st.map(x=>x.label).join('、'); cls='hot'; }
+    else if(st.hit){ text='尚缺 '+miss.map(x=>x.label+'（'+x.cur+'）').join('、'); cls='warn'; }
+    else { text='路径：'+e.path; cls='idle'; }
+    return '<div class="dg '+cls+'"><b>'+e.name+'</b><span>'+text+'</span></div>';
+  }).join('');
+}
+function dangerSummary(){
+  if(S.lock){
+    const lk=END.special_deaths.find(e=>e.id===S.lock);
+    if(lk) return '危局已锁定：'+lk.name+'。此后再无转圜，除非在位中止。';
+  }
+  const done=dangerList().filter(e=>deathState(e).done).map(e=>e.name);
+  if(done.length) return '危局已应验：'+done.join('、')+'。';
+  const near=dangerList().map(e=>({name:e.name,st:deathState(e)}))
+    .filter(x=>x.st.hit).sort((a,b)=>(b.st.hit/b.st.total)-(a.st.hit/a.st.total)).slice(0,2);
+  if(!near.length) return '五种危局尚无迹象。';
+  return '危局逼近：'+near.map(x=>x.name+'（'+x.st.st.filter(c=>!c.met).map(c=>c.label+'，现 '+c.cur).join('；')+'）').join('　');
+}
+
+function die(){
+  const d = specialDeath(), e = d.e;
+  S.death = { kind:'death', name:e.name, desc:e.desc, reason:d.reason };
+  S.official = computeOfficial();
+  computeFate();
+  renderDeath();
+}
+
+function renderDeath(){
+  $('#death-title').textContent = S.death.kind==='reign' ? '在位中止' : '驾崩';
+  $('#death-name').textContent = S.death.name;
+  $('#death-text').textContent = S.death.desc;
+  $('#death-note').textContent = S.death.kind==='reign'
+    ? '在位中止，无谥号，无史官书写，也不作天命判定。本朝结局已定。'
+    : '危局应验：'+(S.death.reason||'五条危局皆未应验')+'。礼部议谥：'+S.official.name+'。天命「'+G.target+'」初判：'+S.fate.official.type+'（相合 '+S.fate.official.hit+'/'+S.fate.official.total+'）。接下来，史官要决定后世看到什么。';
+  $('#btn-scribe').textContent = S.death.kind==='reign' ? '盖棺定局' : '付史馆';
+  renderStats(); show('death');
+}
+
+function statText(d){ return Object.keys(d).map(k=>CARDS.stats[k]+sign(d[k])).join('、')||'无变化'; }
+function applyStats(d){ Object.keys(d).forEach(k => { S.stats[k]=clamp(S.stats[k]+d[k],0,100); }); }
+
+function factionYearEnd(){
+  const F=S.factions, R=CARDS.faction_rules, notes=[];
+  const vals=CARDS.factions.map(k=>F[k]||0);
+  const hi=Math.max.apply(null,vals), lo=Math.min.apply(null,vals);
+  if(hi<=2 && lo>=-2){ applyStats(R.balance.stat); notes.push('岁末 · '+R.balance.text+'（'+statText(R.balance.stat)+'）'); }
+  else if(hi>=3 && lo<=-3){ applyStats(R.polarize.stat); notes.push('岁末 · '+R.polarize.text+'（'+statText(R.polarize.stat)+'）'); }
+  (R.extremes||[]).forEach(e=>{ if((F[e.faction]||0)>=e.level){ applyStats(e.stat); notes.push('岁末 · '+e.text+'（'+statText(e.stat)+'）'); }});
+  (R.hostiles||[]).forEach(e=>{ if((F[e.faction]||0)<=e.level){ applyStats(e.stat); notes.push('岁末 · '+e.text+'（'+statText(e.stat)+'）'); }});
+  notes.forEach(n=>S.log.push(n));
+}
+
+function yearEnd(){
+  settleEchoes();
+  for(const k of ['treasury','people','army','court','rite','life']){
+    if(S.stats[k]<=0){ if(k==='life') die(); else reignEnd(k); return; }
+  }
+  S.stats.life = clamp(S.stats.life-TIME.year_cost,0,100);
+  if(S.stats.life<=0){ S.log.push('寿数已尽 · '+S.era+S.year+' 年'); die(); return; }
+  S.year++;
+  if(S.year>TIME.max_year){ S.log.push('在位逾 '+TIME.max_year+' 年 · 史官请定谥'); die(); return; }
+  S.era = eraFor(S.year);
+  factionYearEnd();
+  for(const k of ['treasury','people','army','court','rite']){
+    if(S.stats[k]<=0){ reignEnd(k); return; }
+  }
+  renderYearEnd();
+}
+
+function renderYearEnd(){
+  const sc = predict();
+  const pred = Object.keys(sc).filter(k=>sc[k]>=2).sort((a,b)=>sc[b]-sc[a]).slice(0,4)
+    .map(k=>k+sc[k]).join(' · ')||'尚无定论';
+  const top = computeOfficial().top;
+  $('#year-text').textContent = S.era+S.year+' 年，余寿 '+Math.round(S.stats.life)+' 年。礼部据起居注预判：今日若崩，当谥「'+(top.join('')||'无')+'」。天命「'+G.target+'」：'+fateHitText(targetChars(),top)+'。';
+  const chips = pred.split(' · ').map(x=>'<span class="chip">'+x+'</span>');
+  chips.push('<span class="chip">天命 '+G.target+'</span>');
+  $('#year-pred').innerHTML = chips.join('');
+  $('#year-danger').textContent = dangerSummary();
+  renderStats(); show('yearend');
+}
+
+const PHASE_NAME = {early:'初政', mid:'中期', late:'后期'};
+function phaseOf(year){ return year<=5?'early':(year<=15?'mid':'late'); }
+function recWeight(r){
+  let w=0;
+  Object.keys(r.scores||{}).forEach(k=>{
+    w += Math.abs(r.scores[k])*2;
+    if(/[炀厉灵哀悼]/.test(k)) w+=1;
+  });
+  w += (r.flags||[]).length*3;
+  if(r.chain) w+=2;
+  if(r.echo) w+=3;
+  return w;
+}
+function sampleRecords(){
+  const phases=['early','mid','late'], chosen=[], used=new Set();
+  phases.forEach(p=>{
+    const list=S.records.map((r,i)=>({r,i})).filter(x=>x.r.stage===p);
+    list.forEach(x=>{ x._k=recWeight(x.r)+Math.random()*1.5; });
+    list.sort((a,b)=>b._k-a._k);
+    list.slice(0,2).forEach(x=>{ chosen.push(x); used.add(x.i); });
+  });
+  const rest=S.records.map((r,i)=>({r,i})).filter(x=>!used.has(x.i));
+  rest.forEach(x=>{ x._k=recWeight(x.r)+Math.random()*1.5; });
+  rest.sort((a,b)=>b._k-a._k);
+  for(const x of rest){ if(chosen.length>=6) break; chosen.push(x); used.add(x.i); }
+  chosen.sort((a,b)=>a.r.year-b.r.year || a.i-b.i);
+  S.selected = new Set(chosen.map(x=>x.i));
+  chosen.forEach(x => { x.r._selIndex = x.i; });
+  return chosen.map(x=>x.r);
+}
+function buildFlagEntries(expect, reason){
+  const defs=(SCR.chronicle_rules&&SCR.chronicle_rules.flag_entries)||[];
+  return defs.filter(d=>(S.flags[d.flag]||0)>0)
+    .sort((a,b)=>(S.flags[b.flag]||0)-(S.flags[a.flag]||0))
+    .slice(0,2).map((d,i)=>({
+      id:'Z'+(i+1), title:d.title, flag_entry:true, truth_score:Object.assign({},d.truth_score),
+      truth_text:d.text+'（本朝「'+d.flag+'」累计 ×'+(S.flags[d.flag]||0)+'）',
+      expect_action:expect, expect_reason:reason,
+      options:{
+        '直书':{official:Object.assign({},d.truth_score),text:'照案底全录，供亿与丁籍一并入卷。'},
+        '曲笔':{official:{'穆':1},text:'只录仪注与功成，删去账簿。'},
+        '隐去':{official:{},text:'此条大事整条不录。'},
+        '移祸':{official:{'厉':1},text:'归罪于有司奉行不善。'}
+      }}));
+}
+function buildScribeEntries(){
+  const recs = sampleRecords();
+  const bad = BAD_TARGET.test(G.target);
+  const war = /武|桓|庄/.test(G.target);
+  const expect = bad?'隐去':(war?'直书':'曲笔');
+  const reason = bad ? '新君不愿先帝留下污点，命史馆「勿载细事」'
+    : war ? '新君须以此证明所承之统，命据实录入'
+    : '新君欲以仁孝嗣位，命史馆润饰旧事';
+  const makeEntry = (r,i) => {
+    const rec = r;
+    const truth = rec ? Object.assign({},rec.scores) : {};
+    const title = rec ? rec.name : '旧档残阙';
+  const sc = Object.keys(truth).length ? scoreText(truth) : '无谥分';
+  const body = rec
+    ? rec.era+rec.year+' 年，'+rec.name+'，你选择了「'+rec.label+'」。底本记：'+sc+'。'
+    : '此条底本残阙，只余空页与墨渍，无从稽考。';
+  return { id:'J'+(i+1), title, truth_text:body, truth_score:truth, expect_action:expect, expect_reason:reason,
+    recIndex:(rec && rec._selIndex!==undefined) ? rec._selIndex : -1, _w:rec ? recWeight(rec) : -1,
+    options:{
+      '直书':{official:truth,text:'照底本录入。'},
+      '曲笔':{official:{[bad?'穆':G.target[0]]:1},text:'改写得合新君之意。'},
+      '隐去':{official:{},text:'整条不录。'},
+      '移祸':{official:{'厉':1},text:'归罪于臣下。'}
+    }};
+  };
+  const list = Array.from({length:6},(_,i)=>makeEntry(recs[i],i));
+  buildFlagEntries(expect,reason).forEach(z=>{
+    let drop=-1, low=Infinity;
+    list.forEach((e,i)=>{ if(!e.flag_entry && e._w<low){ low=e._w; drop=i; } });
+    if(drop>=0){ if(list[drop].recIndex>=0 && S.selected instanceof Set) S.selected.delete(list[drop].recIndex); list[drop]=z; }
+  });
+  return list;
+}
+
+const RES_LABEL = {credibility:'可信度', family:'家族', pressure:'压力'};
+const resHint = o => Object.keys(RES_LABEL).map(x => RES_LABEL[x]+' '+sign(o[x])).join(' · ');
+const LEGACY_LABEL = {treasury:'国库', people:'民望', army:'军备', court:'朝堂', rite:'礼法', life:'寿数', draw_count:'抽卡数', all_score:'所有谥号分'};
+const legacyLabel = k => LEGACY_LABEL[k] || (k.indexOf('faction_')===0 ? '派系好感（'+k.slice(8)+'）' : k.indexOf('score_')===0 ? '谥号分（'+k.slice(6)+'）' : k);
+
+function scribeInit(){
+  S.scribe = Scribe.create(SCR, buildScribeEntries(), {});
+  renderScribeEntry();
+}
+
+const topChars = Scribe.topChars;
+const scoreText = Scribe.scoreText;
+
+function renderScribeEntry(){
+  const s=S.scribe, e=s.entries[s.idx];
+  $('#s-title').textContent = '起居注 '+(s.idx+1)+'/'+s.entries.length+' · '+e.title+(e.flag_entry?'（大事专条）':'');
+  $('#s-text').textContent = e.truth_text;
+  $('#s-expect').textContent = '新君期望：'+e.expect_action+'　｜　'+(e.expect_reason||SCR.entries[0].expect_reason);
+  const box=$('#s-options'); box.innerHTML='';
+  Object.keys(SCR.record_options).forEach(k=>{
+    const o=SCR.record_options[k];
+    const hint='篇幅 +'+o.cost+' · 可信度 '+sign(o.credibility)+' · 家族 '+sign(o.family)+' · 压力 '+sign(o.pressure)+' · 真相 +'+o.truth;
+    box.appendChild(optionButton(k,o.desc,hint,()=>sChoose(k),s.used+o.cost>s.quota));
+  });
+  show('entry');
+}
+
+function scribeStep(step){
+  const s=S.scribe;
+  if(step.kind==='result'){ sFinish(); return; }
+  if(step.kind==='checkpoint'){
+    const cp=step.cp;
+    $('#cp-title').textContent=cp.title; $('#cp-text').textContent=cp.text;
+    const box=$('#cp-options'); box.innerHTML='';
+    Object.keys(cp.options).forEach(k=>{ const o=cp.options[k];
+      box.appendChild(optionButton(k,o.text,resHint(o),()=>sCP(cp,k))); });
+    show('cp'); return;
+  }
+  if(step.kind==='final'){
+    $('#fin-title').textContent=SCR.final_choices.title;
+    const box=$('#fin-options'); box.innerHTML='';
+    Object.keys(SCR.final_choices.options).forEach(k=>{ const o=SCR.final_choices.options[k];
+      box.appendChild(optionButton(k,o.text,resHint(o)+(o.folk_bonus?' · 真相 +'+o.folk_bonus:''),()=>sFinal(k))); });
+    show('final'); return;
+  }
+  renderScribeEntry();
+}
+
+function sChoose(k){
+  const r=Scribe.choose(S.scribe, SCR, k);
+  if(r.ok) scribeStep(r.step);
+}
+function sCP(cp,k){ scribeStep(Scribe.checkpoint(S.scribe, SCR, cp, k)); }
+function sFinal(k){ scribeStep(Scribe.final(S.scribe, SCR, k)); }
+
+function sFinish(){
+  Scribe.settle(S.scribe, SCR);
+  const s=S.scribe, r=Scribe.result(s);
+  const base=predict(), blend=Object.assign({},r.blended);
+  Object.keys(base).forEach(k=>{ if(base[k]>0) blend[k]=(blend[k]||0)+Math.round(base[k]*0.6); });
+  LIB.chars.forEach(c=>{
+    const g=c.game||{}, gates=Object.keys(g.stat_gate||{});
+    if((g.gate_op==='<'||g.gate_op==='<=') && gates.length){
+      const k=gates[0], gate=g.stat_gate[k];
+      if(typeof gate==='number' && k!=='life' && S.stats[k]>=gate)
+        blend[c.char]=Math.max(0,Math.round((blend[c.char]||0)*0.3));
+    }
+    (g.forbid_flags||[]).forEach(f=>{ if((S.flags[f]||0)>0) blend[c.char]=Math.max(0,(blend[c.char]||0)-2); });
+  });
+  S.blended=blend; S.scribeEnding=r.ending; S.weight=r.weight;
+  $('#sr-name').textContent=r.ending.name;
+  $('#sr-text').textContent=r.ending.desc;
+  const major=(s.entries||[]).filter(e=>e.flag_entry).length;
+  $('#sr-note').textContent='礼部原议：'+(S.official?S.official.name:'无谥')
+    +'　｜　史馆只改写入选《实录》的 '+s.entries.length+' 条起居注'
+    +(major?'，其中 '+major+' 条为本朝大事专条':'')
+    +'　｜　后世定论兼采一生治理的礼部全卷，非独取六条。';
+  $('#sr-official').textContent=topChars(r.official)+'皇帝'; $('#sr-os').textContent=scoreText(r.official);
+  $('#sr-folk').textContent=topChars(r.folk)+'皇帝'; $('#sr-fs').textContent=scoreText(r.folk);
+  $('#sr-final').textContent=topChars(blend)+'皇帝'; $('#sr-ls').textContent=scoreText(blend);
+  show('scribe-result');
+}
+
+function factionEpilogue(){
+  const arr=CARDS.factions.map(k=>[k,Math.round(S.factions[k]||0)])
+    .sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
+  const k=arr[0][0], v=arr[0][1];
+  if(Math.abs(v)<3) return '派系相持，无一方独大';
+  return k+(v>0?'坐大':'离心')+'（好感 '+sign(v)+'）';
+}
+
+function showEnding(){
+  finalizeFate();
+  const b=S.blended, top=topChars(b)||'文';
+  const lname=(LIB.chars.find(c=>c.char===top[0])||{}).legacy||{};
+  const base=END.legacy_effects[top[0]]||{};
+  const fate=(S.fate&&S.fate.final)||{type:'未及定谥',desc:'',legacy:{},hit:0,total:0};
+  const le=Object.assign({},base,fate.legacy||{});
+  const inherited=[];
+  CARDS.factions.forEach(k=>{
+    const v=Math.round(S.factions[k]||0);
+    if(Math.abs(v)>=3){ const key='faction_'+k, half=Math.trunc(v/2);
+      le[key]=(le[key]||0)+half; inherited.push(k+' '+sign(half)); }
+  });
+  $('#end-title').textContent='第 '+G.dynasty+' 朝 · 终局';
+  $('#end-name').textContent=S.death.name;
+  $('#end-text').textContent=S.death.desc;
+  $('#end-reign').textContent=S.death.kind==='reign'?'在位中止':'正常驾崩';
+  $('#end-reign-s').textContent=S.death.name;
+  $('#end-post').textContent=S.death.kind==='reign'?'无谥':(S.official?S.official.name:'无谥');
+  $('#end-post-s').textContent=S.death.kind==='reign'?'在位中止，不得议谥':(S.official?S.official.top.join('、'):'—');
+  $('#end-scribe').textContent=S.scribeEnding?S.scribeEnding.name:'未入史馆';
+  $('#end-scribe-s').textContent=S.scribeEnding?S.scribeEnding.condition:'—';
+  $('#end-fate').textContent=fate.type;
+  $('#end-fate-s').textContent=S.fate&&S.fate.final
+    ? '天命 '+G.target+' · 相合 '+fate.hit+'/'+fate.total+' ｜ 礼部初判 '+(S.fate.official?S.fate.official.type:'—')
+    : '在位中止，无谥可比对';
+  $('#end-fate-note').textContent=fate.desc || '在位中止，未及与天命比对。';
+  const same = sameEmperors(topChars(b));
+  $('#end-same').innerHTML = S.death.kind==='reign'
+    ? '千载同谥：本朝无谥，无从对照。'
+    : (same.length
+        ? '千载同谥：'+same.map(e=>'<b>'+e.habit+'</b>（'+e.dynasty+' · '+e.posthumous+'）'+e.comment).join('　｜　')
+        : '千载同谥：这一字未见严格对应的帝王谥号，你的谥字是本作自铸。');
+  if(S.death.kind==='reign'){
+    $('#end-rule').textContent='在位中止，无谥号、无实录、无遗产，也不作天命判定。下一朝将重新开始。';
+    G.nextLegacy={}; G.nextLegacyName='无'; G.nextTarget=''; G.wasReign=true;
+  } else {
+    $('#end-rule').textContent='天命判定：'+fate.type+'　｜　后世定论：'+topChars(b)+'皇帝（官修权重 '+Math.round(S.weight*100)+'%）　｜　派系余势：'+factionEpilogue()+'　｜　下一朝遗产：'+(lname.name||'无')+'　'+Object.keys(le).map(k=>legacyLabel(k)+' '+sign(le[k])).join(' · ')+(inherited.length?'　｜　派系相传：'+inherited.join('、'):'');
+    G.nextLegacy=le; G.nextLegacyName=(lname.name||'无')+'（'+top[0]+'）'; G.nextTarget=top; G.wasReign=false;
+  }
+  recordDynasty();
+  show('ending');
+}
+
+function nextDynasty(){
+  G.dynasty++; G.legacy=G.nextLegacy||{}; G.legacyName=G.nextLegacyName||'无';
+  G.target=chooseNextTarget(G.nextTarget, G.wasReign) || pick(TRULE.pools['承平']);
+  G.badStreak = isBadTarget(G.target) ? (G.badStreak||0)+1 : 0;
+  newDynasty();
+}
+
+function sameEmperors(chars){
+  const set = new Set(Array.from(chars||'').filter(Boolean));
+  return CODEX.emperors.filter(e => e.strict && set.has(e.char)).slice(0,3);
+}
+
+function recordDynasty(){
+  if(S.recorded) return;
+  S.recorded = true;
+  G.history = G.history || []; G.chars = G.chars || {};
+  G.endings = G.endings || {}; G.crisis = G.crisis || {}; G.achieved = G.achieved || {};
+  const d = currentDynasty();
+  const final = S.death.kind==='reign' ? '' : topChars(S.blended||{});
+  const official = S.death.kind==='reign' ? '' : (S.official ? S.official.top.join('') : '');
+  Array.from(new Set((final+official).split('').filter(Boolean))).forEach(ch => { G.chars[ch]=true; });
+  [S.death.name, S.scribeEnding?S.scribeEnding.name:'', S.fate&&S.fate.final?S.fate.final.type:'']
+    .filter(Boolean).forEach(n => { G.endings[n]=true; });
+  const crisis = END.special_deaths.find(e => e.name===S.death.name && e.id!=='S6');
+  if(crisis && S.death.kind!=='reign') G.crisis[crisis.id]=true;
+  G.history.push({ dynasty:G.dynasty, dyn:d.label, era:S.era, target:G.target,
+    official, final, death:S.death.name, kind:S.death.kind,
+    scribe:S.scribeEnding?S.scribeEnding.name:'不予书写', years:S.year,
+    fate:S.fate&&S.fate.final?S.fate.final.type:'未及定谥' });
+  if(G.history.length>60) G.history = G.history.slice(-60);
+  evaluateAchievements();
+  saveCodex();
+}
+
+function evaluateAchievements(){
+  const last = G.history[G.history.length-1] || {};
+  (CODEX.achievements||[]).forEach(a => {
+    let ok = false;
+    if(a.kind==='dynasty') ok = G.dynasty >= a.value;
+    else if(a.kind==='fate') ok = last.fate === a.value;
+    else if(a.kind==='scribe') ok = last.scribe === a.value;
+    else if(a.kind==='crisis') ok = Object.keys(G.crisis).length >= a.value;
+    else if(a.kind==='chars') ok = Object.keys(G.chars).length >= a.value;
+    if(ok) G.achieved[a.id] = true;
+  });
+}
+
+function renderCodex(){
+  const chars = LIB.chars.map(c => '<span class="gchar '+(G.chars[c.char]?'on':'off')+'" title="'+c.quote+'">'
+    + c.char + (G.chars[c.char]?' · 已录':' · 未录') + '</span>').join('');
+  const achs = CODEX.achievements.map(a => '<div class="ach '+(G.achieved[a.id]?'on':'')+'"><b>'
+    + (G.achieved[a.id]?'已达成 · ':'未达成 · ')+a.name+'</b><span>'+a.desc+'</span></div>').join('');
+  const hist = G.history.slice().reverse().map(h =>
+    '<div class="row"><div class="yr">第 '+h.dynasty+' 朝<br>'+h.dyn+'<br>在位 '+h.years+' 年</div>'
+    + '<div><b>'+(h.kind==='reign'?'无谥':(h.final||'无可称')+'皇帝')+'</b>　｜　天命 '+h.target
+    + '　｜　官修 '+(h.official||'无')+'　｜　天命判定 '+h.fate
+    + '<br>驾崩：'+h.death+'　｜　史官余波：'+h.scribe+'　｜　年号 '+h.era+'</div></div>').join('');
+  const emps = CODEX.emperors.map(e =>
+    '<div class="row"><div class="yr">'+e.char+'<br>'+e.dynasty+'</div>'
+    + '<div><b>'+e.habit+'　'+e.name+'</b>　｜　'+(e.strict?'谥字相合':'谥法旁证')
+    + '<br>庙号 '+e.temple+'　｜　谥号 '+e.posthumous+'　｜　在位 '+e.reign
+    + '<br>'+e.comment+'<br><span style="color:var(--muted)">'+e.source+'</span></div></div>').join('');
+  const cautions = CODEX.caveats.map(x=>'<div class="note">'+x+'</div>').join('');
+  $('#codex-summary').textContent = '已历 '+G.history.length+' 朝　｜　录入谥字 '
+    + Object.keys(G.chars).length+'/'+LIB.chars.length+'　｜　结局 '+Object.keys(G.endings).length
+    + ' 种　｜　危局 '+Object.keys(G.crisis).length+'/5　｜　成就 '
+    + Object.keys(G.achieved).length+'/'+CODEX.achievements.length+'　｜　记录保存在本浏览器';
+  $('#codex-body').innerHTML =
+    '<h3>一、本朝系谱</h3>' + (hist || '<div class="note">尚无本朝记录，先走完一朝。</div>')
+    + '<h3>二、谥字图鉴</h3><div class="gchars">'+chars+'</div>'
+    + '<h3>三、成就</h3>'+achs
+    + '<h3>四、历代帝王对照</h3><div class="note">'+CODEX.premise+'　'+CODEX.match_rule+'</div>'
+    + emps
+    + '<h3>五、考据提示</h3>'+cautions;
+}
+
+function renderEndList(){
+  const body=$('#endlist-body'); body.innerHTML='';
+  const groups=[['在位中止',END.reign_endings],['特殊驾崩',END.special_deaths],['史官余波',END.scribe_endings]];
+  groups.forEach(([name,arr])=>{
+    arr.forEach(e=>{ const d=document.createElement('div');
+      d.innerHTML='<b>'+e.name+'</b> · '+(e.trigger||e.condition)
+        + (e.path ? '<span class="path">达成路径：'+e.path+'</span>' : '');
+      body.appendChild(d); });
+  });
+  END.posthumous_endings.forEach(e=>{ const d=document.createElement('div');
+    d.innerHTML='<b>'+e.char+'</b> · '+e.typical; body.appendChild(d); });
+  (END.fate_verdicts||[]).forEach(e=>{ const d=document.createElement('div');
+    d.innerHTML='<b>'+e.type+'</b> · '+e.grade; body.appendChild(d); });
+}
+
+function openChronicle(from){
+  S.chronicleBack = from;
+  const sel = S.selected || new Set();
+  const annual = S.log.filter(x=>x.indexOf('岁末 · ')===0);
+  $('#chronicle-title').textContent = '第 '+G.dynasty+' 朝 · 一生起居注';
+  const pickNote = S.death && S.death.kind==='reign'
+    ? '在位中止，本朝不付史馆，无起居注取样。'
+    : (sel.size ? '史馆按初政、中期、后期分段取样，重要者优先，已选取 '+sel.size+' 条入《实录》（标注「入选实录」）'
+        +(S.scribe && S.scribe.entries ? '，另立 '+S.scribe.entries.filter(e=>e.flag_entry).length+' 条大事专条' : '')+'。'
+                : '付史馆后，将从这些记事中按三段各取两条写入《实录》。');
+  $('#chronicle-summary').textContent = '在位 '+S.year+' 年，共 '+S.records.length+' 条决策、'+annual.length+' 条岁末记事。'+pickNote;
+  const rows = S.records.map((r,i)=>{
+    const sc = Object.keys(r.scores).length ? scoreText(r.scores) : '无谥分';
+    const extra = (r.flags.length?'　｜　标记 '+r.flags.join('、'):'')+(r.chain?'　｜　连锁事件':'')
+      +(r.echo?'　｜　政策回响':'');
+    return '<div class="row"><div class="yr">'+r.era+r.year+'<br><span class="ph">'+PHASE_NAME[r.stage]+'</span></div>'
+      + '<div><b>'+r.name+'</b>'+(sel.has(i)?'<span class="tag">入选实录</span>':'')
+      + '<br>抉择：'+r.label+'　｜　谥分 '+sc+extra+'</div></div>';
+  });
+  if(annual.length){
+    rows.push('<div class="row"><div class="yr">岁末<br><span class="ph">派系结算</span></div><div>'
+      + annual.map(x=>x.replace('岁末 · ','')).join('<br>') + '</div></div>');
+  }
+  $('#chronicle-body').innerHTML = rows.join('') || '<div class="row"><div>本朝无记事。</div></div>';
+  show('chronicle');
+}
+
+$('#btn-start').onclick=()=>{ clearSave(); renderStats(); drawCards(); };
+$('#btn-resume').onclick=restoreGame;
+$('#btn-reset').onclick=()=>{ clearSave(); const keep=Object.assign({},G);
+  G=freshG(); G.history=keep.history||[]; G.chars=keep.chars||{}; G.endings=keep.endings||{};
+  G.crisis=keep.crisis||{}; G.achieved=keep.achieved||{}; newDynasty(); };
+$('#btn-nextyear').onclick=drawCards;
+$('#btn-scribe').onclick=()=>{ if(S.death.kind==='reign') showEnding(); else scribeInit(); };
+$('#btn-showending').onclick=showEnding;
+$('#btn-next').onclick=nextDynasty;
+$('#btn-endlist').onclick=()=>{ renderEndList(); show('endlist'); };
+$('#btn-codex').onclick=()=>{ renderCodex(); show('codex'); };
+$('#btn-codex-back').onclick=()=>{ show(S&&S.death?'ending':'intro'); };
+$('#btn-back').onclick=()=>{ if(S&&S.log.length) show(S.death?'ending':'intro'); else show('intro'); };
+$('#btn-chronicle-death').onclick=()=>openChronicle('death');
+$('#btn-chronicle-result').onclick=()=>openChronicle('scribe-result');
+$('#btn-chronicle-end').onclick=()=>openChronicle('ending');
+$('#btn-chronicle-back').onclick=()=>show(S.chronicleBack||'death');
+
+loadCodex();
+loadGame();
+newDynasty();
+READY = true;
+</script>
+</body>
+</html>

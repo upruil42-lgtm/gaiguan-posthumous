@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="《盖棺：一字千年》线上完整版：受天命谥号、经营一朝、驾崩定谥、史官书写、后世定论。">
+
+<title>史官试笔 · 盖棺：一字千年</title>
+<style>
+:root{--bg:#f5f4f0;--card:#fffefb;--ink:#22201c;--muted:#6d695f;--line:#d9d5c9;--accent:#8c2f2f;--gold:#7a6338;--good:#3f6b52;--bad:#a33}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--card:#23231f;--ink:#ece9e0;--muted:#a8a396;--line:#3d3b35;--accent:#d47373;--gold:#c4a86a;--good:#7fb496;--bad:#e08a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 48px}
+h1,h2,h3{font-weight:500;margin:0}
+h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:25px;letter-spacing:2px}
+h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;margin-bottom:8px}
+h3{font-size:14px;color:var(--muted);margin-bottom:8px}
+.sub{color:var(--muted);font-size:13px;margin-top:6px;max-width:680px}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:22px 0}
+.res{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.res .lab{font-size:12px;color:var(--muted)}
+.res .val{font-size:22px;font-weight:500;line-height:1.2}
+.track{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.fill{height:100%;border-radius:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}}
+.screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.screen.active{display:block}
+.text{font-size:14px;margin:10px 0 16px}
+.note{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin:10px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:9px;cursor:pointer;font-family:inherit;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--bg)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt b{display:block;font-weight:500;font-size:14px}
+.opt span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.opt small{display:block;color:var(--gold);font-size:11px;margin-top:5px}
+button.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:14px;cursor:pointer;font-family:inherit}
+button.primary:hover{opacity:.88}
+aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;height:max-content}
+aside ol{margin:0;padding-left:20px;font-size:12px;color:var(--muted)}
+aside li{margin-bottom:8px}
+.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.ver{border:1px solid var(--line);border-radius:10px;padding:14px}
+.ver .k{font-size:12px;color:var(--muted)}
+.ver .n{font-family:"Songti SC",serif;font-size:20px;margin:4px 0}
+.ver .s{font-size:11px;color:var(--muted);line-height:1.6}
+.endname{font-family:"Songti SC",serif;font-size:28px;color:var(--accent);margin:8px 0}
+.rule{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+</style>
+<style>
+/* 《盖棺：一字千年》线上版 · 共享外观（构建时内联注入，勿手工编辑成品 HTML） */
+:root{
+  --gg-shadow:0 10px 34px rgba(46,36,24,.09);
+  --gg-shadow-hi:0 14px 40px rgba(140,47,47,.16);
+  --gg-serif:"Songti SC","Noto Serif SC","SimSun",serif;
+}
+@media (prefers-color-scheme:dark){:root{--gg-shadow:0 10px 34px rgba(0,0,0,.35);--gg-shadow-hi:0 14px 40px rgba(0,0,0,.5)}}
+
+body{
+  background-image:radial-gradient(circle at 12% 8%,rgba(140,47,47,.045),transparent 38%),
+    radial-gradient(circle at 88% 82%,rgba(122,99,56,.05),transparent 42%),
+    repeating-linear-gradient(0deg,rgba(90,78,60,.022) 0 1px,transparent 1px 4px);
+  background-attachment:fixed;
+  -webkit-font-smoothing:antialiased;
+}
+.gg-bar{
+  position:sticky;top:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+  gap:12px;flex-wrap:wrap;padding:9px max(16px,calc((100vw - 1080px)/2));
+  background:color-mix(in srgb,var(--card) 88%,transparent);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);
+}
+@supports not (background:color-mix(in srgb,red 50%,blue)){.gg-bar{background:var(--card)}}
+.gg-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);min-width:0}
+.gg-seal{
+  flex:none;width:30px;height:30px;border-radius:5px;background:var(--accent);color:#fff;
+  font-family:var(--gg-serif);font-size:14px;letter-spacing:0;line-height:30px;text-align:center;
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.42);transform:rotate(-4deg);
+}
+.gg-brand b{font-family:var(--gg-serif);font-size:15px;font-weight:500;letter-spacing:2px;white-space:nowrap}
+.gg-brand small{color:var(--muted);font-size:11px;letter-spacing:1px;margin-left:8px;white-space:nowrap}
+.gg-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gg-nav a,.gg-nav button,.gg-tool{
+  font-family:inherit;font-size:12px;text-decoration:none;cursor:pointer;
+  border:1px solid transparent;border-radius:8px;padding:6px 11px;
+  background:transparent;color:var(--muted);white-space:nowrap;transition:.15s ease;
+}
+.gg-nav a:hover,.gg-nav button:hover,.gg-tool:hover{color:var(--accent);background:var(--bg)}
+.gg-nav a.gg-on{color:var(--accent);border-color:var(--line);background:var(--bg)}
+.gg-tool{border-color:var(--line)}
+.gg-dot{width:6px;height:6px;border-radius:50%;background:var(--good);display:inline-block;margin-right:5px}
+.gg-dot.off{background:var(--muted)}
+.gg-wrap{max-width:1000px;margin:0 auto;padding:30px 20px 60px}
+.gg-wrap .wrap,.gg-bar + .wrap{padding-top:22px}
+.gg-kicker{font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:none;margin-bottom:10px}
+.gg-section{margin:38px 0 0}
+.gg-section-title{font-family:var(--gg-serif);font-size:20px;letter-spacing:2px;margin:0 0 4px}
+.gg-section-sub{color:var(--muted);font-size:13px;margin:0 0 18px}
+.gg-rule{height:1px;background:linear-gradient(90deg,var(--line),transparent);margin:26px 0}
+.gg-muted{color:var(--muted)}
+.gg-small{font-size:12px}
+
+/* 首页 */
+.gg-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;
+  background:var(--card);box-shadow:var(--gg-shadow);padding:44px 40px 38px;margin-top:10px}
+.gg-hero::before{content:"盖棺";position:absolute;right:-12px;top:-24px;font-family:var(--gg-serif);
+  font-size:150px;line-height:1;color:var(--accent);opacity:.055;letter-spacing:14px;pointer-events:none}
+.gg-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),var(--gold),transparent)}
+.gg-hero h1{font-family:var(--gg-serif);font-size:clamp(32px,5.6vw,52px);letter-spacing:8px;line-height:1.25;margin:0}
+.gg-hero .gg-tag{font-size:clamp(13px,1.7vw,16px);color:var(--muted);margin:14px 0 0;max-width:620px;line-height:1.9}
+.gg-hero .gg-quote{font-family:var(--gg-serif);font-size:14px;color:var(--gold);margin-top:18px;letter-spacing:1px}
+.gg-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.gg-btn{display:inline-flex;align-items:center;gap:8px;font-family:inherit;font-size:14px;
+  border-radius:9px;padding:11px 20px;cursor:pointer;text-decoration:none;border:1px solid var(--line);
+  background:transparent;color:var(--ink);transition:.16s ease}
+.gg-btn:hover{transform:translateY(-1px);box-shadow:var(--gg-shadow);border-color:var(--accent)}
+.gg-btn.gg-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gg-btn.gg-primary:hover{box-shadow:var(--gg-shadow-hi)}
+.gg-btn:disabled{opacity:.42;cursor:not-allowed;transform:none;box-shadow:none}
+.gg-save{margin-top:18px;border:1px dashed var(--line);border-radius:12px;padding:14px 16px;background:var(--bg)}
+.gg-save b{font-weight:500;font-size:13px}
+.gg-save p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.gg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gg-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);
+  border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:var(--gg-shadow);transition:.18s ease;position:relative;overflow:hidden}
+.gg-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--gg-shadow-hi)}
+.gg-card .gg-num{font-family:var(--gg-serif);font-size:12px;color:var(--gold);letter-spacing:2px}
+.gg-card h3{font-family:var(--gg-serif);font-size:19px;letter-spacing:2px;margin:8px 0 8px;font-weight:500}
+.gg-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 14px;min-height:44px}
+.gg-card .gg-go{font-size:12px;color:var(--accent)}
+.gg-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gg-step{border-left:2px solid var(--line);padding:2px 0 2px 14px}
+.gg-step b{display:block;font-family:var(--gg-serif);font-size:15px;font-weight:500}
+.gg-step span{font-size:12px;color:var(--muted);line-height:1.7}
+.gg-step i{font-style:normal;color:var(--accent);font-size:11px;letter-spacing:1px}
+.gg-pills{display:flex;flex-wrap:wrap;gap:8px}
+.gg-pill{border:1px solid var(--line);border-radius:20px;padding:5px 12px;font-size:12px;color:var(--muted);background:var(--card);cursor:pointer;font-family:inherit}
+.gg-pill:hover{border-color:var(--accent);color:var(--accent)}
+.gg-footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted)}
+.gg-footer div{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.gg-link{color:var(--muted);text-decoration:underline;text-underline-offset:3px;cursor:pointer;background:none;border:0;font-family:inherit;font-size:11px;padding:0}
+.gg-link:hover{color:var(--accent)}
+
+/* 图鉴 */
+.gg-tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+.gg-tab{font-family:inherit;font-size:12px;padding:7px 13px;border:1px solid var(--line);border-radius:20px;
+  background:var(--card);color:var(--muted);cursor:pointer}
+.gg-tab.gg-on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gg-search{width:100%;max-width:320px;font-family:inherit;font-size:13px;padding:9px 12px;
+  border:1px solid var(--line);border-radius:9px;background:var(--card);color:var(--ink);margin-bottom:16px}
+.gg-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.gg-item{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:15px;box-shadow:var(--gg-shadow)}
+.gg-item h4{font-family:var(--gg-serif);font-size:17px;font-weight:500;margin:0 0 6px;letter-spacing:1px}
+.gg-item .gg-meta{font-size:11px;color:var(--gold);margin-bottom:8px}
+.gg-item p{font-size:12px;color:var(--muted);line-height:1.75;margin:4px 0}
+.gg-item .gg-src{font-size:11px;color:var(--muted);opacity:.8;border-top:1px solid var(--line);padding-top:8px;margin-top:10px}
+.gg-item.gg-locked{opacity:.62}
+.gg-item.gg-unlocked{border-color:var(--good)}
+.gg-tag{display:inline-block;font-size:10px;border:1px solid var(--line);border-radius:20px;padding:1px 8px;color:var(--muted);margin-right:5px}
+.gg-tag.gg-good{color:var(--good);border-color:var(--good)}
+.gg-tag.gg-bad{color:var(--bad);border-color:var(--bad)}
+.gg-empty{color:var(--muted);font-size:13px;padding:20px 0}
+.gg-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.gg-stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.gg-stat b{display:block;font-family:var(--gg-serif);font-size:24px;font-weight:500}
+.gg-stat span{font-size:11px;color:var(--muted)}
+
+/* 弹层 / 提示 / 撤销 */
+.gg-mask{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;
+  padding:18px;background:rgba(20,18,15,.55);backdrop-filter:blur(3px)}
+.gg-mask.gg-show{display:flex}
+.gg-modal{width:min(620px,100%);max-height:min(78vh,720px);overflow:auto;background:var(--card);
+  border:1px solid var(--line);border-radius:15px;padding:26px 28px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.gg-modal h2{font-family:var(--gg-serif);font-size:21px;letter-spacing:2px;margin:0 0 4px;font-weight:500}
+.gg-modal .gg-lead{font-size:12px;color:var(--muted);margin:0 0 18px}
+.gg-modal-close{float:right;border:0;background:transparent;color:var(--muted);font-size:20px;cursor:pointer;line-height:1;font-family:inherit}
+.gg-steps{list-style:none;padding:0;margin:0 0 20px;counter-reset:gg}
+.gg-steps li{position:relative;padding:0 0 14px 38px;font-size:13px;line-height:1.8;counter-increment:gg}
+.gg-steps li::before{content:counter(gg);position:absolute;left:0;top:2px;width:24px;height:24px;
+  border-radius:50%;border:1px solid var(--accent);color:var(--accent);font-size:11px;text-align:center;line-height:22px}
+.gg-steps li b{display:block;font-weight:500;font-family:var(--gg-serif);font-size:15px}
+.gg-steps li span{color:var(--muted);font-size:12px}
+.gg-modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:16px}
+.gg-term-row{border-bottom:1px solid var(--line);padding:10px 0;font-size:13px}
+.gg-term-row b{font-family:var(--gg-serif);font-size:15px;font-weight:500;display:inline-block;min-width:96px}
+.gg-term-row span{color:var(--muted);font-size:12px}
+.gg-fab{position:fixed;right:18px;bottom:18px;z-index:70;display:none;align-items:center;gap:8px;
+  font-family:inherit;font-size:12px;padding:10px 15px;border-radius:24px;border:1px solid var(--line);
+  background:var(--card);color:var(--ink);cursor:pointer;box-shadow:var(--gg-shadow)}
+.gg-fab.gg-show{display:flex}
+.gg-fab:disabled{opacity:.42;cursor:not-allowed}
+.gg-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:120;
+  background:var(--ink);color:var(--card);border-radius:8px;padding:9px 16px;font-size:12px;
+  opacity:0;pointer-events:none;transition:.22s ease;max-width:88vw;text-align:center}
+.gg-toast.gg-show{opacity:.94;transform:translate(-50%,0)}
+
+/* 动画 */
+@keyframes ggFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.gg-anim{animation:ggFade .34s ease both}
+.gg-card:nth-child(2){animation-delay:.06s}.gg-card:nth-child(3){animation-delay:.12s}
+
+/* 窄屏 */
+@media(max-width:760px){
+  .gg-grid,.gg-flow{grid-template-columns:1fr}
+  .gg-hero{padding:30px 22px 26px}
+  .gg-hero::before{font-size:96px;top:-10px}
+  .gg-hero h1{letter-spacing:5px}
+  .gg-brand small{display:none}
+  .gg-bar{padding:8px 14px;gap:8px}
+  .gg-nav{gap:2px}
+  .gg-nav a,.gg-nav button,.gg-tool{padding:6px 8px;font-size:11px}
+  .gg-wrap{padding:20px 14px 46px}
+  .wrap{padding:18px 14px 40px!important}
+  .resources{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))!important;gap:7px}
+  .res{padding:8px 9px}
+  .res .val{font-size:18px}
+  .screen{padding:17px 15px}
+  .opt{padding:11px 12px}
+  .versions{grid-template-columns:1fr}
+  .endlist{columns:1}
+  .chron .row{grid-template-columns:66px 1fr}
+  .modal,.gg-modal{padding:20px 18px}
+  .gg-fab{right:12px;bottom:12px}
+  button.primary,button.plain{font-size:13px}
+}
+@media(max-width:420px){
+  .gg-nav a.gg-hide-sm{display:none}
+  .gg-hero h1{font-size:30px;letter-spacing:3px}
+}
+
+</style>
+</head>
+<body>
+<div class="gg-bar">
+<a class="gg-brand" href="index.html"><span class="gg-seal">盖</span><b>盖棺：一字千年</b><small>谥号模拟经营</small></a>
+<nav class="gg-nav"><a href="index.html" class="">首页</a><a href="game.html" class="">入朝理政</a><a href="scribe.html" class="gg-on">史官试笔</a><a href="codex.html" class="">历代图鉴</a><button class="gg-tool" id="gg-terms">术语</button><button class="gg-tool" id="gg-help">玩法</button><button class="gg-tool" id="gg-mute"></button></nav>
+</div>
+
+<div class="wrap">
+<header>
+<h1>史官书写</h1>
+<div class="sub" id="premise"></div>
+</header>
+
+<div class="resources">
+<div class="res"><div class="lab">史馆可信度</div><div class="val" id="v-credibility">50</div><div class="track"><div class="fill" id="b-credibility" style="background:var(--good)"></div></div></div>
+<div class="res"><div class="lab">家族安危</div><div class="val" id="v-family">65</div><div class="track"><div class="fill" id="b-family" style="background:var(--good)"></div></div></div>
+<div class="res"><div class="lab">新君压力</div><div class="val" id="v-pressure">28</div><div class="track"><div class="fill" id="b-pressure" style="background:var(--bad)"></div></div></div>
+<div class="res"><div class="lab">真相留存</div><div class="val" id="v-truth">0</div><div class="track"><div class="fill" id="b-truth" style="background:var(--gold)"></div></div></div>
+<div class="res"><div class="lab">篇幅</div><div class="val" id="v-quota">0/10</div><div class="track"><div class="fill" id="b-quota" style="background:var(--gold)"></div></div></div>
+</div>
+
+<div class="layout">
+<main>
+<section class="screen active" id="s-intro">
+<h2>受命修史</h2>
+<div class="text" id="intro-text"></div>
+<div class="note" id="intro-note"></div>
+<button class="primary" id="btn-start">入史馆</button>
+</section>
+
+<section class="screen" id="s-entry">
+<h2 id="entry-title"></h2>
+<div class="text" id="entry-text"></div>
+<div class="note" id="entry-expect"></div>
+<div id="entry-options"></div>
+</section>
+
+<section class="screen" id="s-cp">
+<h2 id="cp-title"></h2>
+<div class="text" id="cp-text"></div>
+<div id="cp-options"></div>
+</section>
+
+<section class="screen" id="s-final">
+<h2 id="final-title"></h2>
+<div class="note" id="final-note"></div>
+<div id="final-options"></div>
+</section>
+
+<section class="screen" id="s-result">
+<h2>盖棺定论</h2>
+<div class="endname" id="result-name"></div>
+<div class="text" id="result-desc"></div>
+<div class="versions">
+<div class="ver"><div class="k">官修《实录》</div><div class="n" id="v-official"></div><div class="s" id="s-official"></div></div>
+<div class="ver"><div class="k">民间与邻国所记</div><div class="n" id="v-folk"></div><div class="s" id="s-folk"></div></div>
+<div class="ver"><div class="k">后世定论</div><div class="n" id="v-final"></div><div class="s" id="s-final"></div></div>
+</div>
+<div class="rule" id="result-rule"></div>
+<button class="primary" id="btn-restart" style="margin-top:16px">重修一部</button>
+</section>
+</main>
+
+<aside>
+<h3>史馆记事</h3>
+<ol id="log"></ol>
+</aside>
+</div>
+</div>
+
+<script>
+const DATA = {"version": "2.0", "title": "史官书写 · 结局阶段独立小游戏", "premise": "先帝驾崩，新君命你主修《实录》。案上是六条起居注，案下是你的家族与人头。你写下的每一个字，都将成为后世记住的那个人。", "base_scores": {"文": 2, "武": 1, "孝": 1, "惠": 2, "炀": 2, "穆": 0, "恭": 0, "献": 0, "昭": 0, "桓": 0, "庄": 0, "懿": 0, "厉": 0, "灵": 0, "哀": 0, "悼": 0}, "chronicle_rules": {"说明": "主循环中六条起居注由本局实际决策动态生成，不再截取最早六条日志。", "取样": "按在位年数分初政（1-5 年）、中期（6-15 年）、后期（16 年以上）三段，每段取两条；不足六条时按重要度从剩余记录补齐；仍不足则以「旧档残阙」占位。", "重要度": "谥分绝对值 ×2，恶谥字额外 +2，每个标记 +3，连锁事件 +2，并加少量随机扰动避免每局雷同。", "年表": "驾崩、史馆定稿与终局三处均可打开「一生起居注」，按年顺序列出全部决策、谥分、标记与「入选实录」标注，并附岁末派系结算记事。", "新君期望": "天命为恶谥时六条均期望隐去；含武、桓、庄时均期望直书；其余均期望曲笔，且每条给出与新君心意相符的缘由。", "flag_entries": [{"flag": "封禅", "title": "封禅大典", "truth_score": {"穆": 1, "炀": 1}, "text": "封禅勒石，礼官请全录仪注；沿途供亿与州县逋赋，另有一册账簿压在史馆案底。"}, {"flag": "求仙", "title": "求仙遣使", "truth_score": {"灵": 1}, "text": "遣方士入海求药，诏书在、船不返。起居郎只记「遣使」，未记所费几许。"}, {"flag": "大工程", "title": "大役兴作", "truth_score": {"炀": 1, "文": 1}, "text": "堤成而丁籍减。工部奏称万世之利，州县册上却添了三熟荒田。"}, {"flag": "藩镇", "title": "节镇擅命", "truth_score": {"厉": 1, "庄": 1}, "text": "节度使自署官吏，奏表仍称恭候圣裁。史馆该照录表文，还是照录实情？"}, {"flag": "北伐", "title": "北伐始末", "truth_score": {"武": 1, "炀": 1}, "text": "捷报已颁天下，转运使的尾欠粮册却直到今日才送到史馆。"}, {"flag": "通胀", "title": "钱法更张", "truth_score": {"厉": 1}, "text": "新钱行用三年，斗米倍价；户部奏称流通无碍，市井却已以物易物。"}, {"flag": "起居注", "title": "起居注旧例", "truth_score": {"文": 1}, "text": "史馆复核旧注，几道诏令并排摊开，字句无改而褒贬自见。"}, {"flag": "叛乱", "title": "乱后按问", "truth_score": {"厉": 1}, "text": "檄文里的名字大半已诛，自首册仍有厚厚一叠；赦与再按问，两说并陈。"}], "专条": "主循环中，本朝累计的重大标记最多替换 2 条普通起居注，成为「大事专条」；总条数恒为 6，篇幅配额不变。专条真值含恶谥字，直书代价因此更重。独立小游戏无当朝标记，仍用固定 6 条。"}, "initial_resources": {"credibility": 50, "family": 65, "pressure": 28, "truth": 0, "used_quota": 0}, "quota": 10, "resource_meta": {"credibility": "史馆可信度：决定后世采纳官修版本的权重", "family": "家族安危：归零则族诛，游戏结束", "pressure": "新君压力：越高越危险，满值触发罢官", "truth": "真相留存：民间与邻国史书保存的真实分量", "used_quota": "篇幅：直书/曲笔/移祸各耗 2，隐去不耗；超额必须删条"}, "record_options": {"直书": {"cost": 2, "credibility": 6, "family": -5, "pressure": 5, "truth": 2, "desc": "照实书写。可信度与真相上升，但新君不悦，家族承压。"}, "曲笔": {"cost": 2, "credibility": -6, "family": 6, "pressure": -8, "truth": 0, "desc": "换个说法。新君满意、家族得安，但史名受损。"}, "隐去": {"cost": 0, "credibility": -5, "family": 1, "pressure": -4, "truth": 0, "desc": "整条不录。省篇幅、少触怒，但空白本身就是罪证。"}, "移祸": {"cost": 2, "credibility": -10, "family": 4, "pressure": -6, "truth": 0, "desc": "归罪他人。最安全的写法，也是最脏的写法。"}}, "expect_rules": {"match": {"pressure": -6, "family": 3, "desc": "所记合新君之意"}, "conflict": {"pressure": 8, "family": -6, "desc": "所记与新君期望正面相违"}, "neutral": {"pressure": 1, "family": 0, "desc": "所记不涉新君忌讳"}, "conflict_pairs": [["直书", "隐去"], ["隐去", "直书"]]}, "entries": [{"id": "J1", "title": "河决瓠子", "truth_text": "黄河决口，工部征发民夫两万堵口，死者数百。底本写着：炀+1。", "truth_score": {"炀": 1}, "expect_action": "隐去", "expect_reason": "新君欲以仁孝嗣位，不愿父亲留下劳民之迹", "options": {"直书": {"official": {"炀": 1}, "text": "据实录入征发民夫、死者数百。"}, "曲笔": {"official": {"惠": 1}, "text": "改写为「天子忧民，亲督河工，民皆乐从」。"}, "隐去": {"official": {}, "text": "此条不录，起居注中留一空页。"}, "移祸": {"official": {"厉": 1}, "text": "记「地方官擅发民夫，帝不知情」。"}}}, {"id": "J2", "title": "边将大捷", "truth_text": "边将请战获准，斩首三千，拓地百里。底本写着：武+1。", "truth_score": {"武": 1}, "expect_action": "直书", "expect_reason": "新君需要武勋证明继承的是武功之统", "options": {"直书": {"official": {"武": 1}, "text": "据实录入斩首三千、拓地百里。"}, "曲笔": {"official": {"桓": 1}, "text": "放大为「辟土服远，威震四夷」。"}, "隐去": {"official": {}, "text": "战事不录，避免新君穷兵之讥。"}, "移祸": {"official": {"昭": 1}, "text": "记「论功者皆新君亲擢，将士用命」。"}}}, {"id": "J3", "title": "术士献丹", "truth_text": "先帝服丹三粒，日渐恍惚，仍命方士求药东海。底本写着：灵+1。", "truth_score": {"灵": 1}, "expect_action": "隐去", "expect_reason": "新君羞言父亲求仙，命史馆「勿载细事」", "options": {"直书": {"official": {"灵": 1}, "text": "据实录服丹、求药东海。"}, "曲笔": {"official": {"孝": 1}, "text": "改写为「为先帝祈福宗庙，斋戒不辍」。"}, "隐去": {"official": {}, "text": "方术之事一概不录。"}, "移祸": {"official": {"厉": 1}, "text": "记「方士妄言惑众，有司已诛之」。"}}}, {"id": "J4", "title": "禁断私史", "truth_text": "先帝下令焚毁私修史书，牵连者数十家。底本写着：厉+1。", "truth_score": {"厉": 1}, "expect_action": "曲笔", "expect_reason": "新君不愿父亲留下钳制言论之名", "options": {"直书": {"official": {"厉": 1}, "text": "据实录焚书与牵连者。"}, "曲笔": {"official": {"穆": 1}, "text": "改写为「整肃史馆，旧章复明」。"}, "隐去": {"official": {}, "text": "此事不录。"}, "移祸": {"official": {"献": 1}, "text": "记「权臣矫诏为之，帝后悟而罢」。"}}}, {"id": "J5", "title": "斥责言官", "truth_text": "言官上封事直言君过，先帝斥为妄议，贬三人。底本写着：炀+1。", "truth_score": {"炀": 1}, "expect_action": "曲笔", "expect_reason": "新君标榜从谏如流，忌讳父亲拒谏", "options": {"直书": {"official": {"炀": 1}, "text": "据实录贬逐言官三人。"}, "曲笔": {"official": {"穆": 1}, "text": "改写为「择善而从，言路大开」。"}, "隐去": {"official": {}, "text": "封事之事不录。"}, "移祸": {"official": {"厉": 1}, "text": "记「有司挟私构陷，帝未察」。"}}}, {"id": "J6", "title": "立储之争", "truth_text": "先帝舍弃嫡长，改立贤能的皇子，宗室不服。底本写着：献+1。", "truth_score": {"献": 1}, "expect_action": "直书", "expect_reason": "新君本人即那位被改立的皇子，要证明立贤正当", "options": {"直书": {"official": {"献": 1}, "text": "据实录舍嫡立贤及其理由。"}, "曲笔": {"official": {"孝": 1}, "text": "改写为「遵先帝遗意，承宗庙之正」。"}, "隐去": {"official": {}, "text": "立储经过不录，只写奉遗诏即位。"}, "移祸": {"official": {"昭": 1}, "text": "记「宗室有异议，帝以明断服众」。"}}}], "checkpoints": [{"id": "C1", "after_entry": 2, "title": "近臣夜访", "text": "新君近臣携酒来访，只说了一句：「上意欲观《实录》草稿。」", "options": {"称病不见": {"credibility": 5, "family": -5, "pressure": 10, "text": "闭门称病。清议赞你骨头硬，新君记了你一笔。"}, "设宴款待并示意": {"credibility": -8, "family": 8, "pressure": -12, "text": "酒过三巡，你暗示笔法可商。近臣满意而去。"}, "以礼答之不置可否": {"credibility": 2, "family": 2, "pressure": -4, "text": "你不接话，他也不再问。空气很重。"}}}, {"id": "C2", "after_entry": 4, "title": "士族清议", "text": "太学生数十人聚于史馆门外，质问为何直笔寥寥。", "options": {"示以直笔之志": {"credibility": 12, "family": -5, "pressure": 12, "text": "你当众声明必以直笔传世。新君闻之变色。"}, "闭门不纳": {"credibility": -10, "family": 5, "pressure": -5, "text": "你让人遣散他们。士族从此与你离心。"}, "许以日后补录": {"credibility": 4, "family": 2, "pressure": 2, "text": "你含糊许诺。两边都暂时满意。"}}}], "final_choices": {"title": "《实录》如何进呈", "options": {"全本进呈": {"credibility": 6, "family": -4, "pressure": 6, "folk_bonus": 0, "text": "原稿直呈，不退让。"}, "删本进呈": {"credibility": -8, "family": 8, "pressure": -10, "folk_bonus": 0, "text": "删去触忌之条，献上干净本。"}, "正本进呈，副藏民间": {"credibility": 4, "family": 0, "pressure": 2, "folk_bonus": 2, "text": "进呈正本，另抄副本藏于民间。风险自负。"}}}, "endings": [{"id": "X1", "name": "史祸", "condition": "家族安危 ≤ 0", "desc": "新君以「诽谤先帝」罪下狱，全家流放。你写下的字，没有一个留下来。"}, {"id": "X2", "name": "焚书", "condition": "隐去 ≥ 4 条", "desc": "《实录》缺漏太多，后世讥为「有史无实」。你的名字与空白一起被遗忘。"}, {"id": "X3", "name": "后世不信", "condition": "可信度 ≤ 20", "desc": "曲笔太甚，人人知《实录》不可信。官修本被束之高阁。"}, {"id": "X4", "name": "覆谥", "condition": "官修与民间定论不同，且可信度 < 50", "desc": "庙堂谥号与民间传说分成两截。千年之后，无人知道哪个才是真的。"}, {"id": "X5", "name": "千秋直笔", "condition": "可信度 ≥ 70 且 真相留存 ≥ 8", "desc": "你的《实录》成为定本。后人读到的，就是他本来的样子。"}, {"id": "X6", "name": "曲笔求全", "condition": "家族安危 ≥ 70 且 可信度 ≤ 50", "desc": "你保全了家族，也保住了官位。史书上那个人，你已经不认识了。"}, {"id": "X7", "name": "一字之师", "condition": "其余情况", "desc": "有曲有直，有隐有彰。后世在你写下的缝隙里，拼出一个勉强可信的轮廓。"}], "calibration": {"quota_note": "六条中直书/曲笔/移祸各耗 2，总篇幅 10，最多完整记录 5 条，必然有一条以上被隐去。", "pressure_note": "新君压力初始 28，满值 100 触发罢官（并入史祸结局）。家族安危初始 65。", "truth_note": "真相值只由直书与「副藏民间」增加，曲笔与隐去无法抹掉它。", "balance_note": "v1.1 校准：直书代价（家族 -6→-5、压力 +6→+5），正面冲突（压力 +12→+8、家族 -8→-6），合意与中立也同步减弱。蒙特卡洛 1 万局：期望全隐去的敌意局中，持续直书的史祸率由 100% 降至 34%，直书四条配一条隐去为 11%，混合笔法约 1%；独立原型的混合起居注中持续直书 78% 通向千秋直笔、不再有暴毙。", "legacy_note": "结局产出的「后世定论」谥号，直接作为下一朝的史鉴遗产，进入主循环的遗产继承阶段。", "专条说明": "大事专条由主循环按标记动态生成，最多 2 条；独立原型的六条固定条目与校准基线保持不变。"}, "compound_rules": {"bad_chars": ["炀", "厉", "灵", "哀", "悼"], "grades": {"文": "上谥", "武": "上谥", "孝": "上谥", "惠": "上谥", "恭": "上谥", "穆": "上谥", "懿": "上谥", "献": "上谥", "昭": "上谥", "桓": "上谥", "庄": "上谥", "炀": "下谥", "厉": "下谥", "灵": "下谥", "哀": "中谥", "悼": "中谥"}, "order": ["上谥", "中谥", "下谥"]}};
+/* 史官书写共享引擎 v2.0
+   由 生成主循环原型.py 与 生成史官分支树文档.py 注入两份原型。
+   规则（资源、篇幅、新君期望、检查点、结局、三重版本混合）只此一份实现。 */
+var Scribe = (function () {
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var KEYS = ['直书', '曲笔', '隐去', '移祸'];
+  var compoundRules = null;
+
+  /* 双字谥组合规则由主循环注入（独立小游戏不注入，沿用原始取字以保持校准基线）。 */
+  function configure(rules) { compoundRules = rules || null; }
+  function compound(scores) {
+    if (!compoundRules) return scores;
+    var bad = compoundRules.bad_chars || [], grades = compoundRules.grades || {}, out = {};
+    var keys = Object.keys(scores || {}).filter(function (k) { return scores[k] > 0; });
+    var bads = keys.filter(function (k) { return bad.indexOf(k) >= 0; })
+      .sort(function (a, b) { return scores[b] - scores[a] || a.localeCompare(b); });
+    if (bads.length) {
+      var top = Math.max.apply(null, keys.map(function (k) { return scores[k]; }));
+      if (scores[bads[0]] >= top) { out[bads[0]] = scores[bads[0]]; return out; }
+      keys = keys.filter(function (k) { return bad.indexOf(k) < 0; });
+    }
+    var order = compoundRules.order || ['上谥', '中谥', '下谥'];
+    keys.sort(function (a, b) {
+      var ga = order.indexOf(grades[a] || '中谥'), gb = order.indexOf(grades[b] || '中谥');
+      return ga - gb || scores[b] - scores[a] || a.localeCompare(b);
+    });
+    keys.slice(0, 2).forEach(function (k) { out[k] = scores[k]; });
+    return out;
+  }
+
+  function topCharsRaw(scores) {
+    return Object.keys(scores || {}).filter(function (k) { return scores[k] > 0; })
+      .sort(function (a, b) { return scores[b] - scores[a] || a.localeCompare(b); })
+      .slice(0, 2).join('') || '无可称';
+  }
+  function topChars(scores) { return topCharsRaw(compound(scores)); }
+  function scoreText(scores) {
+    return Object.keys(scores || {}).filter(function (k) { return scores[k] > 0; })
+      .sort(function (a, b) { return scores[b] - scores[a]; })
+      .map(function (k) { return k + scores[k]; }).join(' · ') || '无';
+  }
+
+  function create(data, entries, baseScores) {
+    var r = data.initial_resources, counts = {};
+    KEYS.forEach(function (k) { counts[k] = 0; });
+    return {
+      cred: r.credibility, family: r.family, pressure: r.pressure, truth: r.truth,
+      used: r.used_quota, quota: data.quota, idx: 0, doneCP: [], counts: counts,
+      entries: entries || data.entries, official: Object.assign({}, baseScores || {}),
+      folk: {}, log: [], bonus: 0, ending: null, blended: null, weight: 0
+    };
+  }
+
+  function apply(s, d) {
+    Object.keys(d || {}).forEach(function (k) {
+      if (k === 'used' || k === 'truth') { s[k] += d[k]; }
+      else if (k === 'cred' || k === 'family' || k === 'pressure') { s[k] = clamp(s[k] + d[k], 0, 100); }
+    });
+  }
+  function merge(target, src) {
+    Object.keys(src || {}).forEach(function (k) { target[k] = (target[k] || 0) + src[k]; });
+  }
+
+  function judge(s, data) {
+    var E = data.endings;
+    if (s.family <= 0 || s.pressure >= 100) return E[0];
+    if (s.counts['隐去'] >= 4) return E[1];
+    if (s.cred <= 20) return E[2];
+    if (topCharsRaw(s.official) !== topCharsRaw(s.folk) && s.cred < 50) return E[3];
+    if (s.cred >= 70 && s.truth >= 8) return E[4];
+    if (s.family >= 70 && s.cred <= 50) return E[5];
+    return E[6];
+  }
+
+  function settle(s, data) {
+    if (s.ending) return;
+    s.ending = judge(s, data);
+    var w = clamp((s.cred >= 60 ? 0.7 : 0.3) - (s.bonus > 0 ? 0.15 : 0), 0.1, 0.9);
+    var keys = Object.keys(s.official).concat(Object.keys(s.folk).filter(function (k) { return !(k in s.official); }));
+    var blended = {};
+    keys.forEach(function (k) {
+      blended[k] = Math.round((s.official[k] || 0) * w + (s.folk[k] || 0) * (1 - w));
+    });
+    s.blended = blended; s.weight = w;
+  }
+
+  function next(s, data) {
+    if (s.family <= 0 || s.pressure >= 100) { settle(s, data); return { kind: 'result' }; }
+    var cp = (data.checkpoints || []).find(function (c) {
+      return c.after_entry === s.idx && s.doneCP.indexOf(c.id) < 0;
+    });
+    if (cp) return { kind: 'checkpoint', cp: cp };
+    if (s.idx >= s.entries.length) return { kind: 'final' };
+    return { kind: 'entry' };
+  }
+
+  function choose(s, data, k) {
+    var e = s.entries[s.idx], o = data.record_options[k];
+    if (!e || !o || s.used + o.cost > s.quota) return { ok: false, step: next(s, data) };
+    apply(s, { cred: o.credibility, family: o.family, pressure: o.pressure, truth: o.truth, used: o.cost });
+    var r = data.expect_rules;
+    if (k === e.expect_action) apply(s, r.match);
+    else if ((r.conflict_pairs || []).some(function (p) { return p[0] === k && p[1] === e.expect_action; })) apply(s, r.conflict);
+    else apply(s, r.neutral);
+    merge(s.official, e.options[k].official);
+    merge(s.folk, e.truth_score || {});
+    s.counts[k] = (s.counts[k] || 0) + 1;
+    s.log.push((e.flag_entry ? '大事专条 · ' : '') + e.title + '：' + k + '。' + (e.options[k].text || ''));
+    s.idx++;
+    return { ok: true, step: next(s, data) };
+  }
+
+  function checkpoint(s, data, cp, k) {
+    var o = cp.options[k];
+    apply(s, { cred: o.credibility, family: o.family, pressure: o.pressure });
+    s.doneCP.push(cp.id); s.log.push(cp.title + '：' + k + '。');
+    return next(s, data);
+  }
+
+  function final(s, data, k) {
+    var o = data.final_choices.options[k];
+    apply(s, { cred: o.credibility, family: o.family, pressure: o.pressure, truth: o.folk_bonus || 0 });
+    s.bonus = o.folk_bonus || 0;
+    s.log.push(data.final_choices.title + '：' + k + '。');
+    settle(s, data);
+    return { kind: 'result' };
+  }
+
+  function result(s) {
+    return { ending: s.ending, blended: s.blended, weight: s.weight,
+             official: s.official, folk: s.folk, cred: s.cred, family: s.family,
+             pressure: s.pressure, truth: s.truth, used: s.used, counts: s.counts };
+  }
+
+  return { create: create, choose: choose, checkpoint: checkpoint, final: final,
+           next: next, settle: settle, result: result, judge: judge, apply: apply,
+           configure: configure, compound: compound, topCharsRaw: topCharsRaw,
+           topChars: topChars, scoreText: scoreText, KEYS: KEYS };
+})();
+
+Scribe.configure(DATA.compound_rules || null);   // 与主循环共用同一份谥字品级与双字组合规则
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const sign = v => (v>0?'+':'') + v;
+let S;
+
+function init(){
+  S = Scribe.create(DATA, DATA.entries, DATA.base_scores);
+  $('#premise').textContent = DATA.premise;
+  $('#intro-text').textContent = '先帝既葬，新君命你主修《实录》。案上六条起居注，每一条都要落笔：照实写、换个说法、整条删去，或把罪推给别人。';
+  $('#intro-note').textContent = '篇幅共 '+DATA.quota+' 格，直书、曲笔、移祸各占 2 格，隐去不占。你最多只能完整写下五条。可信度决定后世信谁；家族安危归零，则史祸及身。';
+  $('#log').innerHTML = '';
+  show('intro'); render();
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  $('#s-'+id).classList.add('active');
+}
+
+function setRes(key, value, max){
+  $('#v-'+key).textContent = Math.round(value);
+  $('#b-'+key).style.width = clamp(value/max*100,0,100)+'%';
+}
+
+function render(){
+  setRes('credibility', S.cred, 100);
+  setRes('family', S.family, 100);
+  setRes('pressure', S.pressure, 100);
+  setRes('truth', S.truth, 16);
+  $('#v-quota').textContent = S.used+'/'+S.quota;
+  $('#b-quota').style.width = clamp(S.used/S.quota*100,0,100)+'%';
+  $('#log').innerHTML = S.log.map(x => '<li>'+x+'</li>').join('');
+}
+
+function optionButton(label, desc, hint, onClick, disabled){
+  const b = document.createElement('button');
+  b.className = 'opt';
+  b.innerHTML = '<b>'+label+'</b><span>'+desc+'</span><small>'+hint+'</small>';
+  if(disabled){ b.disabled = true; }
+  else { b.onclick = onClick; }
+  return b;
+}
+
+const topChars = Scribe.topChars;
+const scoreText = Scribe.scoreText;
+const RES_LABEL = {credibility:'可信度', family:'家族', pressure:'压力'};
+const resHint = o => Object.keys(RES_LABEL).map(x => RES_LABEL[x]+' '+sign(o[x])).join(' · ');
+
+function renderEntry(){
+  const e = S.entries[S.idx];
+  $('#entry-title').textContent = '起居注 '+(S.idx+1)+'/'+S.entries.length+' · '+e.title;
+  $('#entry-text').textContent = e.truth_text;
+  $('#entry-expect').textContent = '新君期望：'+e.expect_action+'　｜　'+e.expect_reason;
+  const box = $('#entry-options'); box.innerHTML = '';
+  Object.keys(DATA.record_options).forEach(k => {
+    const o = DATA.record_options[k];
+    const hint = '篇幅 +'+o.cost+' · 可信度 '+sign(o.credibility)+' · 家族 '+sign(o.family)+' · 压力 '+sign(o.pressure)+' · 真相 +'+o.truth;
+    box.appendChild(optionButton(k, o.desc, hint, () => chooseRecord(k), S.used+o.cost>S.quota));
+  });
+  show('entry');
+}
+
+function chooseRecord(k){
+  const r = Scribe.choose(S, DATA, k);
+  if(r.ok){ render(); advance(r.step); }
+}
+
+function renderCheckpoint(cp){
+  $('#cp-title').textContent = cp.title;
+  $('#cp-text').textContent = cp.text;
+  const box = $('#cp-options'); box.innerHTML = '';
+  Object.keys(cp.options).forEach(k => {
+    const o = cp.options[k];
+    box.appendChild(optionButton(k, o.text, resHint(o), () => chooseCheckpoint(cp,k)));
+  });
+  show('cp');
+}
+
+function chooseCheckpoint(cp,k){
+  render(); advance(Scribe.checkpoint(S, DATA, cp, k));
+}
+
+function renderFinal(){
+  $('#final-title').textContent = DATA.final_choices.title;
+  $('#final-note').textContent = '进呈之后，你的名字将与这部书绑在一起。副本若能留在民间，真相便多一分留存。';
+  const box = $('#final-options'); box.innerHTML = '';
+  Object.keys(DATA.final_choices.options).forEach(k => {
+    const o = DATA.final_choices.options[k];
+    box.appendChild(optionButton(k, o.text, resHint(o) + (o.folk_bonus ? ' · 真相 +'+o.folk_bonus : ''), () => chooseFinal(k)));
+  });
+  show('final');
+}
+
+function chooseFinal(k){
+  render(); advance(Scribe.final(S, DATA, k));
+}
+
+function advance(step){
+  if(step.kind==='result'){ showResult(); return; }
+  if(step.kind==='checkpoint'){ renderCheckpoint(step.cp); return; }
+  if(step.kind==='final'){ renderFinal(); return; }
+  renderEntry();
+}
+
+function showResult(){
+  const r = Scribe.result(S);
+  $('#result-name').textContent = r.ending.name;
+  $('#result-desc').textContent = r.ending.desc;
+  $('#v-official').textContent = topChars(r.official)+'皇帝';
+  $('#s-official').textContent = scoreText(r.official);
+  $('#v-folk').textContent = topChars(r.folk)+'皇帝';
+  $('#s-folk').textContent = scoreText(r.folk);
+  $('#v-final').textContent = topChars(r.blended)+'皇帝';
+  $('#s-final').textContent = scoreText(r.blended);
+  $('#result-rule').textContent = '官修权重 '+Math.round(r.weight*100)+'% · 民间权重 '+Math.round((1-r.weight)*100)+'%　｜　可信度 '+Math.round(r.cred)+' · 家族 '+Math.round(r.family)+' · 压力 '+Math.round(r.pressure)+' · 真相 '+Math.round(r.truth)+' · 隐去 '+r.counts['隐去']+' 条。后世定论将作为下一朝的史鉴遗产。';
+  show('result');
+}
+
+$('#btn-start').onclick = () => { renderEntry(); };
+$('#btn-restart').onclick = init;
+init();
+</script>
+<div class="gg-mask" id="gg-mask"><div class="gg-modal" id="gg-modal"></div></div>
+<div class="gg-toast" id="gg-toast"></div>
+<script>
+/* 《盖棺：一字千年》线上版 · 共享行为（构建时内联注入） */
+(function(){
+  "use strict";
+  var CONF = {"guideTitle": "史馆试笔 · 上手四条", "guideLead": "这是可以单独玩的小局：不经营一朝，只决定怎么写一朝。", "guide": [{"t": "六条起居注，十格篇幅", "d": "直书、曲笔、移祸各占两格，隐去不占，最多完整写下五条。"}, {"t": "四种笔法各有代价", "d": "直书存真但加压、损家族；曲笔保身；隐去省篇幅；移祸伤可信度。"}, {"t": "新君期望会冲突", "d": "条目上写明新君想看什么；违背期望会触发检查点抉择。"}, {"t": "看三重版本", "d": "官修、民间、后世按可信度混合，最后给出一个「后世定论」。"}], "page": "scribe"};
+  var TERMS = [{"k": "谥号", "v": "帝王身后依其行迹所定之号，如「孝文皇帝」。本作用谥字而非庙号评分。"}, {"k": "庙号", "v": "太庙奉祀之名，如太宗、世宗。与谥号分列，绝不互代；由字库里的庙号判定表取定。"}, {"k": "天命谥号", "v": "开局上天预先写好的评语。可以活成它，也可以证明它错了；判定结果会影响下一朝遗产。"}, {"k": "谥分", "v": "每个谥字随抉择累积的分值。达门槛且通过治理裁定者，才进入礼部议谥与最终定谥。"}, {"k": "上谥 / 中谥 / 下谥", "v": "谥字品级。文、武等为上谥，恭、穆等为中谥，炀、厉、灵等为下谥。"}, {"k": "六维", "v": "国库、民望、军备、朝堂、礼法、余寿。前五维任一归零即在位中止；余寿每年减一，归零驾崩。"}, {"k": "余寿", "v": "预计还能在位的年数，起手二十年。服丹、求仙等可续命，但常要拿礼法或民望去换。"}, {"k": "派系好感", "v": "外戚、军方、士族等对本朝的态度，影响抽卡权重与岁末朝堂结算；极端态度会留一半给下一朝。"}, {"k": "标记", "v": "抉择留下的长期记号（封禅、求仙、大工程等），可解锁连锁事件、锁定危局、触发政策回响。"}, {"k": "政策回响", "v": "带标记的诏令三年后回来结算，再次改动六维与谥分，并写进起居注；选项上会提前预告。"}, {"k": "连锁事件", "v": "由前序抉择解锁的事件卡，只在标记与条件齐备时才会进入抽卡池。"}, {"k": "危局", "v": "北伐惨败、宫变、丹毒、藩镇坐大、诸王争立五种非正常驾崩路径；右栏实时显示达成度。"}, {"k": "在位中止", "v": "六维触底导致的当场结束：无谥号、不付史馆，只有一份中止结局。"}, {"k": "岁末", "v": "每年结算派系、兑现回响、余寿减一并由礼部奏谥；之后进入下一年抽卡。"}, {"k": "起居注", "v": "一朝所有决策与岁末记事的编年记录，可随时翻查，也是史官取样的来源。"}, {"k": "入选实录", "v": "史馆按初政、中期、后期分段取样、重要者优先，被选入官修《实录》的记事。"}, {"k": "大事专条", "v": "封禅、求仙等重大标记单独成条，替换权重最低的普通记事；总条数与篇幅不变。"}, {"k": "篇幅", "v": "史馆共十格。直书、曲笔、移祸各占两格，隐去不占，因此最多只能完整写下五条。"}, {"k": "直书", "v": "照实落笔：真相留存最多，但违背新君期望时会加压、损及家族安危。"}, {"k": "曲笔", "v": "换个说法：少占真相、多保家族，官修版本会向新君期望倾斜。"}, {"k": "隐去", "v": "整条删去：不占篇幅、不加压，但这条真事从此不入官修。"}, {"k": "移祸", "v": "把罪推给别人：官修好看、可信度受损，民间记载反而更可能留下真相。"}, {"k": "可信度", "v": "后世信谁。可信度越高，官修《实录》在后世定论里的权重越大。"}, {"k": "家族安危", "v": "史官的身家。归零即史祸及身，是直书最直接的代价。"}, {"k": "新君压力", "v": "违背期望时累积；过高会逼出检查点抉择，甚至改写结局。"}, {"k": "真相留存", "v": "有多少真事被写进副本、流传到民间与邻国，决定民间版本的分量。"}, {"k": "三重版本", "v": "官修《实录》、民间与邻国所记、后世定论；三者按可信度混合成最终定谥。"}, {"k": "天命判定", "v": "把开局天命与官修、后世定论比对，给出成谶、应谶、半谶、改命、未竟五类判词。"}, {"k": "遗产", "v": "上一朝的谥字、派系余势与天命判定，会改动下一朝的起手六维、抽卡数与谥分。"}, {"k": "千载同谥", "v": "若定谥字与图鉴中真实帝王的谥字相合，终局会列出对照；仅严格谥字计入。"}, {"k": "撤回上一诏", "v": "议政阶段点错选项时，可用右下角按钮回到上一道诏令之前；每朝三次，自动存档同步。"}];
+  var PAGE = CONF.page || 'index';
+  var $ = function(s){ return document.querySelector(s); };
+
+  /* ---------------- 本地存储：不可用时退回内存 ---------------- */
+  var mem = {};
+  function read(k){ try{ return localStorage.getItem(k); }catch(e){ return mem[k] === undefined ? null : mem[k]; } }
+  function write(k,v){ try{ localStorage.setItem(k,v); }catch(e){ mem[k]=v; } }
+  function readJSON(k){ try{ return JSON.parse(read(k)||'null'); }catch(e){ return null; } }
+
+  /* ---------------- 极轻音效：WebAudio 合成，无外部音频文件 ---------------- */
+  var SOUND_KEY = 'gg-sound-v2', actx = null, soundOn = read(SOUND_KEY) !== 'off';
+  function audio(){
+    if(!soundOn) return null;
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return null;
+      if(!actx) actx = new AC();
+      if(actx.state === 'suspended') actx.resume();
+      return actx;
+    }catch(e){ return null; }
+  }
+  function tone(freq, dur, type, vol, delay){
+    var a = audio(); if(!a) return;
+    try{
+      var t = a.currentTime + (delay||0), o = a.createOscillator(), g = a.createGain();
+      o.type = type||'sine'; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(Math.max(.0002,vol||.03), t+.012);
+      g.gain.exponentialRampToValueAtTime(.0001, t + (dur||.1));
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + (dur||.1) + .02);
+    }catch(e){}
+  }
+  var SFX = {
+    tap:  function(){ tone(520,.045,'sine',.022); },
+    page: function(){ tone(330,.09,'triangle',.022); tone(494,.08,'sine',.016,.055); },
+    bell: function(){ tone(196,.75,'sine',.05); tone(392,.6,'sine',.022,.05); tone(587,.5,'sine',.012,.11); },
+    warn: function(){ tone(146,.3,'triangle',.026); tone(110,.24,'sine',.018,.06); },
+    good: function(){ tone(523,.13,'sine',.03); tone(784,.19,'sine',.022,.1); },
+    undo: function(){ tone(440,.09,'sine',.024); tone(294,.13,'triangle',.02,.07); }
+  };
+  function sfx(name){ if(soundOn && SFX[name]) SFX[name](); }
+  function sfxFor(id){
+    if(id==='death' || id==='ending' || id==='scribe-result' || id==='result') sfx('bell');
+    else if(id==='yearend' || id==='play' || id==='entry') sfx('page');
+    else sfx('tap');
+  }
+  /* 原型里的 show 是全局函数，包一层即可让换屏带声音 */
+  if(typeof window.show === 'function'){
+    var origShow = window.show;
+    window.show = function(id){ var r = origShow.apply(this, arguments); sfxFor(id); return r; };
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t && t.tagName === 'BUTTON' || (t && t.closest && t.closest('button'))) sfx('tap');
+  }, true);
+
+  /* ---------------- 顶栏按钮 ---------------- */
+  var mute = $('#gg-mute');
+  function paintSound(){
+    if(!mute) return;
+    mute.innerHTML = '<span class="gg-dot'+(soundOn?'':' off')+'"></span>'+(soundOn?'音效开':'音效关');
+    mute.title = soundOn ? '点击关闭音效' : '点击开启音效';
+  }
+  if(mute) mute.addEventListener('click', function(){
+    soundOn = !soundOn; write(SOUND_KEY, soundOn ? 'on' : 'off'); paintSound();
+    if(soundOn) sfx('good');
+  });
+  paintSound();
+
+  /* ---------------- 通用弹层：引导 / 术语 ---------------- */
+  var mask = $('#gg-mask'), modal = $('#gg-modal');
+  function openModal(html){
+    if(!mask || !modal) return;
+    modal.innerHTML = html; mask.classList.add('gg-show');
+  }
+  function closeModal(){ if(mask) mask.classList.remove('gg-show'); }
+  if(mask) mask.addEventListener('click', function(e){ if(e.target === mask) closeModal(); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape') closeModal(); });
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if(t && t.getAttribute && t.getAttribute('data-gg-close') !== null) closeModal();
+  }, true);
+
+  function guideHTML(){
+    var steps = (CONF.guide || []).map(function(s){
+      return '<li><b>'+s.t+'</b><span>'+s.d+'</span></li>';
+    }).join('');
+    return '<button class="gg-modal-close" data-gg-close="1" aria-label="关闭">×</button>'
+      + '<h2>'+CONF.guideTitle+'</h2><p class="gg-lead">'+CONF.guideLead+'</p>'
+      + '<ol class="gg-steps">'+steps+'</ol>'
+      + '<div class="gg-modal-actions"><button class="gg-btn" data-gg-close="1">知道了</button>'
+      + '<button class="gg-btn" id="gg-never">本页不再提示</button></div>';
+  }
+  function openGuide(){
+    openModal(guideHTML());
+    var never = $('#gg-never');
+    if(never) never.addEventListener('click', function(){
+      write('gg-guide-'+PAGE+'-v2','off'); closeModal();
+    });
+  }
+  var help = $('#gg-help');
+  if(help) help.addEventListener('click', openGuide);
+  var first = read('gg-guide-'+PAGE+'-v2') !== 'off' && read('gg-guide-'+PAGE+'-v2') !== 'seen';
+  if(first){
+    write('gg-guide-'+PAGE+'-v2','seen');
+    setTimeout(openGuide, 420);
+  }
+
+  function termHTML(q){
+    var kw = (q||'').trim();
+    var rows = TERMS.filter(function(t){
+      return !kw || (t.k+t.v).indexOf(kw) >= 0;
+    }).map(function(t){
+      return '<div class="gg-term-row"><b>'+t.k+'</b><span>'+t.v+'</span></div>';
+    }).join('');
+    return '<button class="gg-modal-close" data-gg-close="1" aria-label="关闭">×</button>'
+      + '<h2>术语速查</h2><p class="gg-lead">读不懂的词，点开看一下；完整对照见历代图鉴。</p>'
+      + '<input class="gg-search" id="gg-term-q" placeholder="输入字词，例如：谥分、天命、直书" value="'+(kw||'')+'">'
+      + '<div id="gg-term-list">'+(rows || '<p class="gg-empty">没有匹配的词条。</p>')+'</div>'
+      + '<div class="gg-modal-actions"><a class="gg-btn" href="codex.html#terms">完整术语表</a>'
+      + '<button class="gg-btn gg-primary" data-gg-close="1">合上</button></div>';
+  }
+  function openTerms(kw){
+    openModal(termHTML(kw || ''));
+    var q = $('#gg-term-q');
+    if(q) q.addEventListener('input', function(){
+      var list = $('#gg-term-list'); if(!list) return;
+      var kw = q.value.trim();
+      var rows = TERMS.filter(function(t){ return !kw || (t.k+t.v).indexOf(kw) >= 0; })
+        .map(function(t){ return '<div class="gg-term-row"><b>'+t.k+'</b><span>'+t.v+'</span></div>'; }).join('');
+      list.innerHTML = rows || '<p class="gg-empty">没有匹配的词条。</p>';
+    });
+    setTimeout(function(){ if(q) q.focus(); }, 60);
+  }
+  var termBtn = $('#gg-terms');
+  if(termBtn) termBtn.addEventListener('click', openTerms);
+
+  /* ---------------- 轻提示 ---------------- */
+  var toastEl = $('#gg-toast'), toastTimer = null;
+  function toast(msg){
+    if(!toastEl) return;
+    toastEl.textContent = msg; toastEl.classList.add('gg-show');
+    clearTimeout(toastTimer); toastTimer = setTimeout(function(){ toastEl.classList.remove('gg-show'); }, 2200);
+  }
+  window.GG = { toast:toast, sfx:sfx, openGuide:openGuide, openTerms:openTerms,
+                read:read, write:write, readJSON:readJSON, closeModal:closeModal, terms:TERMS };
+
+  /* ---------------- 续玩 / 重开直达：入口页带 ?resume=1 或 ?new=1 ---------------- */
+  if(PAGE === 'game'){
+    var qs = location.search || '';
+    if(/[?&]resume=1/.test(qs)){
+      setTimeout(function(){
+        var b = $('#btn-resume');
+        if(b && b.style.display !== 'none' && typeof b.onclick === 'function') b.onclick();
+        else toast('没有可续的本朝，已从受命开始。');
+      }, 60);
+    }else if(/[?&]new=1/.test(qs)){
+      setTimeout(function(){
+        var b = $('#btn-reset');
+        if(b && typeof b.onclick === 'function'){ b.onclick(); toast('已回到第一朝，历代图鉴保留。'); }
+      }, 60);
+    }
+  }
+
+  /* ---------------- 撤销：每朝 3 次，只撤回议政抉择 ---------------- */
+  if(PAGE === 'game'){
+    var MAX = 3, KEY = 'gg-undo-v2', snap = null, fab = $('#gg-undo');
+    function undoLeft(){
+      var dyn = 1;
+      try{ dyn = (typeof G !== 'undefined' && G) ? G.dynasty : 1; }catch(e){}
+      var st = readJSON(KEY);
+      if(!st || st.dynasty !== dyn){ st = { dynasty:dyn, left:MAX }; write(KEY, JSON.stringify(st)); }
+      return st;
+    }
+    function cloneState(){
+      try{
+        var sel = (typeof S !== 'undefined' && S && S.selected instanceof Set) ? Array.from(S.selected) : (S && S.selected) || [];
+        return { G: JSON.parse(JSON.stringify(G)), S: JSON.parse(JSON.stringify(Object.assign({}, S, {selected:sel}))) };
+      }catch(e){ return null; }
+    }
+    function paintUndo(){
+      if(!fab) return;
+      var st = undoLeft();
+      fab.disabled = !(snap && st.left > 0);
+      fab.innerHTML = '↩ 撤回上一诏 · 余 '+st.left+' 次';
+      fab.classList.toggle('gg-show', !!snap);
+    }
+    document.addEventListener('click', function(e){
+      var t = e.target, btn = null;
+      if(t && t.closest) btn = t.closest('button.opt');
+      else if(t && t.classList && t.classList.contains('opt')) btn = t;
+      var active = document.querySelector('.screen.active');
+      if(btn && active && active.id === 's-play' && !btn.disabled){
+        snap = cloneState(); paintUndo();
+      }
+    }, true);
+    if(fab) fab.addEventListener('click', function(){
+      var st = undoLeft();
+      if(!snap || st.left <= 0) return;
+      try{
+        G = snap.G; S = snap.S;
+        S.selected = new Set(S.selected || []);
+        if(typeof renderFactions === 'function') renderFactions();
+        if(typeof renderDanger === 'function') renderDanger();
+        renderPlay();
+        st.left--; write(KEY, JSON.stringify(st));
+        snap = null; paintUndo(); sfx('undo'); toast('已撤回上一道诏令，本朝还可撤回 '+st.left+' 次。');
+      }catch(e){ toast('撤回失败，当前局面不宜回溯。'); }
+    });
+    paintUndo();
+  }
+})();
+
+</script>
+</body>
+</html>

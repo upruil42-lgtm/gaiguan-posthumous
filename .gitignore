@@ -1,0 +1,15 @@
+# 平台应用卡与个人工作记录
+*.genie
+.workbuddy/memory/
+.workbuddy/applications.yaml
+
+# 临时语法检查、调试与上传脚本
+.workbuddy/_chk_*.js
+.workbuddy/_check*.js
+.workbuddy/_debug_scribe.log
+.workbuddy/上传GitHub.py
+
+# 运行环境产物
+__pycache__/
+*.pyc
+.DS_Store

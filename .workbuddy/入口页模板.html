@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="《盖棺：一字千年》——以中国历代谥号为题的模拟经营游戏。受天命谥号，经营一朝，驾崩定谥，再由史官书写后世定论。">
+<title>盖棺：一字千年 · 谥号模拟经营</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{--bg:#f5f4f0;--card:#fffefb;--ink:#22201c;--muted:#6d695f;--line:#d9d5c9;--accent:#8c2f2f;--gold:#7a6338;--good:#3f6b52;--bad:#a33}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--card:#23231f;--ink:#ece9e0;--muted:#a8a396;--line:#3d3b35;--accent:#d47373;--gold:#c4a86a;--good:#7fb496;--bad:#e08a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.65}
+h1,h2,h3{font-weight:500;margin:0}
+a{color:inherit}
+</style>
+<style>
+/*__SITE_CSS__*/
+</style>
+</head>
+<body>
+/*__SITE_BAR__*/
+<div class="gg-wrap">
+
+<div class="gg-hero gg-anim">
+  <div class="gg-kicker">模拟经营 · 历代谥号 · 史官书写</div>
+  <h1>盖棺：一字千年</h1>
+  <p class="gg-tag">上天先给你写好一个谥号。你将经营一朝、应付六维朝局与派系，直到驾崩；史官再决定哪些事写进《实录》，最后由后世替你盖棺定论。下一朝，会带着这一朝的遗产重新受命。</p>
+  <div class="gg-quote">「行之迹也。」——《逸周书·谥法解》</div>
+  <div class="gg-hero-actions">
+    <a class="gg-btn gg-primary" id="gg-main-cta" href="game.html">即位 · 入朝理政</a>
+    <a class="gg-btn" href="scribe.html">史官试笔（独立小局）</a>
+    <button class="gg-btn" id="gg-hero-guide">先看玩法</button>
+  </div>
+  <div class="gg-save" id="gg-save-box">
+    <b id="gg-save-title">正在查看本机存档…</b>
+    <p id="gg-save-detail"></p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" id="gg-save-actions"></div>
+  </div>
+</div>
+
+<section class="gg-section">
+  <h2 class="gg-section-title">三处可去</h2>
+  <p class="gg-section-sub">完整流程、独立小局与考据资料，各自成页，进度互通。</p>
+  <div class="gg-grid">
+    <a class="gg-card gg-anim" href="game.html">
+      <div class="gg-num">其 一</div><h3>入朝理政</h3>
+      <p>受天命谥号，逐年处置事件卡，权衡六维、派系与政策回响，直至驾崩、付史馆、定谥、开启下一朝。</p>
+      <span class="gg-go">进入完整主循环 →</span>
+    </a>
+    <a class="gg-card gg-anim" href="scribe.html">
+      <div class="gg-num">其 二</div><h3>史官试笔</h3>
+      <p>不必经营一朝，直接坐进史馆：六条起居注、十格篇幅，直书、曲笔、隐去、移祸，看三种版本如何分流。</p>
+      <span class="gg-go">进入独立小局 →</span>
+    </a>
+    <a class="gg-card gg-anim" href="codex.html">
+      <div class="gg-num">其 三</div><h3>历代图鉴</h3>
+      <p>十六谥字出处与加分条件、十九位真实帝王对照、五朝模板、结局体系、成就与全部术语。</p>
+      <span class="gg-go">翻查资料 →</span>
+    </a>
+  </div>
+</section>
+
+<section class="gg-section">
+  <h2 class="gg-section-title">一朝怎么走完</h2>
+  <p class="gg-section-sub">六步闭环；每一步都在改下一朝的起点。</p>
+  <div class="gg-flow" id="gg-flow"></div>
+</section>
+
+<section class="gg-section">
+  <h2 class="gg-section-title">常见术语</h2>
+  <p class="gg-section-sub">点任一词条查看释义，或到图鉴页看完整对照表。</p>
+  <div class="gg-pills" id="gg-term-pills"></div>
+</section>
+
+<div class="gg-footer">
+  <div><span>《盖棺：一字千年》 v2.0 · 线上完整版</span><span>存档保存在本机浏览器，无需登录</span></div>
+  <div>
+    <button class="gg-link" id="gg-export">导出存档</button>
+    <button class="gg-link" id="gg-import">导入存档</button>
+    <button class="gg-link" id="gg-wipe">清除存档</button>
+    <input type="file" id="gg-file" accept="application/json,.json" style="display:none">
+  </div>
+</div>
+
+</div>
+/*__SITE_LAYER__*/
+<script>
+/*__SITE_JS__*/
+</script>
+<script>
+/*__SITE_SCRIPT__*/
+</script>
+</body>
+</html>

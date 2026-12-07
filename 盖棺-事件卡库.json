@@ -1,0 +1,4819 @@
+{
+  "version": "2.0",
+  "title": "盖棺：一字千年 · 事件卡库",
+  "stats": {
+    "treasury": "国库",
+    "people": "民望",
+    "army": "军备",
+    "court": "朝堂",
+    "rite": "礼法",
+    "life": "寿数"
+  },
+  "posthumous": {
+    "文": "制度、教育、修史、纳谏",
+    "武": "军功、开疆、平叛",
+    "惠": "赈灾、减赋、养民",
+    "孝": "承宗庙、爱亲、守成（汉代帝谥通例）",
+    "恭": "敬天、守礼、谨慎",
+    "穆": "守成、平衡、少折腾",
+    "懿": "温和、内修",
+    "献": "识人、纳贤、谋略",
+    "昭": "明察、赏罚分明",
+    "桓": "威武、克敌",
+    "庄": "刚毅、果断",
+    "炀": "大工程、徭役、奢靡、拒谏",
+    "厉": "杀戮无辜、严刑",
+    "灵": "求仙、虚耗、无实绩",
+    "哀": "早逝、继承不稳",
+    "悼": "中年而亡"
+  },
+  "factions": [
+    "士族",
+    "寒门",
+    "外戚",
+    "宦官",
+    "宗室",
+    "军方"
+  ],
+  "stages": {
+    "early": "初政 1-5 年",
+    "mid": "中期 6-15 年",
+    "late": "后期 16 年以上",
+    "any": "全时期"
+  },
+  "draw_rules": {
+    "per_turn": 2,
+    "composition": "1 张常驻池 + 1 张当前阶段池；连锁事件解锁后优先占位；带前置条件的卡仅在满足前置时进入牌池",
+    "stage_by_year": "1-5 年为初政，6-15 年为中期，16 年以上为后期",
+    "chain": "带连锁标记的事件在被选项解锁后优先进入牌池，每朝只出现一次；仍须满足其前置条件",
+    "faction_weight": "派系好感 ≥ 3 时该派系相关事件抽取权重提高，≤ -3 时降低；权重区间 0.4 至 2.2",
+    "flags": [
+      "大工程",
+      "叛乱",
+      "求仙",
+      "丹药",
+      "海外",
+      "封禅",
+      "通胀",
+      "流民军",
+      "藩镇",
+      "北伐",
+      "继承危机",
+      "继承不稳",
+      "起居注",
+      "北伐败",
+      "宫变",
+      "丹毒",
+      "藩镇坐大",
+      "诸王争立"
+    ],
+    "bad_endings": {
+      "treasury": "兵变",
+      "people": "流寇四起",
+      "army": "外敌入侵",
+      "court": "权臣篡位",
+      "rite": "宗庙倾覆",
+      "life": "驾崩定谥"
+    }
+  },
+  "faction_rules": {
+    "说明": "六派系好感初始 0，范围 -5 至 +5；每年岁末结算一次，结果记入起居注。",
+    "balance": {
+      "text": "六派相持，朝堂安定",
+      "stat": {
+        "court": 1
+      },
+      "condition": "所有派系好感均在 -2 至 +2 之间"
+    },
+    "polarize": {
+      "text": "派系失衡，朝堂掣肘",
+      "stat": {
+        "court": -1
+      },
+      "condition": "最高好感 ≥ 3 且最低好感 ≤ -3"
+    },
+    "extremes": [
+      {
+        "faction": "士族",
+        "level": 4,
+        "text": "士族把持铨选，礼法见重而国库受损",
+        "stat": {
+          "rite": 1,
+          "treasury": -1
+        }
+      },
+      {
+        "faction": "寒门",
+        "level": 4,
+        "text": "寒门骤进，科第大兴而旧臣不服",
+        "stat": {
+          "rite": 1,
+          "people": 1,
+          "court": -1
+        }
+      },
+      {
+        "faction": "外戚",
+        "level": 4,
+        "text": "外戚预政，宫中多事",
+        "stat": {
+          "court": -1,
+          "people": -1
+        }
+      },
+      {
+        "faction": "宦官",
+        "level": 4,
+        "text": "宦官典领禁中，边奏壅滞",
+        "stat": {
+          "court": -1,
+          "army": -1
+        }
+      },
+      {
+        "faction": "宗室",
+        "level": 4,
+        "text": "宗室分镇，礼法见重而兵权分散",
+        "stat": {
+          "rite": 1,
+          "army": -1
+        }
+      },
+      {
+        "faction": "军方",
+        "level": 4,
+        "text": "军方坐大，请饷无度",
+        "stat": {
+          "army": 1,
+          "treasury": -1
+        }
+      }
+    ],
+    "hostiles": [
+      {
+        "faction": "士族",
+        "level": -4,
+        "text": "士族罢笔，文书壅滞",
+        "stat": {
+          "rite": -1
+        }
+      },
+      {
+        "faction": "寒门",
+        "level": -4,
+        "text": "寒门离心，赋役难征",
+        "stat": {
+          "treasury": -1
+        }
+      },
+      {
+        "faction": "外戚",
+        "level": -4,
+        "text": "外戚构衅，宫中不宁",
+        "stat": {
+          "court": -1
+        }
+      },
+      {
+        "faction": "宦官",
+        "level": -4,
+        "text": "宦官怨望，禁省生变",
+        "stat": {
+          "court": -1
+        }
+      },
+      {
+        "faction": "宗室",
+        "level": -4,
+        "text": "宗室怨望，藩屏不稳",
+        "stat": {
+          "rite": -1
+        }
+      },
+      {
+        "faction": "军方",
+        "level": -4,
+        "text": "军方离心，边备废弛",
+        "stat": {
+          "army": -1
+        }
+      }
+    ],
+    "inherit": "好感绝对值 ≥ 3 的派系，其态度的一半（向零取整）传给下一朝"
+  },
+  "cards": [
+    {
+      "id": "E001",
+      "name": "河决瓠子",
+      "category": "天灾",
+      "stage": "any",
+      "require": null,
+      "text": "黄河决口，淹三郡。工部请调民夫两万，户部称仓廪不足。",
+      "options": [
+        {
+          "label": "开仓赈灾",
+          "stats": {
+            "treasury": -2,
+            "people": 2
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "征发民夫堵口",
+          "stats": {
+            "treasury": -1,
+            "people": -2
+          },
+          "posthumous": {
+            "炀": 1
+          },
+          "faction": null,
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E043",
+            "E063"
+          ]
+        },
+        {
+          "label": "祭祀河神",
+          "stats": {
+            "rite": 1,
+            "people": -1
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E002",
+      "name": "旱蝗",
+      "category": "天灾",
+      "stage": "any",
+      "require": null,
+      "text": "三州大旱，蝗虫蔽日。地方官上书请减赋，太史令奏称天子失德。",
+      "options": [
+        {
+          "label": "开仓减税",
+          "stats": {
+            "treasury": -2,
+            "people": 3
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "组织捕蝗",
+          "stats": {
+            "treasury": -1,
+            "army": -1,
+            "people": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "祈雨大典",
+          "stats": {
+            "rite": 2,
+            "treasury": -1
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E003",
+      "name": "地震",
+      "category": "天灾",
+      "stage": "mid",
+      "require": null,
+      "text": "京师地震，坏屋舍千余间。太史令谓为阴阳失序，宰请下罪己诏。",
+      "options": [
+        {
+          "label": "赈灾重建",
+          "stats": {
+            "treasury": -3,
+            "people": 2
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "令地方自救",
+          "stats": {
+            "court": 1,
+            "people": -2
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "修禳灾之礼",
+          "stats": {
+            "rite": 1
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E004",
+      "name": "疫病",
+      "category": "民生",
+      "stage": "any",
+      "require": null,
+      "text": "疫气自边郡入，死者相枕。太医署请设医馆，近臣劝天子移宫避祸。",
+      "options": [
+        {
+          "label": "设医馆施药",
+          "stats": {
+            "treasury": -2,
+            "people": 2
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "隔离封锁",
+          "stats": {
+            "people": -1,
+            "rite": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "迁宫避疫",
+          "stats": {
+            "life": 2,
+            "rite": -1
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": null,
+          "flags": [
+            "求仙"
+          ],
+          "unlock": [
+            "E047"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E005",
+      "name": "饥荒",
+      "category": "民生",
+      "stage": "any",
+      "require": "treasury < 30",
+      "text": "仓廪将尽，饿殍载道。户部侍郎跪请开仓，言若不救，来年必乱。",
+      "options": [
+        {
+          "label": "倾仓赈济",
+          "stats": {
+            "treasury": -3,
+            "people": 3
+          },
+          "posthumous": {
+            "惠": 2
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "压制粮价",
+          "stats": {
+            "court": -2,
+            "people": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "士族": -1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "放任不管",
+          "stats": {
+            "people": -4
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": null,
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": [
+            "E045"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E006",
+      "name": "流民",
+      "category": "民生",
+      "stage": "mid",
+      "require": null,
+      "text": "失地农民聚于城外，日夜呼号。有人献策收为兵，有人请遣返原籍。",
+      "options": [
+        {
+          "label": "安置垦荒",
+          "stats": {
+            "treasury": -2,
+            "people": 2
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "遣返原籍",
+          "stats": {
+            "people": -2,
+            "court": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "收编为兵",
+          "stats": {
+            "army": 2,
+            "people": -2
+          },
+          "posthumous": {
+            "武": 1
+          },
+          "faction": {
+            "军方": 1
+          },
+          "flags": [
+            "流民军"
+          ],
+          "unlock": [
+            "E046"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E007",
+      "name": "黄河改道",
+      "category": "天灾",
+      "stage": "late",
+      "require": null,
+      "text": "河势北徙，故道淤塞。工部献图，欲强行导河回故道，费帑巨万。",
+      "options": [
+        {
+          "label": "强行改道",
+          "stats": {
+            "treasury": -4,
+            "people": -1
+          },
+          "posthumous": {
+            "炀": 2
+          },
+          "faction": null,
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E043",
+            "E063"
+          ]
+        },
+        {
+          "label": "迁民避水",
+          "stats": {
+            "treasury": -2,
+            "people": 1
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "祭河安流",
+          "stats": {
+            "rite": 1
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E008",
+      "name": "霜灾",
+      "category": "天灾",
+      "stage": "early",
+      "require": null,
+      "text": "春霜杀麦，农家举家哭泣。尚书请免今年赋，另有官员主张照旧征收。",
+      "options": [
+        {
+          "label": "免赋安民",
+          "stats": {
+            "treasury": -2,
+            "people": 2
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "照常征赋",
+          "stats": {
+            "treasury": 2,
+            "people": -3
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "借粮于豪强",
+          "stats": {
+            "treasury": 1,
+            "court": -1,
+            "people": -1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": [
+            "E058"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E009",
+      "name": "清查隐田",
+      "category": "财政",
+      "stage": "mid",
+      "require": null,
+      "text": "御史奏豪强隐匿田亩数万顷，赋税尽归贫户。士族闻讯，人人自危。",
+      "options": [
+        {
+          "label": "彻底清查",
+          "stats": {
+            "treasury": 3,
+            "court": -2
+          },
+          "posthumous": {
+            "文": 2
+          },
+          "faction": {
+            "士族": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "温和清查",
+          "stats": {
+            "treasury": 1,
+            "court": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "士族": -1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "不予追究",
+          "stats": {
+            "people": 1,
+            "court": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E010",
+      "name": "盐铁官营",
+      "category": "财政",
+      "stage": "any",
+      "require": null,
+      "text": "大农丞请收盐铁之利于官，言可足边费。豪商则联名上书称扰民。",
+      "options": [
+        {
+          "label": "收归官营",
+          "stats": {
+            "treasury": 4,
+            "people": -1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "士族": -1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "民营征税",
+          "stats": {
+            "treasury": 2,
+            "court": 1
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "维持旧制",
+          "stats": {
+            "treasury": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E011",
+      "name": "铸大钱",
+      "category": "财政",
+      "stage": "mid",
+      "require": null,
+      "text": "国库不足，铸钱使请铸当十大钱，以一当十，可解燃眉之急。",
+      "options": [
+        {
+          "label": "铸大钱",
+          "stats": {
+            "treasury": 3,
+            "people": -2
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": null,
+          "flags": [
+            "通胀"
+          ],
+          "unlock": [
+            "E051"
+          ]
+        },
+        {
+          "label": "维持旧钱",
+          "stats": {
+            "treasury": 0
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "铸钱并严刑禁私铸",
+          "stats": {
+            "treasury": 3,
+            "people": -3
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": null,
+          "flags": [
+            "通胀"
+          ],
+          "unlock": [
+            "E051"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E012",
+      "name": "漕运",
+      "category": "财政",
+      "stage": "mid",
+      "require": null,
+      "text": "东南粮赋转运艰难，工部献开河之策，另有官员请试海运。",
+      "options": [
+        {
+          "label": "开凿运河",
+          "stats": {
+            "treasury": -3,
+            "people": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": null,
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E043",
+            "E063"
+          ]
+        },
+        {
+          "label": "试行海运",
+          "stats": {
+            "treasury": -1,
+            "army": -1,
+            "people": 1
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": null,
+          "flags": [
+            "海外"
+          ],
+          "unlock": [
+            "E049"
+          ]
+        },
+        {
+          "label": "维持旧制",
+          "stats": {
+            "treasury": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E013",
+      "name": "税制改革",
+      "category": "财政",
+      "stage": "late",
+      "require": "treasury < 25",
+      "text": "赋入锐减，国用不给。宰辅献三策：核田、增商税、或径直加赋于民。",
+      "options": [
+        {
+          "label": "摊丁入亩",
+          "stats": {
+            "treasury": 3,
+            "people": -1
+          },
+          "posthumous": {
+            "文": 2
+          },
+          "faction": {
+            "士族": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "增商税",
+          "stats": {
+            "treasury": 2,
+            "court": -1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "加赋于民",
+          "stats": {
+            "treasury": 4,
+            "people": -4
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": null,
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": [
+            "E045"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E014",
+      "name": "国库充盈",
+      "category": "财政",
+      "stage": "any",
+      "require": "treasury > 70",
+      "text": "太仓粟红贯朽，府库之财不可胜数。群臣各献用财之策。",
+      "options": [
+        {
+          "label": "大兴宫室",
+          "stats": {
+            "treasury": -4,
+            "rite": 1
+          },
+          "posthumous": {
+            "炀": 2
+          },
+          "faction": null,
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E043",
+            "E063"
+          ]
+        },
+        {
+          "label": "普减天下赋",
+          "stats": {
+            "treasury": -3,
+            "people": 3
+          },
+          "posthumous": {
+            "惠": 2
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "厚赏功臣",
+          "stats": {
+            "treasury": -2,
+            "court": 2
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": {
+            "军方": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E015",
+      "name": "仓储亏空",
+      "category": "财政",
+      "stage": "any",
+      "require": "treasury < 20",
+      "text": "边军催饷，百官待俸，而府库已空。三司使束手无策。",
+      "options": [
+        {
+          "label": "借内帑充用",
+          "stats": {
+            "treasury": 2,
+            "rite": -1
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "卖官鬻爵",
+          "stats": {
+            "treasury": 4,
+            "court": -2
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": {
+            "士族": -1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "裁汰军队",
+          "stats": {
+            "army": -3,
+            "treasury": 3
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "军方": -2
+          },
+          "flags": [],
+          "unlock": [
+            "E059"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E016",
+      "name": "边将请战",
+      "category": "军事",
+      "stage": "any",
+      "require": null,
+      "text": "边将上书，称敌国内乱，请趁机出兵。廷议分为主战与主和两派。",
+      "options": [
+        {
+          "label": "允战",
+          "stats": {
+            "army": -2
+          },
+          "posthumous": {
+            "武": 2
+          },
+          "faction": {
+            "军方": 2
+          },
+          "flags": [
+            "北伐"
+          ],
+          "unlock": [
+            "E053",
+            "E061"
+          ]
+        },
+        {
+          "label": "拒战",
+          "stats": {
+            "army": -1,
+            "people": 1
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "赐婚安抚",
+          "stats": {
+            "treasury": -1,
+            "court": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E017",
+      "name": "匈奴求和",
+      "category": "军事",
+      "stage": "mid",
+      "require": null,
+      "text": "北敌遣使求和亲，愿献马千匹。有人说这是缓兵之计，也有人愿息事宁人。",
+      "options": [
+        {
+          "label": "和亲",
+          "stats": {
+            "treasury": -1,
+            "people": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": {
+            "外戚": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "拒绝和议",
+          "stats": {
+            "army": -2
+          },
+          "posthumous": {
+            "武": 1
+          },
+          "faction": {
+            "军方": 1
+          },
+          "flags": [
+            "北伐"
+          ],
+          "unlock": [
+            "E053",
+            "E061"
+          ]
+        },
+        {
+          "label": "开互市",
+          "stats": {
+            "treasury": 2,
+            "court": 1
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E018",
+      "name": "藩镇请增兵",
+      "category": "军事",
+      "stage": "late",
+      "require": null,
+      "text": "藩镇节度使自请增兵以备边，实欲扩充私军。宰相力谏不可。",
+      "options": [
+        {
+          "label": "准许增兵",
+          "stats": {
+            "army": 2,
+            "court": -2
+          },
+          "posthumous": {
+            "武": 1
+          },
+          "faction": {
+            "军方": 2
+          },
+          "flags": [
+            "藩镇"
+          ],
+          "unlock": [
+            "E052",
+            "E065"
+          ]
+        },
+        {
+          "label": "拒绝所请",
+          "stats": {
+            "court": 1,
+            "army": -1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "军方": -1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "调兵入卫京师",
+          "stats": {
+            "army": 1,
+            "treasury": -2
+          },
+          "posthumous": {
+            "昭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E019",
+      "name": "军队缺饷",
+      "category": "军事",
+      "stage": "any",
+      "require": "army < 30",
+      "text": "边军数月未得俸粮，军中怨声载道。有人献策补饷，有人主张屯田自给。",
+      "options": [
+        {
+          "label": "补齐欠饷",
+          "stats": {
+            "treasury": -3,
+            "army": 3
+          },
+          "posthumous": {
+            "昭": 1
+          },
+          "faction": {
+            "军方": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "继续拖欠",
+          "stats": {
+            "army": -3,
+            "people": -1
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "军方": -2
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": [
+            "E045",
+            "E059"
+          ]
+        },
+        {
+          "label": "军屯自给",
+          "stats": {
+            "army": 1,
+            "treasury": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E020",
+      "name": "修长城",
+      "category": "军事",
+      "stage": "mid",
+      "require": null,
+      "text": "边墙倾颓，敌骑屡次越境。工部请大发民夫修筑，费用不赀。",
+      "options": [
+        {
+          "label": "征发民夫",
+          "stats": {
+            "treasury": -3,
+            "people": -3
+          },
+          "posthumous": {
+            "炀": 2
+          },
+          "faction": null,
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E043",
+            "E063"
+          ]
+        },
+        {
+          "label": "募兵修筑",
+          "stats": {
+            "treasury": -4,
+            "army": 1
+          },
+          "posthumous": {
+            "武": 1
+          },
+          "faction": null,
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E043",
+            "E063"
+          ]
+        },
+        {
+          "label": "暂不修筑",
+          "stats": {
+            "army": -1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E021",
+      "name": "水师初建",
+      "category": "军事",
+      "stage": "mid",
+      "require": null,
+      "text": "东南海寇猖獗，有官员请建水师，也有人认为耗财而无益。",
+      "options": [
+        {
+          "label": "建立水师",
+          "stats": {
+            "treasury": -3,
+            "army": 2
+          },
+          "posthumous": {
+            "武": 1
+          },
+          "faction": {
+            "军方": 1
+          },
+          "flags": [
+            "海外"
+          ],
+          "unlock": [
+            "E049"
+          ]
+        },
+        {
+          "label": "不予筹建",
+          "stats": {
+            "treasury": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "借用商船",
+          "stats": {
+            "treasury": -1,
+            "people": 1
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": null,
+          "flags": [
+            "海外"
+          ],
+          "unlock": [
+            "E049"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E022",
+      "name": "大将邀功",
+      "category": "军事",
+      "stage": "late",
+      "require": null,
+      "text": "边帅大捷之后自陈战功，请封赏。有人疑其夸大，有人担心寒了将士的心。",
+      "options": [
+        {
+          "label": "厚赏",
+          "stats": {
+            "treasury": -2,
+            "army": 2
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": {
+            "军方": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "核实后赏",
+          "stats": {
+            "treasury": -1,
+            "court": 1
+          },
+          "posthumous": {
+            "昭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "削其兵权",
+          "stats": {
+            "army": -2,
+            "court": 2
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "军方": -3
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": [
+            "E045",
+            "E059"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E023",
+      "name": "封禅",
+      "category": "礼制",
+      "stage": "mid",
+      "require": "rite > 60",
+      "text": "群臣请封禅泰山，称功德足以告天。费用浩繁，且易招天怒。",
+      "options": [
+        {
+          "label": "大举封禅",
+          "stats": {
+            "treasury": -4,
+            "rite": 3
+          },
+          "posthumous": {
+            "灵": 2
+          },
+          "faction": null,
+          "flags": [
+            "封禅"
+          ],
+          "unlock": [
+            "E050",
+            "E060"
+          ]
+        },
+        {
+          "label": "从简而行",
+          "stats": {
+            "rite": 2,
+            "treasury": -1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "不许",
+          "stats": {
+            "rite": -1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E024",
+      "name": "修礼乐",
+      "category": "礼制",
+      "stage": "early",
+      "require": null,
+      "text": "礼乐崩坏，朝仪混乱。儒生请重订礼制，武将嫌其繁琐误事。",
+      "options": [
+        {
+          "label": "修订礼乐",
+          "stats": {
+            "treasury": -2,
+            "rite": 3
+          },
+          "posthumous": {
+            "文": 2
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": [
+            "E058"
+          ]
+        },
+        {
+          "label": "因陋就简",
+          "stats": {
+            "rite": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "废除繁礼",
+          "stats": {
+            "rite": -2,
+            "people": 1
+          },
+          "posthumous": {
+            "庄": 1
+          },
+          "faction": {
+            "军方": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E025",
+      "name": "宗庙祭祀",
+      "category": "礼制",
+      "stage": "any",
+      "require": null,
+      "text": "时祭将至，天子该亲临还是遣官代祭？宗室对此极为在意。",
+      "options": [
+        {
+          "label": "亲祭",
+          "stats": {
+            "rite": 2,
+            "life": -1
+          },
+          "posthumous": {
+            "恭": 2
+          },
+          "faction": {
+            "宗室": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "遣官代祭",
+          "stats": {
+            "rite": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "废止祭祀",
+          "stats": {
+            "rite": -3
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "宗室": -2
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E026",
+      "name": "改元",
+      "category": "礼制",
+      "stage": "any",
+      "require": null,
+      "text": "灾异频仍，太史令请改元以厌胜。改元可收人心，也有劳民之费。",
+      "options": [
+        {
+          "label": "改元祈福",
+          "stats": {
+            "rite": 1,
+            "people": 1
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "不改元",
+          "stats": {},
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "改元并大赦",
+          "stats": {
+            "treasury": -1,
+            "people": 2
+          },
+          "posthumous": {
+            "孝": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E027",
+      "name": "立太子",
+      "category": "礼制",
+      "stage": "mid",
+      "require": "life < 40",
+      "text": "储位空悬，诸王各树党羽。立嫡、立贤或继续拖延，皆有代价。",
+      "options": [
+        {
+          "label": "立嫡长子",
+          "stats": {
+            "rite": 2,
+            "court": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": {
+            "宗室": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "立贤能者",
+          "stats": {
+            "rite": -1,
+            "court": -1
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": {
+            "宗室": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "暂不立储",
+          "stats": {
+            "rite": -1,
+            "court": -2
+          },
+          "posthumous": {},
+          "faction": null,
+          "flags": [
+            "继承危机"
+          ],
+          "unlock": [
+            "E054",
+            "E067"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E028",
+      "name": "外戚坐大",
+      "category": "宫廷",
+      "stage": "mid",
+      "require": null,
+      "text": "皇后之兄把持要津，子弟遍布朝野。皇帝是重用还是抑制？",
+      "options": [
+        {
+          "label": "重用外戚",
+          "stats": {
+            "treasury": 1,
+            "court": -2
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "外戚": 3
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "抑制外戚",
+          "stats": {
+            "court": 2
+          },
+          "posthumous": {
+            "昭": 1
+          },
+          "faction": {
+            "外戚": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "联姻制衡",
+          "stats": {
+            "treasury": -1,
+            "court": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "外戚": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E029",
+      "name": "宦官干政",
+      "category": "宫廷",
+      "stage": "late",
+      "require": null,
+      "text": "中书传旨渐由宦官把持，百官奏事须先经其手。整肃恐引发内廷反弹。",
+      "options": [
+        {
+          "label": "任用宦官",
+          "stats": {
+            "court": -2
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": {
+            "宦官": 3
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "整肃宦官",
+          "stats": {
+            "court": 2
+          },
+          "posthumous": {
+            "昭": 1
+          },
+          "faction": {
+            "宦官": -3
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "节制而用",
+          "stats": {
+            "court": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": {
+            "宦官": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E030",
+      "name": "巫蛊之祸",
+      "category": "宫廷",
+      "stage": "late",
+      "require": null,
+      "text": "宫中掘出巫蛊木偶，牵连者众。有人请彻查，有人谓此为构陷。",
+      "options": [
+        {
+          "label": "彻查到底",
+          "stats": {
+            "treasury": -1,
+            "people": -2
+          },
+          "posthumous": {
+            "厉": 2
+          },
+          "faction": {
+            "外戚": -2
+          },
+          "flags": [
+            "继承危机"
+          ],
+          "unlock": [
+            "E054",
+            "E067"
+          ]
+        },
+        {
+          "label": "不予追究",
+          "stats": {
+            "rite": 1,
+            "people": 1
+          },
+          "posthumous": {
+            "孝": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "借机清除异己",
+          "stats": {
+            "court": -3
+          },
+          "posthumous": {
+            "厉": 3
+          },
+          "faction": {
+            "宦官": 2
+          },
+          "flags": [
+            "继承危机"
+          ],
+          "unlock": [
+            "E054",
+            "E067"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E031",
+      "name": "太子监国",
+      "category": "宫廷",
+      "stage": "late",
+      "require": "life < 35",
+      "text": "天子多病，群臣请太子监国。权力交接意味着晚年意志的让渡。",
+      "options": [
+        {
+          "label": "授权太子",
+          "stats": {
+            "court": 1,
+            "army": 1
+          },
+          "posthumous": {
+            "昭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "亲政到底",
+          "stats": {
+            "life": -2,
+            "court": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "分权宗室",
+          "stats": {
+            "court": -2
+          },
+          "posthumous": {},
+          "faction": {
+            "宗室": 3
+          },
+          "flags": [
+            "继承不稳"
+          ],
+          "unlock": [
+            "E055",
+            "E067"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E032",
+      "name": "后宫争宠",
+      "category": "宫廷",
+      "stage": "any",
+      "require": null,
+      "text": "两派妃嫔各结外戚，朝堂为之分裂。立后之事不能再拖。",
+      "options": [
+        {
+          "label": "立所爱为后",
+          "stats": {
+            "rite": -2,
+            "court": -2
+          },
+          "posthumous": {
+            "炀": 1
+          },
+          "faction": {
+            "外戚": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "依礼立后",
+          "stats": {
+            "rite": 2,
+            "court": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "遣散宫人",
+          "stats": {
+            "treasury": 1,
+            "rite": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E033",
+      "name": "宗室请封",
+      "category": "宫廷",
+      "stage": "early",
+      "require": null,
+      "text": "宗室诸王请赐土地与兵权，谓如此方能屏藩王室。",
+      "options": [
+        {
+          "label": "大封宗室",
+          "stats": {
+            "court": -2
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": {
+            "宗室": 3
+          },
+          "flags": [
+            "藩镇"
+          ],
+          "unlock": [
+            "E052",
+            "E065"
+          ]
+        },
+        {
+          "label": "限制封爵",
+          "stats": {
+            "treasury": 1,
+            "court": 1
+          },
+          "posthumous": {
+            "昭": 1
+          },
+          "faction": {
+            "宗室": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "虚封不赐地",
+          "stats": {
+            "rite": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "宗室": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E034",
+      "name": "术士献丹",
+      "category": "方术",
+      "stage": "any",
+      "require": null,
+      "text": "方士献不死之丹，言服之可延寿三纪。群臣多以为妄。",
+      "options": [
+        {
+          "label": "服丹",
+          "stats": {
+            "life": 3,
+            "rite": -2
+          },
+          "posthumous": {
+            "灵": 2
+          },
+          "faction": null,
+          "flags": [
+            "求仙",
+            "丹药"
+          ],
+          "unlock": [
+            "E047",
+            "E066"
+          ]
+        },
+        {
+          "label": "斩之",
+          "stats": {
+            "rite": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "留待后用",
+          "stats": {},
+          "posthumous": {},
+          "faction": null,
+          "flags": [
+            "丹药"
+          ],
+          "unlock": [
+            "E048",
+            "E066"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E035",
+      "name": "方士献符",
+      "category": "方术",
+      "stage": "mid",
+      "require": null,
+      "text": "道士献符箓，称可消灾延寿，请颁行天下。",
+      "options": [
+        {
+          "label": "颁行符箓",
+          "stats": {
+            "treasury": -2,
+            "people": -1
+          },
+          "posthumous": {
+            "灵": 2
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "禁绝妖言",
+          "stats": {
+            "rite": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "秘密试用",
+          "stats": {
+            "life": 1
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": null,
+          "flags": [
+            "求仙"
+          ],
+          "unlock": [
+            "E047"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E036",
+      "name": "求仙东海",
+      "category": "方术",
+      "stage": "late",
+      "require": "flag:求仙",
+      "text": "方士称东海有仙山，请遣船队求之。随行者数千，费用巨大。",
+      "options": [
+        {
+          "label": "派遣船队",
+          "stats": {
+            "treasury": -4,
+            "life": 2
+          },
+          "posthumous": {
+            "灵": 2
+          },
+          "faction": null,
+          "flags": [
+            "海外"
+          ],
+          "unlock": [
+            "E049"
+          ]
+        },
+        {
+          "label": "罢之",
+          "stats": {
+            "treasury": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "派人探查虚实",
+          "stats": {
+            "treasury": -2,
+            "people": 1
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": null,
+          "flags": [
+            "海外"
+          ],
+          "unlock": [
+            "E049"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E037",
+      "name": "名医问诊",
+      "category": "方术",
+      "stage": "late",
+      "require": "life < 30",
+      "text": "天子病笃，名医献方。太医署以为药性猛烈，恐伤元气。",
+      "options": [
+        {
+          "label": "厚赏医官用猛药",
+          "stats": {
+            "treasury": -1,
+            "life": 2
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "常规诊治",
+          "stats": {
+            "life": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "拒医静养",
+          "stats": {
+            "life": -2,
+            "rite": 1
+          },
+          "posthumous": {
+            "庄": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E038",
+      "name": "修史",
+      "category": "文化",
+      "stage": "any",
+      "require": null,
+      "text": "起居注已积数十年，史馆请修国史。民间亦有私记流传。",
+      "options": [
+        {
+          "label": "官修国史",
+          "stats": {
+            "treasury": -2
+          },
+          "posthumous": {
+            "文": 2
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": [
+            "E056",
+            "E060"
+          ]
+        },
+        {
+          "label": "不禁私修",
+          "stats": {
+            "court": -1
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "禁断私史",
+          "stats": {},
+          "posthumous": {
+            "厉": 1,
+            "灵": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E039",
+      "name": "科举取士",
+      "category": "文化",
+      "stage": "mid",
+      "require": null,
+      "text": "寒门子弟请开科取士，士族则坚持察举旧制，称科举坏礼。",
+      "options": [
+        {
+          "label": "开设科举",
+          "stats": {
+            "treasury": -2
+          },
+          "posthumous": {
+            "文": 2
+          },
+          "faction": {
+            "寒门": 3,
+            "士族": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "沿用察举",
+          "stats": {
+            "court": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "罢试",
+          "stats": {},
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "士族": 2,
+            "寒门": -2
+          },
+          "flags": [],
+          "unlock": [
+            "E058"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E040",
+      "name": "纳谏",
+      "category": "文化",
+      "stage": "any",
+      "require": null,
+      "text": "言官上封事，直言君过。是虚心听纳，还是择善而从，或斥为妄议？",
+      "options": [
+        {
+          "label": "从谏如流",
+          "stats": {
+            "court": 1,
+            "people": 1
+          },
+          "posthumous": {
+            "文": 1,
+            "献": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "择善而从",
+          "stats": {
+            "court": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "斥为妄议",
+          "stats": {},
+          "posthumous": {
+            "厉": 1,
+            "炀": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E041",
+      "name": "西羌请附",
+      "category": "军事",
+      "stage": "mid",
+      "require": null,
+      "text": "西羌遣使请内附，愿献马牛羊。有人请纳其归附，有人忧其反复。",
+      "options": [
+        {
+          "label": "纳其归附",
+          "stats": {
+            "army": 1,
+            "treasury": -1
+          },
+          "posthumous": {
+            "桓": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "设郡县羁縻",
+          "stats": {
+            "treasury": -2,
+            "army": 1
+          },
+          "posthumous": {
+            "桓": 1,
+            "文": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "拒而不纳",
+          "stats": {
+            "army": -1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E042",
+      "name": "宗族和睦",
+      "category": "宫廷",
+      "stage": "early",
+      "require": null,
+      "text": "诸王入朝，宗族欢宴。是厚赐以结恩，还是一循礼法不稍假借？",
+      "options": [
+        {
+          "label": "赐宴厚赏",
+          "stats": {
+            "treasury": -1,
+            "court": 2
+          },
+          "posthumous": {
+            "懿": 1
+          },
+          "faction": {
+            "宗室": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "一循礼法",
+          "stats": {
+            "rite": 1,
+            "court": 1
+          },
+          "posthumous": {
+            "懿": 1,
+            "孝": 1
+          },
+          "faction": null,
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "疏远宗室",
+          "stats": {
+            "court": -1
+          },
+          "posthumous": {
+            "昭": 1
+          },
+          "faction": {
+            "宗室": -2
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E043",
+      "name": "河工再决",
+      "category": "天灾",
+      "stage": "any",
+      "require": "flag:大工程",
+      "chain": true,
+      "text": "前番河工未毕，秋汛再至，新堤三处溃口。工部请续征民夫，户部奏称已无余粮。",
+      "options": [
+        {
+          "label": "续征民夫",
+          "stats": {
+            "people": -3,
+            "treasury": -1
+          },
+          "posthumous": {
+            "炀": 2
+          },
+          "faction": {
+            "寒门": -1
+          },
+          "flags": [
+            "大工程",
+            "叛乱"
+          ],
+          "unlock": [
+            "E063"
+          ]
+        },
+        {
+          "label": "停工赈恤",
+          "stats": {
+            "treasury": -2,
+            "people": 2
+          },
+          "posthumous": {
+            "惠": 1,
+            "文": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "勒令毕功",
+          "stats": {
+            "people": -3,
+            "treasury": -2
+          },
+          "posthumous": {
+            "炀": 2
+          },
+          "faction": {
+            "军方": -1
+          },
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E044",
+            "E063"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E044",
+      "name": "大工告成",
+      "category": "宫廷",
+      "stage": "late",
+      "require": "flag:大工程",
+      "chain": true,
+      "text": "新堤与宫室同日告成。工部献图请刻石纪功，而沿河三郡户籍已减其半。",
+      "options": [
+        {
+          "label": "刻石纪功",
+          "stats": {
+            "rite": 1,
+            "people": -2
+          },
+          "posthumous": {
+            "炀": 2
+          },
+          "faction": {
+            "士族": 2
+          },
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E063"
+          ]
+        },
+        {
+          "label": "罢役安民",
+          "stats": {
+            "treasury": -1,
+            "people": 2
+          },
+          "posthumous": {
+            "惠": 2
+          },
+          "faction": {
+            "寒门": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "归功先帝",
+          "stats": {
+            "rite": 2,
+            "court": 1
+          },
+          "posthumous": {
+            "孝": 2
+          },
+          "faction": {
+            "宗室": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E045",
+      "name": "叛军檄文",
+      "category": "军事",
+      "stage": "any",
+      "require": "flag:叛乱",
+      "chain": true,
+      "text": "叛军檄文传至京中，列你十大罪。主帅请速剿，言官请先下罪己诏。",
+      "options": [
+        {
+          "label": "下诏罪己",
+          "stats": {
+            "people": 2,
+            "court": -1
+          },
+          "posthumous": {
+            "文": 1,
+            "孝": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "速发兵剿",
+          "stats": {
+            "army": -2,
+            "treasury": -2,
+            "people": -1
+          },
+          "posthumous": {
+            "武": 1,
+            "厉": 1
+          },
+          "faction": {
+            "军方": 2
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "招抚赦免",
+          "stats": {
+            "treasury": -2,
+            "court": 1
+          },
+          "posthumous": {
+            "惠": 2
+          },
+          "faction": {
+            "宗室": -1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E046",
+      "name": "流民军索粮",
+      "category": "民生",
+      "stage": "any",
+      "require": "flag:流民军",
+      "chain": true,
+      "text": "当年收编的流民军已成一镇，今岁歉收，遣使入京索饷，言辞不逊。",
+      "options": [
+        {
+          "label": "如数给饷",
+          "stats": {
+            "treasury": -3,
+            "army": 1
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": {
+            "军方": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "调其戍边",
+          "stats": {
+            "army": 1,
+            "people": -1
+          },
+          "posthumous": {
+            "武": 1
+          },
+          "faction": {
+            "军方": -2
+          },
+          "flags": [
+            "藩镇"
+          ],
+          "unlock": [
+            "E065"
+          ]
+        },
+        {
+          "label": "裁撤归农",
+          "stats": {
+            "treasury": 1,
+            "army": -3,
+            "people": 1
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "军方": -3
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E047",
+      "name": "方士复至",
+      "category": "方术",
+      "stage": "any",
+      "require": "flag:求仙",
+      "chain": true,
+      "text": "旧日方士再入宫，称东海已得灵药，惟须再遣童男女五百。",
+      "options": [
+        {
+          "label": "再遣船队",
+          "stats": {
+            "treasury": -3,
+            "people": -2,
+            "life": 1
+          },
+          "posthumous": {
+            "灵": 2,
+            "炀": 1
+          },
+          "faction": {
+            "士族": -1
+          },
+          "flags": [
+            "求仙",
+            "海外"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "验药而后用",
+          "stats": {
+            "rite": 1,
+            "court": -1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [
+            "丹药"
+          ],
+          "unlock": [
+            "E066"
+          ]
+        },
+        {
+          "label": "尽逐方士",
+          "stats": {
+            "rite": 2,
+            "life": 1
+          },
+          "posthumous": {
+            "文": 1,
+            "孝": 1
+          },
+          "faction": {
+            "宦官": -1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E048",
+      "name": "丹毒渐深",
+      "category": "方术",
+      "stage": "mid",
+      "require": "flag:丹药",
+      "chain": true,
+      "text": "留中的丹药被近侍私启，你服后夜不能寐，太医令不敢明言。",
+      "options": [
+        {
+          "label": "续服不辍",
+          "stats": {
+            "life": 2,
+            "rite": -2
+          },
+          "posthumous": {
+            "灵": 2
+          },
+          "faction": {
+            "宦官": 2
+          },
+          "flags": [
+            "丹药"
+          ],
+          "unlock": [
+            "E066"
+          ]
+        },
+        {
+          "label": "停丹问医",
+          "stats": {
+            "life": -1,
+            "rite": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "诛近侍以讳",
+          "stats": {
+            "court": -2,
+            "rite": -1
+          },
+          "posthumous": {
+            "厉": 2
+          },
+          "faction": {
+            "宦官": -2
+          },
+          "flags": [
+            "继承危机"
+          ],
+          "unlock": [
+            "E067"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E049",
+      "name": "海舶归来",
+      "category": "财政",
+      "stage": "any",
+      "require": "flag:海外",
+      "chain": true,
+      "text": "海舶归港，载回异珍与海图。随船商贾请开市舶，户部请先榷其利。",
+      "options": [
+        {
+          "label": "开市舶司",
+          "stats": {
+            "treasury": 3,
+            "court": -1
+          },
+          "posthumous": {
+            "惠": 1,
+            "献": 1
+          },
+          "faction": {
+            "士族": -1
+          },
+          "flags": [
+            "通胀"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "尽入内府",
+          "stats": {
+            "treasury": 2,
+            "people": -1
+          },
+          "posthumous": {
+            "炀": 1
+          },
+          "faction": {
+            "外戚": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "焚图禁海",
+          "stats": {
+            "treasury": -1,
+            "rite": 1
+          },
+          "posthumous": {
+            "恭": 1
+          },
+          "faction": {
+            "宗室": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E050",
+      "name": "封禅之后",
+      "category": "礼制",
+      "stage": "late",
+      "require": "flag:封禅",
+      "chain": true,
+      "text": "封禅礼成，天下称太平。沿途州县仓廪已空，礼官仍请增修祀典。",
+      "options": [
+        {
+          "label": "增修祀典",
+          "stats": {
+            "treasury": -2,
+            "rite": 2
+          },
+          "posthumous": {
+            "恭": 2,
+            "炀": 1
+          },
+          "faction": {
+            "士族": 2
+          },
+          "flags": [
+            "封禅"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "罢祀省费",
+          "stats": {
+            "treasury": 2,
+            "rite": -2
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "士族": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "下诏均输",
+          "stats": {
+            "treasury": -1,
+            "people": 2
+          },
+          "posthumous": {
+            "惠": 2
+          },
+          "faction": {
+            "寒门": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E051",
+      "name": "物价腾踊",
+      "category": "财政",
+      "stage": "any",
+      "require": "flag:通胀",
+      "chain": true,
+      "text": "大钱行用三年，斗米千钱，市间私铸盛行，民至以物易物。",
+      "options": [
+        {
+          "label": "收大钱改铸",
+          "stats": {
+            "treasury": -3,
+            "people": 1
+          },
+          "posthumous": {
+            "文": 2
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "平准均价",
+          "stats": {
+            "treasury": -2,
+            "court": 1
+          },
+          "posthumous": {
+            "惠": 1,
+            "昭": 1
+          },
+          "faction": {
+            "寒门": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "严刑禁私铸",
+          "stats": {
+            "treasury": 1,
+            "people": -2,
+            "court": -1
+          },
+          "posthumous": {
+            "厉": 2
+          },
+          "faction": {
+            "宦官": 1
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E052",
+      "name": "藩镇入奏",
+      "category": "军事",
+      "stage": "mid",
+      "require": "flag:藩镇",
+      "chain": true,
+      "text": "藩镇节度使联名入奏，请自署官吏、留用本道赋税，语甚恭而意甚坚。",
+      "options": [
+        {
+          "label": "悉允所请",
+          "stats": {
+            "army": 1,
+            "treasury": -2,
+            "court": -2
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "军方": 2
+          },
+          "flags": [
+            "藩镇"
+          ],
+          "unlock": [
+            "E065"
+          ]
+        },
+        {
+          "label": "割一道以试",
+          "stats": {
+            "court": 1,
+            "treasury": -1
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": {
+            "宗室": -1
+          },
+          "flags": [
+            "藩镇"
+          ],
+          "unlock": [
+            "E065"
+          ]
+        },
+        {
+          "label": "召入京议",
+          "stats": {
+            "court": 2,
+            "army": -1
+          },
+          "posthumous": {
+            "昭": 1,
+            "武": 1
+          },
+          "faction": {
+            "军方": -3
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E053",
+      "name": "北伐再举",
+      "category": "军事",
+      "stage": "late",
+      "require": "flag:北伐",
+      "chain": true,
+      "text": "前役未竟，边将复上平边策，称今岁草丰马肥，机不可失。",
+      "options": [
+        {
+          "label": "倾国再举",
+          "stats": {
+            "army": -3,
+            "treasury": -3,
+            "people": -2
+          },
+          "posthumous": {
+            "武": 2,
+            "桓": 2
+          },
+          "faction": {
+            "军方": 2
+          },
+          "flags": [
+            "北伐"
+          ],
+          "unlock": [
+            "E061"
+          ]
+        },
+        {
+          "label": "筑垒固守",
+          "stats": {
+            "treasury": -1,
+            "army": 1
+          },
+          "posthumous": {
+            "恭": 1,
+            "穆": 1
+          },
+          "faction": {
+            "军方": -1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "遣使议和",
+          "stats": {
+            "rite": -1,
+            "people": 2
+          },
+          "posthumous": {
+            "惠": 1,
+            "孝": 1
+          },
+          "faction": {
+            "士族": 2,
+            "军方": -2
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E054",
+      "name": "储位再争",
+      "category": "宫廷",
+      "stage": "mid",
+      "require": "flag:继承危机",
+      "chain": true,
+      "text": "储位久虚，诸王各引朝臣为援，宫中一夜三上封事。",
+      "options": [
+        {
+          "label": "立长以定分",
+          "stats": {
+            "rite": 2,
+            "court": 1
+          },
+          "posthumous": {
+            "孝": 2,
+            "恭": 1
+          },
+          "faction": {
+            "宗室": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "立贤以收望",
+          "stats": {
+            "court": 2,
+            "rite": -1
+          },
+          "posthumous": {
+            "献": 2,
+            "昭": 1
+          },
+          "faction": {
+            "士族": 2,
+            "宗室": -2
+          },
+          "flags": [
+            "继承不稳"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "仍悬不决",
+          "stats": {
+            "court": -3,
+            "rite": -1
+          },
+          "posthumous": {
+            "灵": 1
+          },
+          "faction": {
+            "外戚": 1
+          },
+          "flags": [
+            "继承危机"
+          ],
+          "unlock": [
+            "E067"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E055",
+      "name": "幼主临朝",
+      "category": "宫廷",
+      "stage": "late",
+      "require": "flag:继承不稳",
+      "chain": true,
+      "text": "太子年幼，宗室请摄政，外戚请临朝，你卧病不能决。",
+      "options": [
+        {
+          "label": "托孤于士族",
+          "stats": {
+            "court": 2,
+            "rite": 1
+          },
+          "posthumous": {
+            "文": 2,
+            "孝": 1
+          },
+          "faction": {
+            "士族": 3,
+            "外戚": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "令外戚辅政",
+          "stats": {
+            "court": 1,
+            "people": -1
+          },
+          "posthumous": {
+            "懿": 1
+          },
+          "faction": {
+            "外戚": 3
+          },
+          "flags": [
+            "继承危机"
+          ],
+          "unlock": [
+            "E067"
+          ]
+        },
+        {
+          "label": "宗室共摄",
+          "stats": {
+            "rite": 1,
+            "army": -1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "宗室": 3,
+            "军方": -1
+          },
+          "flags": [
+            "藩镇"
+          ],
+          "unlock": [
+            "E065",
+            "E067"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E056",
+      "name": "私修起居注",
+      "category": "文化",
+      "stage": "any",
+      "require": "flag:起居注",
+      "chain": true,
+      "text": "民间有士人私录朝政，逐日成编，与史馆所记多有出入。有司请禁。",
+      "options": [
+        {
+          "label": "焚其书",
+          "stats": {
+            "rite": -1,
+            "court": 1
+          },
+          "posthumous": {
+            "厉": 2,
+            "炀": 1
+          },
+          "faction": {
+            "士族": -2,
+            "宦官": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": [
+            "E057"
+          ]
+        },
+        {
+          "label": "取以校史",
+          "stats": {
+            "rite": 1,
+            "court": -1
+          },
+          "posthumous": {
+            "文": 2,
+            "昭": 1
+          },
+          "faction": {
+            "士族": 2
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": [
+            "E057"
+          ]
+        },
+        {
+          "label": "置之不问",
+          "stats": {
+            "court": 1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "寒门": 1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E057",
+      "name": "史馆请录",
+      "category": "文化",
+      "stage": "late",
+      "require": "flag:起居注",
+      "chain": true,
+      "text": "史官奏：私录与官本互异者三十七条，请旨以何者入《实录》。",
+      "options": [
+        {
+          "label": "尽从官本",
+          "stats": {
+            "rite": 2,
+            "court": 1
+          },
+          "posthumous": {
+            "恭": 2
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "两存其异",
+          "stats": {
+            "rite": 1,
+            "court": -1
+          },
+          "posthumous": {
+            "文": 2,
+            "献": 1
+          },
+          "faction": {
+            "寒门": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "尽从私录",
+          "stats": {
+            "rite": -2,
+            "court": -2
+          },
+          "posthumous": {
+            "文": 1,
+            "昭": 1
+          },
+          "faction": {
+            "士族": -2,
+            "寒门": 2
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E058",
+      "name": "士族清议",
+      "category": "宫廷",
+      "stage": "mid",
+      "require": "faction:士族 >= 3",
+      "chain": true,
+      "text": "士族聚于太学，品题朝政，月旦人物，铨选几不由吏部。",
+      "options": [
+        {
+          "label": "因而用之",
+          "stats": {
+            "court": 1,
+            "rite": 1,
+            "treasury": -1
+          },
+          "posthumous": {
+            "文": 2
+          },
+          "faction": {
+            "士族": 2,
+            "寒门": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "下诏禁清议",
+          "stats": {
+            "court": -2,
+            "rite": -1
+          },
+          "posthumous": {
+            "厉": 2,
+            "炀": 1
+          },
+          "faction": {
+            "士族": -3,
+            "宦官": 2
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "开寒门以制",
+          "stats": {
+            "court": 1,
+            "people": 1,
+            "rite": -1
+          },
+          "posthumous": {
+            "献": 2,
+            "昭": 1
+          },
+          "faction": {
+            "士族": -2,
+            "寒门": 3
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E059",
+      "name": "军方索饷",
+      "category": "军事",
+      "stage": "mid",
+      "require": "faction:军方 <= -3",
+      "chain": true,
+      "text": "诸军积欠已逾一岁，偏裨聚于辕门，宣言将自诣阙下。",
+      "options": [
+        {
+          "label": "发内帑补欠",
+          "stats": {
+            "treasury": -3,
+            "army": 2
+          },
+          "posthumous": {
+            "惠": 1
+          },
+          "faction": {
+            "军方": 3
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "杖其首倡",
+          "stats": {
+            "army": -2,
+            "court": -1
+          },
+          "posthumous": {
+            "厉": 2
+          },
+          "faction": {
+            "军方": -3
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "以太子慰军",
+          "stats": {
+            "court": 1,
+            "army": 1,
+            "rite": -1
+          },
+          "posthumous": {
+            "孝": 1,
+            "献": 1
+          },
+          "faction": {
+            "宗室": 1,
+            "军方": 1
+          },
+          "flags": [
+            "继承不稳"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E060",
+      "name": "暮年议谥",
+      "category": "礼制",
+      "stage": "late",
+      "require": "life < 20",
+      "chain": true,
+      "text": "礼部密奏：陛下春秋渐高，请预定庙号与谥字以安宗庙。案上摊着数个候选字。",
+      "options": [
+        {
+          "label": "命定美谥",
+          "stats": {
+            "rite": 2,
+            "court": -1
+          },
+          "posthumous": {
+            "恭": 2,
+            "孝": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "命从实录",
+          "stats": {
+            "rite": 1
+          },
+          "posthumous": {
+            "文": 2,
+            "昭": 1
+          },
+          "faction": {
+            "寒门": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "掷卷不答",
+          "stats": {
+            "rite": -1
+          },
+          "posthumous": {
+            "灵": 1,
+            "穆": 1
+          },
+          "faction": {
+            "宗室": -1
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E061",
+      "name": "北伐败报",
+      "category": "军事",
+      "stage": "any",
+      "require": "flag:北伐 >= 3",
+      "chain": true,
+      "text": "三道败报同日入京：前锋尽没，粮道被截，主将下落不明。枢密院请秘不发丧，边将仍请再发一军。",
+      "options": [
+        {
+          "label": "倾国再举",
+          "stats": {
+            "army": -9,
+            "treasury": -4,
+            "people": -3,
+            "court": -2
+          },
+          "posthumous": {
+            "武": 1,
+            "炀": 2,
+            "厉": 1
+          },
+          "faction": {
+            "军方": 2,
+            "士族": -2
+          },
+          "flags": [
+            "北伐",
+            "北伐败"
+          ],
+          "unlock": [
+            "E062"
+          ]
+        },
+        {
+          "label": "班师罪己",
+          "stats": {
+            "people": 2,
+            "rite": 1,
+            "army": 1,
+            "treasury": -2
+          },
+          "posthumous": {
+            "文": 1,
+            "惠": 2
+          },
+          "faction": {
+            "士族": 2,
+            "军方": -2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "归罪主将",
+          "stats": {
+            "court": -2,
+            "army": -2,
+            "rite": -1
+          },
+          "posthumous": {
+            "厉": 2
+          },
+          "faction": {
+            "军方": -3,
+            "宦官": 2
+          },
+          "flags": [
+            "继承危机",
+            "叛乱"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E062",
+      "name": "行宫忧愤",
+      "category": "军事",
+      "stage": "late",
+      "require": "flag:北伐败",
+      "chain": true,
+      "text": "再举之军覆于漠北，你驻跸行宫不肯南还。夜半闻鼓角，左右皆不敢言。",
+      "options": [
+        {
+          "label": "仍促再战",
+          "stats": {
+            "army": -6,
+            "people": -3,
+            "court": -2
+          },
+          "posthumous": {
+            "炀": 2,
+            "厉": 2
+          },
+          "faction": {
+            "军方": 2
+          },
+          "flags": [
+            "北伐败"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "罪己南还",
+          "stats": {
+            "people": 3,
+            "rite": 1,
+            "life": -1
+          },
+          "posthumous": {
+            "文": 1,
+            "惠": 1
+          },
+          "faction": {
+            "士族": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "命史馆讳败",
+          "stats": {
+            "rite": -2,
+            "court": -1
+          },
+          "posthumous": {
+            "灵": 2
+          },
+          "faction": {
+            "宦官": 2
+          },
+          "flags": [
+            "起居注",
+            "北伐败"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E063",
+      "name": "宫役哗变",
+      "category": "宫廷",
+      "stage": "any",
+      "require": "flag:大工程 >= 4",
+      "chain": true,
+      "text": "将作监报：宫墙役夫三夜不散，聚于东阙索粮，瓦石已入手。内侍请闭门，京兆请开仓。",
+      "options": [
+        {
+          "label": "调京兵镇压",
+          "stats": {
+            "army": -4,
+            "people": -4,
+            "court": -1
+          },
+          "posthumous": {
+            "厉": 2,
+            "炀": 1
+          },
+          "faction": {
+            "军方": 2,
+            "寒门": -3
+          },
+          "flags": [
+            "宫变",
+            "叛乱"
+          ],
+          "unlock": [
+            "E064"
+          ]
+        },
+        {
+          "label": "开仓停工",
+          "stats": {
+            "treasury": -3,
+            "people": 3
+          },
+          "posthumous": {
+            "惠": 2,
+            "文": 1
+          },
+          "faction": {
+            "寒门": 3,
+            "士族": -1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "迁罪将作",
+          "stats": {
+            "court": -2,
+            "rite": -1
+          },
+          "posthumous": {
+            "灵": 1,
+            "厉": 1
+          },
+          "faction": {
+            "宦官": 2
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E064",
+      "name": "宫墙之内",
+      "category": "宫廷",
+      "stage": "late",
+      "require": "flag:宫变",
+      "chain": true,
+      "text": "宫役已平，东阙却仍堆着未上梁的木石。你将寝殿移进新宫，夜夜闻见夯土声。",
+      "options": [
+        {
+          "label": "促其速成",
+          "stats": {
+            "people": -3,
+            "treasury": -3
+          },
+          "posthumous": {
+            "炀": 2
+          },
+          "faction": {
+            "宦官": 2
+          },
+          "flags": [
+            "大工程",
+            "宫变"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "罢役归农",
+          "stats": {
+            "people": 3,
+            "treasury": -1
+          },
+          "posthumous": {
+            "惠": 2
+          },
+          "faction": {
+            "寒门": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "改作太庙",
+          "stats": {
+            "rite": 2,
+            "court": -1
+          },
+          "posthumous": {
+            "孝": 2
+          },
+          "faction": {
+            "宗室": 2
+          },
+          "flags": [
+            "大工程"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E065",
+      "name": "藩镇割地",
+      "category": "军事",
+      "stage": "mid",
+      "require": "flag:藩镇 >= 3",
+      "chain": true,
+      "text": "两镇互市不通，各自铸印署吏。朝廷所遣监军被逐，奏表却仍称臣。",
+      "options": [
+        {
+          "label": "姑息不问",
+          "stats": {
+            "court": -4,
+            "army": -3,
+            "treasury": -1
+          },
+          "posthumous": {
+            "穆": 1,
+            "灵": 1
+          },
+          "faction": {
+            "军方": -2
+          },
+          "flags": [
+            "藩镇",
+            "藩镇坐大"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "割一道以縻",
+          "stats": {
+            "court": -2,
+            "treasury": -2
+          },
+          "posthumous": {
+            "献": 1
+          },
+          "faction": {
+            "宗室": -1
+          },
+          "flags": [
+            "藩镇"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "下诏切责",
+          "stats": {
+            "court": 1,
+            "army": -2
+          },
+          "posthumous": {
+            "昭": 1,
+            "武": 1
+          },
+          "faction": {
+            "军方": -2
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E066",
+      "name": "丹成之夕",
+      "category": "方术",
+      "stage": "any",
+      "require": "flag:丹药 >= 3",
+      "chain": true,
+      "text": "方士奏丹已成，炉火三日不熄。太医令跪请先以犬试，近侍却已捧丹候于殿外。",
+      "options": [
+        {
+          "label": "连服三粒",
+          "stats": {
+            "life": 2,
+            "rite": -3,
+            "court": -1
+          },
+          "posthumous": {
+            "灵": 3
+          },
+          "faction": {
+            "宦官": 2
+          },
+          "flags": [
+            "丹药",
+            "求仙",
+            "丹毒"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "止丹祀天",
+          "stats": {
+            "rite": 2,
+            "life": -1
+          },
+          "posthumous": {
+            "孝": 1,
+            "文": 1
+          },
+          "faction": {
+            "士族": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "令方士先尝",
+          "stats": {
+            "court": -1,
+            "rite": -1
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "宦官": -2
+          },
+          "flags": [
+            "丹药"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E067",
+      "name": "诸王入京",
+      "category": "宫廷",
+      "stage": "late",
+      "require": "flag:继承危机 >= 3",
+      "chain": true,
+      "text": "丧钟未鸣，诸王已各引兵马入京，分驻四门。宗正寺请速定嗣君，丞相请闭门。",
+      "options": [
+        {
+          "label": "闭门不纳",
+          "stats": {
+            "court": -4,
+            "army": -2
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "宗室": -3
+          },
+          "flags": [
+            "继承危机",
+            "诸王争立"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "诏立长君",
+          "stats": {
+            "rite": 2,
+            "court": 2
+          },
+          "posthumous": {
+            "孝": 2
+          },
+          "faction": {
+            "宗室": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "分镇诸王",
+          "stats": {
+            "court": -2,
+            "army": -2
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "宗室": 2
+          },
+          "flags": [
+            "藩镇"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E068",
+      "name": "大行皇帝丧仪",
+      "category": "礼制",
+      "stage": "early",
+      "require": null,
+      "text": "梓宫未葬，礼部进《三年之丧议》：新君宜成服守制，百官请权以日易月，宗室中亦有人主张从简薄葬、省下经费充边饷。这一道丧仪诏书，是本朝第一笔写进起居注的抉择。",
+      "context": "史笔按语：历代新君常借丧仪定下「孝」或「礼」的基调；守制与从权之争，表面是礼文，实则是国用与名分谁先。",
+      "options": [
+        {
+          "label": "成服三年",
+          "stats": {
+            "rite": 3,
+            "treasury": -2,
+            "court": -1
+          },
+          "posthumous": {
+            "孝": 2
+          },
+          "faction": {
+            "士族": 1,
+            "军方": -1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "以日易月",
+          "stats": {
+            "rite": 1,
+            "court": 2
+          },
+          "posthumous": {
+            "孝": 1,
+            "恭": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "从简薄葬",
+          "stats": {
+            "treasury": 2,
+            "rite": -2,
+            "people": 1
+          },
+          "posthumous": {
+            "恭": 1,
+            "文": 1
+          },
+          "faction": {
+            "寒门": 1,
+            "宗室": -1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E069",
+      "name": "元日改元诏",
+      "category": "礼制",
+      "stage": "early",
+      "require": null,
+      "text": "明日元日，太史令已择定新号。中书请一并下诏大赦、免逋赋，以显与民更始；户部则提醒，仓廪未复，赦得太宽便无粮可支。改元是给天下看的第一个年号，也是给史官看的第一个断限。",
+      "context": "史笔按语：改元即重新纪年，史书由此分卷；「与民更始」四字常写在开国诏里，兑现与否要看三五年后的户口。",
+      "options": [
+        {
+          "label": "改元并大赦减赋",
+          "stats": {
+            "treasury": -3,
+            "people": 3,
+            "rite": 1
+          },
+          "posthumous": {
+            "惠": 2
+          },
+          "faction": {
+            "寒门": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "只改正朔",
+          "stats": {
+            "rite": 2,
+            "court": 1
+          },
+          "posthumous": {
+            "文": 1,
+            "恭": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "循用旧号",
+          "stats": {
+            "treasury": 1,
+            "rite": -1,
+            "court": -1
+          },
+          "posthumous": {
+            "穆": 1
+          },
+          "faction": {
+            "宗室": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E070",
+      "name": "顾命旧臣",
+      "category": "宫廷",
+      "stage": "early",
+      "require": null,
+      "text": "先帝留下的三位顾命大臣仍在政事堂，诏敕非他们画诺不出。有人劝你尽换近侍以立威，有人主张分其职事、令六部直奏。新君初立，朝堂的人事比年号更早被群臣读懂。",
+      "context": "史笔按语：顾命之臣的去留决定一朝中枢骨架；骤换则朝局震荡，尽留则政出多门，史书多以此判「朝堂」清浊。",
+      "options": [
+        {
+          "label": "尽仍其旧",
+          "stats": {
+            "court": 2,
+            "rite": 1
+          },
+          "posthumous": {
+            "恭": 1,
+            "穆": 1
+          },
+          "faction": {
+            "士族": 2
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "分职直奏",
+          "stats": {
+            "court": 1,
+            "army": -1,
+            "people": 1
+          },
+          "posthumous": {
+            "文": 1,
+            "昭": 1
+          },
+          "faction": {
+            "寒门": 1,
+            "士族": -1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "尽易近侍",
+          "stats": {
+            "court": -3,
+            "army": 1
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "宦官": 2,
+            "士族": -2
+          },
+          "flags": [],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E071",
+      "name": "边关第一报",
+      "category": "军事",
+      "stage": "early",
+      "require": null,
+      "text": "北境都尉驰奏：烽燧频举，请增戍卒三千、预支明年军饷。兵部以为边将常虚报以邀粮，枢密则言新君初立，最易被试探。这道奏报压在案头，开年第一笔军国大计就此定调。",
+      "context": "史笔按语：新君即位之初的边报，往往被邻国当作试探；增戍耗帑、不备示弱，其后果常在下一次秋防时显现。",
+      "options": [
+        {
+          "label": "如数增戍",
+          "stats": {
+            "army": 2,
+            "treasury": -3
+          },
+          "posthumous": {
+            "武": 1,
+            "桓": 1
+          },
+          "faction": {
+            "军方": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "核减虚数",
+          "stats": {
+            "army": 1,
+            "treasury": -1,
+            "court": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "军方": -1,
+            "寒门": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "置之不报",
+          "stats": {
+            "army": -2,
+            "treasury": 1
+          },
+          "posthumous": {
+            "炀": 1
+          },
+          "faction": {
+            "军方": -2
+          },
+          "flags": [
+            "藩镇"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E072",
+      "name": "籍田亲耕",
+      "category": "民生",
+      "stage": "early",
+      "require": null,
+      "text": "春耕将至，司农请修籍田之礼，天子亲推三推，以示重农；亦有人奏请免括田、罢苑囿之役，把话落到实政上。田间的一道诏令，往往比朝堂言论更久地留在民望里。",
+      "context": "史笔按语：籍田是象征，免括田是实政；史家论「惠」，看的是仓廪与流民，不是仪注是否齐备。",
+      "options": [
+        {
+          "label": "亲耕并免括田",
+          "stats": {
+            "people": 3,
+            "rite": 1,
+            "treasury": -2
+          },
+          "posthumous": {
+            "惠": 2
+          },
+          "faction": {
+            "寒门": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "仅行籍田礼",
+          "stats": {
+            "rite": 2,
+            "people": 1
+          },
+          "posthumous": {
+            "文": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "仍课旧额",
+          "stats": {
+            "treasury": 2,
+            "people": -2
+          },
+          "posthumous": {
+            "厉": 1
+          },
+          "faction": {
+            "士族": 1,
+            "寒门": -1
+          },
+          "flags": [
+            "流民军"
+          ],
+          "unlock": []
+        }
+      ]
+    },
+    {
+      "id": "E073",
+      "name": "太庙议谥",
+      "category": "礼制",
+      "stage": "early",
+      "require": null,
+      "text": "太常寺请为先帝定谥。礼官拟上美谥，起居郎却捧出一册实录：末年徭役、边费与宫变皆在卷中。你尚未为自己写下任何一字，却要先替上一位皇帝盖棺——这一课，史官会记着。",
+      "context": "史笔按语：为先帝议谥是新君第一次操练「盖棺」之权；今日你如何取舍旧事，来日史馆便如何取舍你的旧事。",
+      "options": [
+        {
+          "label": "从礼官上美谥",
+          "stats": {
+            "rite": 2,
+            "court": 1
+          },
+          "posthumous": {
+            "孝": 2
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "据实录平议",
+          "stats": {
+            "rite": 1,
+            "court": -1,
+            "people": 1
+          },
+          "posthumous": {
+            "文": 1,
+            "昭": 1
+          },
+          "faction": {
+            "寒门": 1,
+            "宗室": -1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "追尊加字",
+          "stats": {
+            "rite": 3,
+            "treasury": -2
+          },
+          "posthumous": {
+            "穆": 1,
+            "炀": 1
+          },
+          "faction": {
+            "宗室": 2
+          },
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E043",
+            "E063"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E074",
+      "name": "内帑与宫用",
+      "category": "财政",
+      "stage": "early",
+      "require": null,
+      "text": "内府呈上先帝末年的宫用簿：织造、赏赐、苑囿三项几占岁入之半。少府请裁撤以实边储，内廷则言新君即位不可过分示俭，恐失体统。簿册末页留白，等你朱批。",
+      "context": "史笔按语：裁宫用最易得罪近臣、最难写进功德碑；史家却常以「恭」「炀」之分，取决于这一笔朱批。",
+      "options": [
+        {
+          "label": "裁宫用实边储",
+          "stats": {
+            "treasury": 3,
+            "army": 1,
+            "court": -1
+          },
+          "posthumous": {
+            "恭": 2
+          },
+          "faction": {
+            "宦官": -2,
+            "军方": 1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "酌减织造",
+          "stats": {
+            "treasury": 1,
+            "rite": 1
+          },
+          "posthumous": {
+            "恭": 1,
+            "文": 1
+          },
+          "faction": {
+            "宦官": -1
+          },
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "增修苑囿",
+          "stats": {
+            "treasury": -3,
+            "rite": 1,
+            "people": -1
+          },
+          "posthumous": {
+            "炀": 2
+          },
+          "faction": {
+            "宦官": 2
+          },
+          "flags": [
+            "大工程"
+          ],
+          "unlock": [
+            "E043",
+            "E063"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E075",
+      "name": "下诏求直言",
+      "category": "文化",
+      "stage": "early",
+      "require": null,
+      "text": "谏院请下诏求直言，许吏民封事奏闻；宰相担心讦告成风，反坏朝纲。也有老臣提醒：开言路容易，难在言来之后如何处置——史官会把第一封封事的下场写得清清楚楚。",
+      "context": "史笔按语：求言诏几乎每朝都有，分别只在「言者得罪与否」；后世论「文」与「厉」，常从此处落笔。",
+      "options": [
+        {
+          "label": "许吏民封事",
+          "stats": {
+            "people": 2,
+            "court": -1,
+            "rite": 1
+          },
+          "posthumous": {
+            "文": 2
+          },
+          "faction": {
+            "寒门": 1,
+            "士族": -1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "设匦择善而纳",
+          "stats": {
+            "court": 1,
+            "people": 1
+          },
+          "posthumous": {
+            "文": 1,
+            "昭": 1
+          },
+          "faction": {
+            "士族": 1
+          },
+          "flags": [
+            "起居注"
+          ],
+          "unlock": []
+        },
+        {
+          "label": "罪其讦者",
+          "stats": {
+            "court": 2,
+            "people": -2
+          },
+          "posthumous": {
+            "厉": 2
+          },
+          "faction": {
+            "士族": 1,
+            "寒门": -2
+          },
+          "flags": [
+            "叛乱"
+          ],
+          "unlock": []
+        }
+      ]
+    }
+  ],
+  "echoes": [
+    {
+      "id": "R01",
+      "flag": "大工程",
+      "delay": 3,
+      "title": "工役余波",
+      "preview": "三年后徭役之弊回到民望",
+      "text": "三年前征发的丁夫陆续还乡，田畴荒了三熟。户部奏称丁籍减、仓廪虚，御史台却仍在等那道「毕功」的诏书。",
+      "stats": {
+        "treasury": -2,
+        "people": -1
+      },
+      "posthumous": {
+        "文": 1,
+        "炀": 1
+      },
+      "flags": [],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R02",
+      "flag": "封禅",
+      "delay": 3,
+      "title": "封禅账目",
+      "preview": "三年后礼成而府库见底",
+      "text": "封禅的碑石立好了，随行供亿的账簿却到今日才核完。沿途州县逋赋累累，太常寺奏请「礼成不可追论」。",
+      "stats": {
+        "treasury": -2,
+        "rite": 2,
+        "people": -1
+      },
+      "posthumous": {
+        "穆": 1,
+        "炀": 1
+      },
+      "flags": [],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R03",
+      "flag": "求仙",
+      "delay": 3,
+      "title": "方士再至",
+      "preview": "三年后方士持旧诏复来",
+      "text": "当年遣出海的方士无功而返，却持着你亲笔的旧诏再请给驿。祠官不敢拦，起居郎照例把这一笔写在「祠祀」卷里。",
+      "stats": {
+        "treasury": -1,
+        "rite": 1
+      },
+      "posthumous": {
+        "灵": 1
+      },
+      "flags": [
+        "求仙"
+      ],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R04",
+      "flag": "丹药",
+      "delay": 3,
+      "title": "丹力反噬",
+      "preview": "三年后药力伤及余寿",
+      "text": "尚药局呈上脉案：积年服丹，燥热侵骨。太医令只敢写「宜静摄」，不敢写那味丹名。",
+      "stats": {
+        "life": -1
+      },
+      "posthumous": {
+        "灵": 1
+      },
+      "flags": [],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R05",
+      "flag": "海外",
+      "delay": 3,
+      "title": "海舶归港",
+      "preview": "三年后市舶之利与争讼同来",
+      "text": "海舶终于归港，带回了异香与市舶之利，也带回了沿海豪右争利的讼牒。户部与市舶司各执一辞。",
+      "stats": {
+        "treasury": 2,
+        "court": -1
+      },
+      "posthumous": {
+        "昭": 1
+      },
+      "flags": [],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R06",
+      "flag": "通胀",
+      "delay": 3,
+      "title": "钱轻物重",
+      "preview": "三年后物价压到民望",
+      "text": "新钱行用三年，斗米之价倍于旧岁。市井以物易物，户部仍在奏称「钱币流通无碍」。",
+      "stats": {
+        "treasury": -1,
+        "people": -1
+      },
+      "posthumous": {
+        "厉": 1
+      },
+      "flags": [
+        "通胀"
+      ],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R07",
+      "flag": "流民军",
+      "delay": 3,
+      "title": "流民成伍",
+      "preview": "三年后流民结伍，军备受牵",
+      "text": "当年失籍的流民已自相结伍，州郡不敢上报，只调边军回防。兵部奏称「军伍分戍，边防渐虚」。",
+      "stats": {
+        "army": -1,
+        "people": -1
+      },
+      "posthumous": {
+        "厉": 1
+      },
+      "flags": [
+        "流民军"
+      ],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R08",
+      "flag": "藩镇",
+      "delay": 3,
+      "title": "节镇自署",
+      "preview": "三年后藩镇自署官吏",
+      "text": "节度使三年不请朝命，自署管内官吏，奏表却仍称「恭候圣裁」。中书门下收了表，不敢拟旨。",
+      "stats": {
+        "army": 1,
+        "court": -1
+      },
+      "posthumous": {
+        "庄": 1,
+        "厉": 1
+      },
+      "flags": [
+        "藩镇"
+      ],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R09",
+      "flag": "北伐",
+      "delay": 3,
+      "title": "北伐粮尾",
+      "preview": "三年后军资尾欠才结清",
+      "text": "北伐的捷报早已颁告天下，转运使今日才把尾欠的粮草账结清。边郡仓空，招募新卒的诏令只能再缓一年。",
+      "stats": {
+        "army": -1,
+        "treasury": -1
+      },
+      "posthumous": {
+        "武": 1,
+        "炀": 1
+      },
+      "flags": [],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R10",
+      "flag": "叛乱",
+      "delay": 3,
+      "title": "乱后余党",
+      "preview": "三年后余党仍在州县",
+      "text": "当年檄文里的名字大半已诛，可州县报送的「自首册」还有厚厚一叠。朝堂争论该赦还是该再按问。",
+      "stats": {
+        "court": -1,
+        "army": -1
+      },
+      "posthumous": {
+        "武": 1,
+        "厉": 1
+      },
+      "flags": [],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R11",
+      "flag": "继承不稳",
+      "delay": 3,
+      "title": "储位私议",
+      "preview": "三年后储位之议复起",
+      "text": "东宫属官三年未备，宗室私议却从未停过。起居郎记下今日殿上一句「此事容后再议」。",
+      "stats": {
+        "court": -1
+      },
+      "posthumous": {
+        "哀": 1
+      },
+      "flags": [
+        "继承不稳"
+      ],
+      "max_per_reign": 2
+    },
+    {
+      "id": "R12",
+      "flag": "起居注",
+      "delay": 3,
+      "title": "旧注复核",
+      "preview": "三年后旧注被史馆复核",
+      "text": "史馆按例复核三年前的起居注，把当年那几道诏令并排摊开。字句无改，褒贬却在并置中自己显了出来。",
+      "stats": {
+        "rite": 1
+      },
+      "posthumous": {
+        "文": 1
+      },
+      "flags": [],
+      "max_per_reign": 2
+    }
+  ],
+  "echo_rules": {
+    "说明": "选项一旦带标记，便把对应回响排进队列；到期在岁末结算，写进起居注与年表。「这道诏令三年后回来找你」由它承载。",
+    "触发": "按选项 flags 匹配 echoes.flag，入队年份 = 当前年 + delay；同一回响每朝最多触发 max_per_reign 次。",
+    "结算": "岁末先结算到期回响，再扣余寿、做派系结算；回响若使任一数值触底，同样可在位中止。",
+    "取样": "回响记录标 echo:true，按重要度参与史馆三段取样，可与大事专条并列。"
+  },
+  "notes": [
+    "v2.0：初政卡扩至 12 张，新增 12 条三年政策回响；重大标记已可成为史官阶段的大事专条。"
+  ]
+}

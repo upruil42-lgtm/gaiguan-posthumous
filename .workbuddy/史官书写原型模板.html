@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>史官书写 · 盖棺：一字千年</title>
+<style>
+:root{--bg:#f5f4f0;--card:#fffefb;--ink:#22201c;--muted:#6d695f;--line:#d9d5c9;--accent:#8c2f2f;--gold:#7a6338;--good:#3f6b52;--bad:#a33}
+@media (prefers-color-scheme:dark){:root{--bg:#191917;--card:#23231f;--ink:#ece9e0;--muted:#a8a396;--line:#3d3b35;--accent:#d47373;--gold:#c4a86a;--good:#7fb496;--bad:#e08a8a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;line-height:1.7}
+.wrap{max-width:960px;margin:0 auto;padding:28px 20px 48px}
+h1,h2,h3{font-weight:500;margin:0}
+h1{font-family:"Songti SC","Noto Serif SC",serif;font-size:25px;letter-spacing:2px}
+h2{font-family:"Songti SC","Noto Serif SC",serif;font-size:19px;margin-bottom:8px}
+h3{font-size:14px;color:var(--muted);margin-bottom:8px}
+.sub{color:var(--muted);font-size:13px;margin-top:6px;max-width:680px}
+.resources{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:22px 0}
+.res{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.res .lab{font-size:12px;color:var(--muted)}
+.res .val{font-size:22px;font-weight:500;line-height:1.2}
+.track{height:4px;background:var(--line);border-radius:2px;margin-top:8px;overflow:hidden}
+.fill{height:100%;border-radius:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px}
+@media(max-width:720px){.layout{grid-template-columns:1fr}}
+.screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:24px}
+.screen.active{display:block}
+.text{font-size:14px;margin:10px 0 16px}
+.note{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin:10px 0 16px}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-top:9px;cursor:pointer;font-family:inherit;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--accent);background:var(--bg)}
+.opt:disabled{opacity:.4;cursor:not-allowed}
+.opt b{display:block;font-weight:500;font-size:14px}
+.opt span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.opt small{display:block;color:var(--gold);font-size:11px;margin-top:5px}
+button.primary{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:11px 22px;font-size:14px;cursor:pointer;font-family:inherit}
+button.primary:hover{opacity:.88}
+aside{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;height:max-content}
+aside ol{margin:0;padding-left:20px;font-size:12px;color:var(--muted)}
+aside li{margin-bottom:8px}
+.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:18px 0}
+.ver{border:1px solid var(--line);border-radius:10px;padding:14px}
+.ver .k{font-size:12px;color:var(--muted)}
+.ver .n{font-family:"Songti SC",serif;font-size:20px;margin:4px 0}
+.ver .s{font-size:11px;color:var(--muted);line-height:1.6}
+.endname{font-family:"Songti SC",serif;font-size:28px;color:var(--accent);margin:8px 0}
+.rule{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>史官书写</h1>
+<div class="sub" id="premise"></div>
+</header>
+
+<div class="resources">
+<div class="res"><div class="lab">史馆可信度</div><div class="val" id="v-credibility">50</div><div class="track"><div class="fill" id="b-credibility" style="background:var(--good)"></div></div></div>
+<div class="res"><div class="lab">家族安危</div><div class="val" id="v-family">65</div><div class="track"><div class="fill" id="b-family" style="background:var(--good)"></div></div></div>
+<div class="res"><div class="lab">新君压力</div><div class="val" id="v-pressure">28</div><div class="track"><div class="fill" id="b-pressure" style="background:var(--bad)"></div></div></div>
+<div class="res"><div class="lab">真相留存</div><div class="val" id="v-truth">0</div><div class="track"><div class="fill" id="b-truth" style="background:var(--gold)"></div></div></div>
+<div class="res"><div class="lab">篇幅</div><div class="val" id="v-quota">0/10</div><div class="track"><div class="fill" id="b-quota" style="background:var(--gold)"></div></div></div>
+</div>
+
+<div class="layout">
+<main>
+<section class="screen active" id="s-intro">
+<h2>受命修史</h2>
+<div class="text" id="intro-text"></div>
+<div class="note" id="intro-note"></div>
+<button class="primary" id="btn-start">入史馆</button>
+</section>
+
+<section class="screen" id="s-entry">
+<h2 id="entry-title"></h2>
+<div class="text" id="entry-text"></div>
+<div class="note" id="entry-expect"></div>
+<div id="entry-options"></div>
+</section>
+
+<section class="screen" id="s-cp">
+<h2 id="cp-title"></h2>
+<div class="text" id="cp-text"></div>
+<div id="cp-options"></div>
+</section>
+
+<section class="screen" id="s-final">
+<h2 id="final-title"></h2>
+<div class="note" id="final-note"></div>
+<div id="final-options"></div>
+</section>
+
+<section class="screen" id="s-result">
+<h2>盖棺定论</h2>
+<div class="endname" id="result-name"></div>
+<div class="text" id="result-desc"></div>
+<div class="versions">
+<div class="ver"><div class="k">官修《实录》</div><div class="n" id="v-official"></div><div class="s" id="s-official"></div></div>
+<div class="ver"><div class="k">民间与邻国所记</div><div class="n" id="v-folk"></div><div class="s" id="s-folk"></div></div>
+<div class="ver"><div class="k">后世定论</div><div class="n" id="v-final"></div><div class="s" id="s-final"></div></div>
+</div>
+<div class="rule" id="result-rule"></div>
+<button class="primary" id="btn-restart" style="margin-top:16px">重修一部</button>
+</section>
+</main>
+
+<aside>
+<h3>史馆记事</h3>
+<ol id="log"></ol>
+</aside>
+</div>
+</div>
+
+<script>
+const DATA = /*__DATA__*/;
+/*__SCRIBE_ENGINE__*/
+Scribe.configure(DATA.compound_rules || null);   // 与主循环共用同一份谥字品级与双字组合规则
+const $ = s => document.querySelector(s);
+const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
+const sign = v => (v>0?'+':'') + v;
+let S;
+
+function init(){
+  S = Scribe.create(DATA, DATA.entries, DATA.base_scores);
+  $('#premise').textContent = DATA.premise;
+  $('#intro-text').textContent = '先帝既葬，新君命你主修《实录》。案上六条起居注，每一条都要落笔：照实写、换个说法、整条删去，或把罪推给别人。';
+  $('#intro-note').textContent = '篇幅共 '+DATA.quota+' 格，直书、曲笔、移祸各占 2 格，隐去不占。你最多只能完整写下五条。可信度决定后世信谁；家族安危归零，则史祸及身。';
+  $('#log').innerHTML = '';
+  show('intro'); render();
+}
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
+  $('#s-'+id).classList.add('active');
+}
+
+function setRes(key, value, max){
+  $('#v-'+key).textContent = Math.round(value);
+  $('#b-'+key).style.width = clamp(value/max*100,0,100)+'%';
+}
+
+function render(){
+  setRes('credibility', S.cred, 100);
+  setRes('family', S.family, 100);
+  setRes('pressure', S.pressure, 100);
+  setRes('truth', S.truth, 16);
+  $('#v-quota').textContent = S.used+'/'+S.quota;
+  $('#b-quota').style.width = clamp(S.used/S.quota*100,0,100)+'%';
+  $('#log').innerHTML = S.log.map(x => '<li>'+x+'</li>').join('');
+}
+
+function optionButton(label, desc, hint, onClick, disabled){
+  const b = document.createElement('button');
+  b.className = 'opt';
+  b.innerHTML = '<b>'+label+'</b><span>'+desc+'</span><small>'+hint+'</small>';
+  if(disabled){ b.disabled = true; }
+  else { b.onclick = onClick; }
+  return b;
+}
+
+const topChars = Scribe.topChars;
+const scoreText = Scribe.scoreText;
+const RES_LABEL = {credibility:'可信度', family:'家族', pressure:'压力'};
+const resHint = o => Object.keys(RES_LABEL).map(x => RES_LABEL[x]+' '+sign(o[x])).join(' · ');
+
+function renderEntry(){
+  const e = S.entries[S.idx];
+  $('#entry-title').textContent = '起居注 '+(S.idx+1)+'/'+S.entries.length+' · '+e.title;
+  $('#entry-text').textContent = e.truth_text;
+  $('#entry-expect').textContent = '新君期望：'+e.expect_action+'　｜　'+e.expect_reason;
+  const box = $('#entry-options'); box.innerHTML = '';
+  Object.keys(DATA.record_options).forEach(k => {
+    const o = DATA.record_options[k];
+    const hint = '篇幅 +'+o.cost+' · 可信度 '+sign(o.credibility)+' · 家族 '+sign(o.family)+' · 压力 '+sign(o.pressure)+' · 真相 +'+o.truth;
+    box.appendChild(optionButton(k, o.desc, hint, () => chooseRecord(k), S.used+o.cost>S.quota));
+  });
+  show('entry');
+}
+
+function chooseRecord(k){
+  const r = Scribe.choose(S, DATA, k);
+  if(r.ok){ render(); advance(r.step); }
+}
+
+function renderCheckpoint(cp){
+  $('#cp-title').textContent = cp.title;
+  $('#cp-text').textContent = cp.text;
+  const box = $('#cp-options'); box.innerHTML = '';
+  Object.keys(cp.options).forEach(k => {
+    const o = cp.options[k];
+    box.appendChild(optionButton(k, o.text, resHint(o), () => chooseCheckpoint(cp,k)));
+  });
+  show('cp');
+}
+
+function chooseCheckpoint(cp,k){
+  render(); advance(Scribe.checkpoint(S, DATA, cp, k));
+}
+
+function renderFinal(){
+  $('#final-title').textContent = DATA.final_choices.title;
+  $('#final-note').textContent = '进呈之后，你的名字将与这部书绑在一起。副本若能留在民间，真相便多一分留存。';
+  const box = $('#final-options'); box.innerHTML = '';
+  Object.keys(DATA.final_choices.options).forEach(k => {
+    const o = DATA.final_choices.options[k];
+    box.appendChild(optionButton(k, o.text, resHint(o) + (o.folk_bonus ? ' · 真相 +'+o.folk_bonus : ''), () => chooseFinal(k)));
+  });
+  show('final');
+}
+
+function chooseFinal(k){
+  render(); advance(Scribe.final(S, DATA, k));
+}
+
+function advance(step){
+  if(step.kind==='result'){ showResult(); return; }
+  if(step.kind==='checkpoint'){ renderCheckpoint(step.cp); return; }
+  if(step.kind==='final'){ renderFinal(); return; }
+  renderEntry();
+}
+
+function showResult(){
+  const r = Scribe.result(S);
+  $('#result-name').textContent = r.ending.name;
+  $('#result-desc').textContent = r.ending.desc;
+  $('#v-official').textContent = topChars(r.official)+'皇帝';
+  $('#s-official').textContent = scoreText(r.official);
+  $('#v-folk').textContent = topChars(r.folk)+'皇帝';
+  $('#s-folk').textContent = scoreText(r.folk);
+  $('#v-final').textContent = topChars(r.blended)+'皇帝';
+  $('#s-final').textContent = scoreText(r.blended);
+  $('#result-rule').textContent = '官修权重 '+Math.round(r.weight*100)+'% · 民间权重 '+Math.round((1-r.weight)*100)+'%　｜　可信度 '+Math.round(r.cred)+' · 家族 '+Math.round(r.family)+' · 压力 '+Math.round(r.pressure)+' · 真相 '+Math.round(r.truth)+' · 隐去 '+r.counts['隐去']+' 条。后世定论将作为下一朝的史鉴遗产。';
+  show('result');
+}
+
+$('#btn-start').onclick = () => { renderEntry(); };
+$('#btn-restart').onclick = init;
+init();
+</script>
+</body>
+</html>
