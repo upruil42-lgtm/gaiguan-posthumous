@@ -115,6 +115,7 @@ aside li{margin-bottom:7px}
 <div class="text" id="intro-text"></div>
 <div class="note" id="intro-note"></div>
 <button class="primary" id="btn-start">即位</button>
+<button class="plain" id="btn-reroll" style="margin-left:8px">再掷天命</button>
 <button class="plain" id="btn-resume" style="margin-left:8px;display:none">续前朝</button>
 <button class="plain" id="btn-reset" style="margin-left:8px">重开本朝</button>
 </section>
@@ -246,6 +247,22 @@ const $ = s => document.querySelector(s);
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 const sign = v => (v>0?'+':'') + v;
 const pick = a => a[Math.floor(Math.random()*a.length)];
+const SEASONS = ['春','夏','秋','冬'];
+let _loc = { key:'', re:null, map:null };
+function localize(s){
+  if(typeof s !== 'string' || !s) return s;
+  const d = DYN.dynasties[(G.dynasty-1) % DYN.dynasties.length];
+  const m = (d && d.offices) || {};
+  const keys = Object.keys(m);
+  if(!keys.length) return s;
+  const cacheKey = G.dynasty + '|' + keys.join(',');
+  if(_loc.key !== cacheKey){
+    const sorted = keys.slice().sort((a,b)=>b.length-a.length);
+    const esc = k => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    _loc = { key:cacheKey, map:m, re:new RegExp(sorted.map(esc).join('|'),'g') };
+  }
+  return s.replace(_loc.re, k => _loc.map[k] || k);
+}
 const TARGETS = TRULE.pools['承平'].concat(TRULE.pools['矫弊']);
 const BAD_TARGET = new RegExp('['+TRULE.bad_chars.join('')+']');
 const LOCK_FLAG = {'北伐败':'S3', '宫变':'S5', '丹毒':'S1', '藩镇坐大':'S2', '诸王争立':'S4'};
@@ -253,7 +270,7 @@ const STORE_KEY = 'gaiguan-codex-v2';
 const SAVE_KEY = 'gaiguan-save-v2';
 const SCREEN_LABEL = {intro:'受命',play:'议政',yearend:'岁末',death:'驾崩',entry:'史馆',cp:'检查点',final:'进呈','scribe-result':'定稿',ending:'终局',chronicle:'年表',endlist:'结局一览',codex:'图鉴'};
 
-function freshG(){ return { dynasty:1, target:TRULE.inherit['首朝'], legacy:{}, legacyName:'无',
+function freshG(){ return { dynasty:1, target:pick(TRULE.inherit['首朝池'] || TRULE.pools['承平']), legacy:{}, legacyName:'无',
           history:[], chars:{}, endings:{}, crisis:{}, achieved:{}, badStreak:0, wasReign:false, nextTarget:'' }; }
 let G = freshG();
 let S;
@@ -389,6 +406,7 @@ function initIntro(){
 
 function newDynasty(){
   const d = currentDynasty();
+  Scribe.setOffices(d.offices || {});
   const stats = {treasury:50,people:50,army:50,court:50,rite:50,life:TIME.initial_life};
   const factions = {}, scores = {}, flags = {};
   CARDS.factions.forEach(k => { factions[k]=0; });
@@ -510,39 +528,51 @@ function weightedPick(pool){
 
 function drawCards(){
   const used=new Set(), out=[];
+  const bigN=Math.min(S.drawCount,4);
   const chain=CARDS.cards.filter(c=>c.chain && eligible(c));
-  if(chain.length && out.length<S.drawCount){
+  if(chain.length && out.length<bigN){
     const c=weightedPick(chain);
     out.push(c); used.add(c.id); S.chainUsed[c.id]=true;
   }
   const poolA=CARDS.cards.filter(c=>!c.chain && c.stage==='any' && eligible(c));
   const poolB=CARDS.cards.filter(c=>!c.chain && c.stage===stageKey() && eligible(c));
   const a=weightedPick(poolA.filter(c=>!used.has(c.id)));
-  if(a && out.length<S.drawCount){ out.push(a); used.add(a.id); }
-  if(out.length<S.drawCount){
+  if(a && out.length<bigN){ out.push(a); used.add(a.id); }
+  if(out.length<bigN){
     const b=weightedPick((poolB.length?poolB:poolA).filter(c=>!used.has(c.id)));
     if(b){ out.push(b); used.add(b.id); }
   }
-  while(out.length<S.drawCount){
+  while(out.length<bigN){
     const rest=CARDS.cards.filter(c=>eligible(c)&&!used.has(c.id));
     if(!rest.length) break;
     const c=weightedPick(rest); out.push(c); used.add(c.id);
     if(c.chain) S.chainUsed[c.id]=true;
   }
   if(!out.length) out.push(CARDS.cards[0]);
-  S.cards=out; S.cardIdx=0;
+  // 一年四事：大事散入春夏秋冬，其余位置补季事（只小幅增减六维，不写谥分）
+  const slots=new Set();
+  while(slots.size<bigN){ slots.add(Math.floor(Math.random()*4)); }
+  const seasonPool=(CARDS.seasonal||[]).slice();
+  const final=[]; let bi=0;
+  for(let i=0;i<4;i++){
+    if(slots.has(i) && bi<out.length){ final.push(out[bi++]); }
+    else if(seasonPool.length){ final.push(seasonPool.splice(Math.floor(Math.random()*seasonPool.length),1)[0]); }
+    else if(bi<out.length){ final.push(out[bi++]); }
+  }
+  final.forEach((c,i)=>{ c._season=SEASONS[i]; });
+  S.cards=final; S.cardIdx=0;
   renderPlay();
 }
 
 function renderPlay(){
   const c = S.cards[S.cardIdx];
-  $('#play-title').textContent = S.era+' '+S.year+' 年 · 第 '+(S.cardIdx+1)+'/'+S.cards.length+' 事';
-  $('#play-text').textContent = c.text;
-  $('#play-note').textContent = c.context || '';
+  $('#play-title').textContent = S.era+' '+S.year+' 年 · '+(S.cards[S.cardIdx]._season||'')+' · 第 '+(S.cardIdx+1)+'/'+S.cards.length+' 事';
+  $('#play-text').textContent = localize(c.text);
+  $('#play-note').textContent = localize(c.context || '');
   const flagNames = Object.keys(S.flags).filter(k=>S.flags[k]>0);
   const pred = computeOfficial().top;
   const chips = ['余寿 '+Math.round(S.stats.life)+' 年', '天命谥号 '+G.target+' · '+fateHitText(targetChars(),pred)]
-    .concat(flagNames.map(f => f+' ×'+S.flags[f]));
+    .concat(flagNames.map(f => localize(f)+' ×'+S.flags[f]));
   if(S.lock){ const lk=END.special_deaths.find(e=>e.id===S.lock); if(lk) chips.unshift('危局已锁定 · '+lk.name); }
   $('#play-flags').innerHTML = chips.map(f => '<span class="chip">'+f+'</span>').join('');
   const box = $('#play-options'); box.innerHTML = '';
@@ -551,14 +581,14 @@ function renderPlay(){
     const pp = Object.keys(o.posthumous).map(k=>k+sign(o.posthumous[k])).join(' · ');
     const ff = Object.keys(o.faction||{}).map(k=>k+sign(o.faction[k])).join(' · ');
     const fg = (o.flags||[]).map(k=>'标记 '+k).join(' · ');
-    box.appendChild(optionButton(o.label, ss+'　'+pp+(ff?'　'+ff:'')+(fg?'　'+fg:''), echoPreview(o), () => chooseOption(i)));
+    box.appendChild(optionButton(localize(o.label), ss+'　'+pp+(ff?'　'+ff:'')+(fg?'　'+fg:''), echoPreview(o), () => chooseOption(i)));
   });
   renderStats(); show('play');
 }
 
 function echoPreview(o){
   const hits=(CARDS.echoes||[]).filter(r=>(o.flags||[]).indexOf(r.flag)>=0).slice(0,2);
-  return hits.length ? '后效（'+hits.map(r=>r.delay+' 年后 · '+r.preview).join('；')+'）' : '';
+  return hits.length ? localize('后效（'+hits.map(r=>r.delay+' 年后 · '+r.preview).join('；')+'）') : '';
 }
 function queueEchoes(o, source){
   (o.flags||[]).forEach(f => {
@@ -581,7 +611,7 @@ function settleEchoes(){
     (r.flags||[]).forEach(f=>{ S.flags[f]=(S.flags[f]||0)+1; });
     const rec={ year:S.year, era:S.era, stage:phaseOf(S.year), card:r.id, name:r.title,
       label:'三年前那道诏令', scores:Object.assign({},r.posthumous||{}), flags:(r.flags||[]).slice(),
-      chain:false, echo:true, text:S.era+S.year+' · '+r.title+'：'+r.text };
+      chain:false, echo:true, text:S.era+S.year+' · '+localize(r.title)+'：'+localize(r.text) };
     S.records.push(rec); S.log.push(rec.text);
   });
 }
@@ -609,7 +639,7 @@ function chooseOption(i){
   const eff = Object.keys(o.posthumous).map(k=>k+sign(o.posthumous[k])).join('、')||'无';
   const rec = { year:S.year, era:S.era, stage:stageKey(), card:c.id, name:c.name,
                 label:o.label, scores:Object.assign({},o.posthumous), flags:(o.flags||[]).slice(),
-                chain:!!c.chain, text:S.era+S.year+' · '+c.name+'：'+o.label+' → 谥分 '+eff };
+                chain:!!c.chain, text:S.era+S.year+' · '+localize(c.name)+'：'+localize(o.label)+' → 谥分 '+eff };
   S.records.push(rec); S.log.push(rec.text);
   for(const k of ['treasury','people','army','court','rite']){
     if(S.stats[k]<=0){ reignEnd(k); return; }
@@ -900,14 +930,14 @@ const scoreText = Scribe.scoreText;
 
 function renderScribeEntry(){
   const s=S.scribe, e=s.entries[s.idx];
-  $('#s-title').textContent = '起居注 '+(s.idx+1)+'/'+s.entries.length+' · '+e.title+(e.flag_entry?'（大事专条）':'');
-  $('#s-text').textContent = e.truth_text;
-  $('#s-expect').textContent = '新君期望：'+e.expect_action+'　｜　'+(e.expect_reason||SCR.entries[0].expect_reason);
+  $('#s-title').textContent = '起居注 '+(s.idx+1)+'/'+s.entries.length+' · '+localize(e.title)+(e.flag_entry?'（大事专条）':'');
+  $('#s-text').textContent = localize(e.truth_text);
+  $('#s-expect').textContent = localize('新君期望：'+e.expect_action+'　｜　'+(e.expect_reason||SCR.entries[0].expect_reason));
   const box=$('#s-options'); box.innerHTML='';
   Object.keys(SCR.record_options).forEach(k=>{
     const o=SCR.record_options[k];
     const hint='篇幅 +'+o.cost+' · 可信度 '+sign(o.credibility)+' · 家族 '+sign(o.family)+' · 压力 '+sign(o.pressure)+' · 真相 +'+o.truth;
-    box.appendChild(optionButton(k,o.desc,hint,()=>sChoose(k),s.used+o.cost>s.quota));
+    box.appendChild(optionButton(k,localize(o.desc),hint,()=>sChoose(k),s.used+o.cost>s.quota));
   });
   show('entry');
 }
@@ -917,17 +947,17 @@ function scribeStep(step){
   if(step.kind==='result'){ sFinish(); return; }
   if(step.kind==='checkpoint'){
     const cp=step.cp;
-    $('#cp-title').textContent=cp.title; $('#cp-text').textContent=cp.text;
+    $('#cp-title').textContent=localize(cp.title); $('#cp-text').textContent=localize(cp.text);
     const box=$('#cp-options'); box.innerHTML='';
     Object.keys(cp.options).forEach(k=>{ const o=cp.options[k];
-      box.appendChild(optionButton(k,o.text,resHint(o),()=>sCP(cp,k))); });
+      box.appendChild(optionButton(k,localize(o.text),resHint(o),()=>sCP(cp,k))); });
     show('cp'); return;
   }
   if(step.kind==='final'){
-    $('#fin-title').textContent=SCR.final_choices.title;
+    $('#fin-title').textContent=localize(SCR.final_choices.title);
     const box=$('#fin-options'); box.innerHTML='';
     Object.keys(SCR.final_choices.options).forEach(k=>{ const o=SCR.final_choices.options[k];
-      box.appendChild(optionButton(k,o.text,resHint(o)+(o.folk_bonus?' · 真相 +'+o.folk_bonus:''),()=>sFinal(k))); });
+      box.appendChild(optionButton(k,localize(o.text),resHint(o)+(o.folk_bonus?' · 真相 +'+o.folk_bonus:''),()=>sFinal(k))); });
     show('final'); return;
   }
   renderScribeEntry();
@@ -1139,6 +1169,7 @@ function openChronicle(from){
 }
 
 $('#btn-start').onclick=()=>{ clearSave(); renderStats(); drawCards(); };
+$('#btn-reroll').onclick=()=>{ G.target=pick(TRULE.inherit['首朝池']||TRULE.pools['承平']); initIntro(); $('#intro-note').textContent += '　｜　已再掷天命。'; };
 $('#btn-resume').onclick=restoreGame;
 $('#btn-reset').onclick=()=>{ clearSave(); const keep=Object.assign({},G);
   G=freshG(); G.history=keep.history||[]; G.chars=keep.chars||{}; G.endings=keep.endings||{};

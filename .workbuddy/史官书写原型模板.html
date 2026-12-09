@@ -115,6 +115,8 @@ aside li{margin-bottom:8px}
 const DATA = /*__DATA__*/;
 /*__SCRIBE_ENGINE__*/
 Scribe.configure(DATA.compound_rules || null);   // 与主循环共用同一份谥字品级与双字组合规则
+Scribe.setOffices(DATA.offices || {});            // 独立小局默认依首朝西汉称谓
+const loc = s => Scribe.localize(s);
 const $ = s => document.querySelector(s);
 const clamp = (v,a,b) => Math.max(a,Math.min(b,v));
 const sign = v => (v>0?'+':'') + v;
@@ -165,14 +167,14 @@ const resHint = o => Object.keys(RES_LABEL).map(x => RES_LABEL[x]+' '+sign(o[x])
 
 function renderEntry(){
   const e = S.entries[S.idx];
-  $('#entry-title').textContent = '起居注 '+(S.idx+1)+'/'+S.entries.length+' · '+e.title;
-  $('#entry-text').textContent = e.truth_text;
-  $('#entry-expect').textContent = '新君期望：'+e.expect_action+'　｜　'+e.expect_reason;
+  $('#entry-title').textContent = '起居注 '+(S.idx+1)+'/'+S.entries.length+' · '+loc(e.title);
+  $('#entry-text').textContent = loc(e.truth_text);
+  $('#entry-expect').textContent = loc('新君期望：'+e.expect_action+'　｜　'+e.expect_reason);
   const box = $('#entry-options'); box.innerHTML = '';
   Object.keys(DATA.record_options).forEach(k => {
     const o = DATA.record_options[k];
     const hint = '篇幅 +'+o.cost+' · 可信度 '+sign(o.credibility)+' · 家族 '+sign(o.family)+' · 压力 '+sign(o.pressure)+' · 真相 +'+o.truth;
-    box.appendChild(optionButton(k, o.desc, hint, () => chooseRecord(k), S.used+o.cost>S.quota));
+    box.appendChild(optionButton(k, loc(o.desc), hint, () => chooseRecord(k), S.used+o.cost>S.quota));
   });
   show('entry');
 }
@@ -183,12 +185,12 @@ function chooseRecord(k){
 }
 
 function renderCheckpoint(cp){
-  $('#cp-title').textContent = cp.title;
-  $('#cp-text').textContent = cp.text;
+  $('#cp-title').textContent = loc(cp.title);
+  $('#cp-text').textContent = loc(cp.text);
   const box = $('#cp-options'); box.innerHTML = '';
   Object.keys(cp.options).forEach(k => {
     const o = cp.options[k];
-    box.appendChild(optionButton(k, o.text, resHint(o), () => chooseCheckpoint(cp,k)));
+    box.appendChild(optionButton(k, loc(o.text), resHint(o), () => chooseCheckpoint(cp,k)));
   });
   show('cp');
 }
@@ -198,12 +200,12 @@ function chooseCheckpoint(cp,k){
 }
 
 function renderFinal(){
-  $('#final-title').textContent = DATA.final_choices.title;
+  $('#final-title').textContent = loc(DATA.final_choices.title);
   $('#final-note').textContent = '进呈之后，你的名字将与这部书绑在一起。副本若能留在民间，真相便多一分留存。';
   const box = $('#final-options'); box.innerHTML = '';
   Object.keys(DATA.final_choices.options).forEach(k => {
     const o = DATA.final_choices.options[k];
-    box.appendChild(optionButton(k, o.text, resHint(o) + (o.folk_bonus ? ' · 真相 +'+o.folk_bonus : ''), () => chooseFinal(k)));
+    box.appendChild(optionButton(k, loc(o.text), resHint(o) + (o.folk_bonus ? ' · 真相 +'+o.folk_bonus : ''), () => chooseFinal(k)));
   });
   show('final');
 }

@@ -4814,6 +4814,517 @@
     "取样": "回响记录标 echo:true，按重要度参与史馆三段取样，可与大事专条并列。"
   },
   "notes": [
-    "v2.0：初政卡扩至 12 张，新增 12 条三年政策回响；重大标记已可成为史官阶段的大事专条。"
-  ]
+    "v2.0：初政卡扩至 12 张，新增 12 条三年政策回响；重大标记已可成为史官阶段的大事专条。",
+    "v2.0 修订：新增 16 张四季季事卡，一年四事但只有两件大事计谥分，节奏更密而平衡不变。"
+  ],
+  "seasonal": [
+    {
+      "id": "S01",
+      "season": "春",
+      "name": "春雪愆期",
+      "text": "春雪久不化，农时已误。地方请赈，仓廪却要留给边防。",
+      "options": [
+        {
+          "label": "开仓赈济",
+          "stats": {
+            "people": 1,
+            "treasury": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "责令自筹",
+          "stats": {
+            "treasury": 1,
+            "people": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S02",
+      "season": "春",
+      "name": "籍田礼成",
+      "text": "籍田礼毕，礼官请亲耕以劝农；枢臣以为边饷更急。",
+      "options": [
+        {
+          "label": "亲耕劝农",
+          "stats": {
+            "rite": 1,
+            "court": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "遣官代耕",
+          "stats": {
+            "court": 1,
+            "rite": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S03",
+      "season": "春",
+      "name": "贤良对策",
+      "text": "贤良集于京师，请策问边策；有司请照旧例铨选。",
+      "options": [
+        {
+          "label": "亲策贤良",
+          "stats": {
+            "court": 1,
+            "rite": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "委有司铨选",
+          "stats": {
+            "rite": -1,
+            "court": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S04",
+      "season": "春",
+      "name": "河冰初解",
+      "text": "河冰初解，凌汛将至。沿河郡县请预筑堤，工费未筹。",
+      "options": [
+        {
+          "label": "预筑河堤",
+          "stats": {
+            "people": 1,
+            "treasury": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "待汛后补筑",
+          "stats": {
+            "treasury": 1,
+            "people": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S05",
+      "season": "夏",
+      "name": "夏令修堤",
+      "text": "霖雨连月，堤岸告急。征夫则妨农，缓役则费帑。",
+      "options": [
+        {
+          "label": "急征民夫",
+          "stats": {
+            "treasury": 1,
+            "people": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "给值缓役",
+          "stats": {
+            "people": 1,
+            "treasury": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S06",
+      "season": "夏",
+      "name": "夏至祭地",
+      "text": "夏至祭地，礼官请亲祀；朝臣以为暑热劳形，宜遣官摄事。",
+      "options": [
+        {
+          "label": "亲祀方丘",
+          "stats": {
+            "rite": 1,
+            "court": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "遣官摄祀",
+          "stats": {
+            "court": 1,
+            "rite": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S07",
+      "season": "夏",
+      "name": "暑热疫作",
+      "text": "暑热疫作，坊市多病。太医请给药，有司请严行隔离。",
+      "options": [
+        {
+          "label": "散药救治",
+          "stats": {
+            "treasury": -1,
+            "people": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "闭坊隔离",
+          "stats": {
+            "people": -1,
+            "court": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S08",
+      "season": "夏",
+      "name": "麦秋登仓",
+      "text": "麦秋登仓，仓吏请依常赋；州县诉连岁役重，望薄敛。",
+      "options": [
+        {
+          "label": "薄赋安民",
+          "stats": {
+            "treasury": -1,
+            "people": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "仍征常赋",
+          "stats": {
+            "treasury": 1,
+            "people": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S09",
+      "season": "秋",
+      "name": "秋狝讲武",
+      "text": "秋狝讲武，军请阅边；农臣以为妨收，请罢。",
+      "options": [
+        {
+          "label": "亲阅边军",
+          "stats": {
+            "army": 1,
+            "treasury": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "罢狝务农",
+          "stats": {
+            "army": -1,
+            "people": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S10",
+      "season": "秋",
+      "name": "秋审录囚",
+      "text": "秋审录囚，刑官请恤刑；按察使言乱后宜严，以儆效尤。",
+      "options": [
+        {
+          "label": "从轻录囚",
+          "stats": {
+            "people": 1,
+            "court": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "依律从严",
+          "stats": {
+            "court": 1,
+            "people": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S11",
+      "season": "秋",
+      "name": "河决秋汛",
+      "text": "秋汛坏堤三处，流民渐众。堵口需帑，迁民亦需帑。",
+      "options": [
+        {
+          "label": "尽力堵口",
+          "stats": {
+            "treasury": -1,
+            "people": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "徙民避水",
+          "stats": {
+            "treasury": 1,
+            "people": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S12",
+      "season": "秋",
+      "name": "重阳赐宴",
+      "text": "重阳赐宴，宗室请厚赐；财赋官以为边饷未足，宜省。",
+      "options": [
+        {
+          "label": "厚赐宗室",
+          "stats": {
+            "court": 1,
+            "treasury": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "省费罢宴",
+          "stats": {
+            "court": -1,
+            "treasury": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S13",
+      "season": "冬",
+      "name": "冬狩边警",
+      "text": "边候报警，请增戍；农人望休役，勿夺冬闲。",
+      "options": [
+        {
+          "label": "增戍边关",
+          "stats": {
+            "army": 1,
+            "treasury": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "按兵休民",
+          "stats": {
+            "army": -1,
+            "people": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S14",
+      "season": "冬",
+      "name": "岁终考课",
+      "text": "岁终考课，宰辅请亲核黜陟；有司请依成例，勿生事端。",
+      "options": [
+        {
+          "label": "亲核黜陟",
+          "stats": {
+            "court": 1,
+            "rite": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "委吏考课",
+          "stats": {
+            "court": -1,
+            "rite": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S15",
+      "season": "冬",
+      "name": "腊祭先祖",
+      "text": "腊祭将至，礼官请亲祭；有司请遣官摄事，以省劳费。",
+      "options": [
+        {
+          "label": "亲奉腊祭",
+          "stats": {
+            "rite": 1,
+            "people": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "遣官摄祭",
+          "stats": {
+            "rite": -1,
+            "people": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    },
+    {
+      "id": "S16",
+      "season": "冬",
+      "name": "边粮冬运",
+      "text": "边粮冬运，军请加运；转运使言民力已疲，请减。",
+      "options": [
+        {
+          "label": "加运边粮",
+          "stats": {
+            "treasury": -1,
+            "army": 1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        },
+        {
+          "label": "减运纾民",
+          "stats": {
+            "treasury": 1,
+            "army": -1
+          },
+          "posthumous": {},
+          "faction": {},
+          "flags": [],
+          "unlock": []
+        }
+      ],
+      "seasonal": true
+    }
+  ],
+  "season_rules": {
+    "说明": "每年四事，春夏秋冬各一件：其中两件为完整大事（可写谥分、带标记与回响），另两件为季事（只在六维上小幅增减，一对选项一得一失，长期期望中性）。",
+    "大事数": 2,
+    "季事数": 2,
+    "季节顺序": [
+      "春",
+      "夏",
+      "秋",
+      "冬"
+    ],
+    "效果约束": "季事卡不写谥分、不设标记、不改派系好感，只影响国库/民望/军备/朝堂/礼法中的一至两项。"
+  }
 }

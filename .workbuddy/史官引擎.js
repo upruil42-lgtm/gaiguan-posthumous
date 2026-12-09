@@ -5,6 +5,20 @@ var Scribe = (function () {
   var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
   var KEYS = ['直书', '曲笔', '隐去', '移祸'];
   var compoundRules = null;
+  var officeMap = null, officeRE = null;
+
+  /* 官署称谓按朝代替换：西汉不得出现太常寺、起居郎、户部等后世机构。 */
+  function setOffices(map) {
+    officeMap = map || null;
+    var keys = officeMap ? Object.keys(officeMap).sort(function (a, b) { return b.length - a.length; }) : [];
+    if (!keys.length) { officeRE = null; return; }
+    var esc = function (k) { return k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+    officeRE = new RegExp(keys.map(esc).join('|'), 'g');
+  }
+  function localize(s) {
+    if (!officeRE || typeof s !== 'string') return s;
+    return s.replace(officeRE, function (k) { return officeMap[k] || k; });
+  }
 
   /* 双字谥组合规则由主循环注入（独立小游戏不注入，沿用原始取字以保持校准基线）。 */
   function configure(rules) { compoundRules = rules || null; }
@@ -105,7 +119,7 @@ var Scribe = (function () {
     merge(s.official, e.options[k].official);
     merge(s.folk, e.truth_score || {});
     s.counts[k] = (s.counts[k] || 0) + 1;
-    s.log.push((e.flag_entry ? '大事专条 · ' : '') + e.title + '：' + k + '。' + (e.options[k].text || ''));
+    s.log.push((e.flag_entry ? '大事专条 · ' : '') + localize(e.title) + '：' + k + '。' + localize(e.options[k].text || ''));
     s.idx++;
     return { ok: true, step: next(s, data) };
   }
@@ -134,6 +148,7 @@ var Scribe = (function () {
 
   return { create: create, choose: choose, checkpoint: checkpoint, final: final,
            next: next, settle: settle, result: result, judge: judge, apply: apply,
-           configure: configure, compound: compound, topCharsRaw: topCharsRaw,
+           configure: configure, setOffices: setOffices, localize: localize,
+           compound: compound, topCharsRaw: topCharsRaw,
            topChars: topChars, scoreText: scoreText, KEYS: KEYS };
 })();

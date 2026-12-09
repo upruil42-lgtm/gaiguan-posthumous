@@ -143,6 +143,9 @@ for e in fe:
     sc = "、".join(f"{k}+{v}" for k, v in e["truth_score"].items())
     lines.append(f"| {e['flag']} | {e['title']} | {sc} | {e['text']} |")
 lines.append("")
+lines.append("**按朝代称谓**：大事专条与起居注在显示时按当前朝代替换官署名——首朝西汉作太常、女史、大司农、将作大匠、御史府、太尉府，"
+             "唐作市舶使，明作都察院，隋作民部、内史；映射只改文字，不改真值谥分。")
+lines.append("")
 lines.append("**单一实现**：主循环原型与独立小游戏的资源、篇幅、新君期望、检查点、结局与三重版本混合，"
              "统一由 `.workbuddy/史官引擎.js` 计算，两个生成脚本注入同一份代码；界面渲染各自保留。")
 lines.append("")
@@ -151,7 +154,9 @@ lines.append("")
 # 数据从字库与结局表读取，规则本身仍只有史官引擎一份实现。
 LIB = json.loads((BASE / "盖棺-谥号字库.json").read_text(encoding="utf-8"))
 END = json.loads((BASE / "盖棺-结局表.json").read_text(encoding="utf-8"))
+DYN = json.loads((BASE / "盖棺-朝代模板.json").read_text(encoding="utf-8"))
 html_data = dict(data)
+html_data["offices"] = DYN["dynasties"][0]["offices"]
 html_data["compound_rules"] = {
     "bad_chars": END["target_rules"]["bad_chars"],
     "grades": {c["char"]: c["grade"] for c in LIB["chars"]},

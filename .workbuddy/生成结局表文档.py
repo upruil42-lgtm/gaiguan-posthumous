@@ -108,7 +108,8 @@ lines.append("")
 lines.append("| 参数 | 取值 |")
 lines.append("|---|---|")
 for k, v in tr.get("inherit", {}).items():
-    lines.append(f"| {k} | {v} |")
+    shown = "、".join(v) if isinstance(v, list) else v
+    lines.append(f"| {k} | {shown} |")
 lines.append("")
 for n in tr.get("notes", []):
     lines.append(f"- {n}")

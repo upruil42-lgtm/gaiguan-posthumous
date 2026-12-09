@@ -109,6 +109,21 @@ versions = {
 }
 if set(versions.values()) != {"2.0"}:
     errors.append("六份数据源版本未统一到 2.0：" + str(versions))
+if len(cards.get("seasonal", [])) < 16:
+    errors.append("四季季事卡不足 16 张")
+for c in cards.get("seasonal", []):
+    if c.get("season") not in cards.get("season_rules", {}).get("季节顺序", ["春","夏","秋","冬"]):
+        errors.append(f"季事卡 {c['id']} 季节非法")
+    if c.get("posthumous") or c.get("flags") or c.get("faction"):
+        errors.append(f"季事卡 {c['id']} 不应写谥分、标记或派系")
+    if len(c.get("options", [])) != 2:
+        errors.append(f"季事卡 {c['id']} 选项数异常")
+for d in dyn.get("dynasties", []):
+    if not isinstance(d.get("offices"), dict):
+        errors.append(f"朝代 {d.get('name', '?')} 缺少官署称谓映射")
+first_pool = end["target_rules"]["inherit"].get("首朝池", [])
+if not first_pool or "孝武" not in first_pool:
+    errors.append("首朝天命池须存在且保留「孝武」")
 for txt, cnt in Counter(c["text"] for c in cards["cards"]).items():
     if cnt > 1:
         errors.append(f"事件文案重复 {cnt} 次：{txt[:18]}")

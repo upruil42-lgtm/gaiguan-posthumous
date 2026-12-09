@@ -45,7 +45,19 @@ for d in dyn["dynasties"]:
 lines += ["", "### 各朝开场", ""]
 for d in dyn["dynasties"]:
     lines += [f"**{d['label']}**：{d['intro']}", ""]
-lines += ["## 四、说明", ""] + [f"- {n}" for n in dyn["notes"]] + [""]
+lines += ["## 四、官署称谓按朝校正", "",
+          "卡片文本中的官署名按当前朝代映射显示，只改文字，不改卡牌效果。"
+          "西汉不出现太常寺、起居郎、户部、工部、御史台、中书省、枢密院、市舶司等后世机构。", ""]
+for d in dyn["dynasties"]:
+    lines += [f"### {d['name']}", ""]
+    if not d.get("offices"):
+        lines += ["- 本朝机构名与通用文本一致，无需替换。", ""]
+    else:
+        lines += ["| 通用文本中的称谓 | 本朝显示 |", "|---|---|"]
+        for k, v in d["offices"].items():
+            lines.append(f"| {k} | {v} |")
+        lines.append("")
+lines += ["## 五、说明", ""] + [f"- {n}" for n in dyn["notes"]] + [""]
 (BASE / "盖棺-朝代模板.md").write_text("\n".join(lines), encoding="utf-8")
 
 # 二、帝王图鉴文档
