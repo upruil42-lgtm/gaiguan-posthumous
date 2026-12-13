@@ -1,5 +1,5 @@
 {
-  "version": "2.0",
+  "version": "2.1",
   "title": "盖棺：一字千年 · 事件卡库",
   "stats": {
     "treasury": "国库",
@@ -4815,7 +4815,8 @@
   },
   "notes": [
     "v2.0：初政卡扩至 12 张，新增 12 条三年政策回响；重大标记已可成为史官阶段的大事专条。",
-    "v2.0 修订：新增 16 张四季季事卡，一年四事但只有两件大事计谥分，节奏更密而平衡不变。"
+    "v2.0 修订：新增 16 张四季季事卡，一年四事但只有两件大事计谥分，节奏更密而平衡不变。",
+    "v2.1：季事卡不再只是小幅数值——每个选项现在都改变派系好感，并附一句坊间口碑短评；谥分保持不变，以免破坏已校准的平衡。"
   ],
   "seasonal": [
     {
@@ -4831,9 +4832,12 @@
             "treasury": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "乡里称颂，说新君开仓救命。"
         },
         {
           "label": "责令自筹",
@@ -4842,9 +4846,12 @@
             "people": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "流民渐多，坊间开始抱怨官府袖手。"
         }
       ],
       "seasonal": true
@@ -4862,9 +4869,12 @@
             "court": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "宗室": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "农人看见皇帝亲耕，都说这是好年头。"
         },
         {
           "label": "遣官代耕",
@@ -4873,9 +4883,12 @@
             "rite": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "宗室": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "礼官摇头，说籍田礼成了走过场。"
         }
       ],
       "seasonal": true
@@ -4893,9 +4906,12 @@
             "rite": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "寒门士子奔走相告，说陛下亲自策问。"
         },
         {
           "label": "委有司铨选",
@@ -4904,9 +4920,12 @@
             "court": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "吏部松了口气，一切都照旧例。"
         }
       ],
       "seasonal": true
@@ -4924,9 +4943,12 @@
             "treasury": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "沿河百姓松了口气，说堤坝总算修了。"
         },
         {
           "label": "待汛后补筑",
@@ -4935,9 +4957,12 @@
             "people": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "河务官私下叫苦，说抢险的钱没处出。"
         }
       ],
       "seasonal": true
@@ -4955,9 +4980,12 @@
             "people": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "役夫得钱归家，坊间说陛下体恤。"
         },
         {
           "label": "给值缓役",
@@ -4966,9 +4994,12 @@
             "treasury": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "田里误了农时，村里人各有怨言。"
         }
       ],
       "seasonal": true
@@ -4986,9 +5017,12 @@
             "court": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "宗室": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "观礼的百姓挤满街巷，都说大典庄重。"
         },
         {
           "label": "遣官摄祀",
@@ -4997,9 +5031,12 @@
             "rite": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "宗室": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "朝臣私下说，暑天里折腾这一场何必。"
         }
       ],
       "seasonal": true
@@ -5017,9 +5054,12 @@
             "people": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "药棚前排起长队，坊间称颂。"
         },
         {
           "label": "闭坊隔离",
@@ -5028,9 +5068,12 @@
             "court": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "被封的坊市怨声载道，说官府不近人情。"
         }
       ],
       "seasonal": true
@@ -5048,9 +5091,12 @@
             "people": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "农户多留了些口粮，里巷称便。"
         },
         {
           "label": "仍征常赋",
@@ -5059,9 +5105,12 @@
             "people": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "仓吏皱眉，赋额一时凑不齐。"
         }
       ],
       "seasonal": true
@@ -5079,9 +5128,12 @@
             "treasury": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "军方": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "军中士气一振，说陛下留意边关。"
         },
         {
           "label": "罢狝务农",
@@ -5090,9 +5142,12 @@
             "people": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "军方": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "农人抱怨，秋收正忙时被抽了壮丁。"
         }
       ],
       "seasonal": true
@@ -5110,9 +5165,12 @@
             "court": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "囚犯家属感激，说遇上了一位仁君。"
         },
         {
           "label": "依律从严",
@@ -5121,9 +5179,12 @@
             "people": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "按察使主张乱世宜严，坊间也有人称是。"
         }
       ],
       "seasonal": true
@@ -5141,9 +5202,12 @@
             "people": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "灾民暂得安顿，坊间松了口气。"
         },
         {
           "label": "徙民避水",
@@ -5152,9 +5216,12 @@
             "people": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "寒门": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "迁徙的百姓扶老携幼，怨气不轻。"
         }
       ],
       "seasonal": true
@@ -5172,9 +5239,12 @@
             "treasury": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "宗室": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "宗室欢欣，说陛下厚待宗亲。"
         },
         {
           "label": "省费罢宴",
@@ -5183,9 +5253,12 @@
             "treasury": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "宗室": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "财赋官松了口气，边饷总算有着落。"
         }
       ],
       "seasonal": true
@@ -5203,9 +5276,12 @@
             "treasury": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "军方": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "边军得援，烽火熄了几日。"
         },
         {
           "label": "按兵休民",
@@ -5214,9 +5290,12 @@
             "people": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "军方": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "农人庆幸，冬闲总算保住了。"
         }
       ],
       "seasonal": true
@@ -5234,9 +5313,12 @@
             "rite": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "士族": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "被黜的官员心服，说考课公道。"
         },
         {
           "label": "委吏考课",
@@ -5245,9 +5327,12 @@
             "rite": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "士族": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "众人照旧升迁，谁也没得罪。"
         }
       ],
       "seasonal": true
@@ -5265,9 +5350,12 @@
             "people": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "宗室": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "宗室说，太庙的香火没断过。"
         },
         {
           "label": "遣官摄祭",
@@ -5276,9 +5364,12 @@
             "people": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "宗室": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "有司松了口气，省下了一笔开销。"
         }
       ],
       "seasonal": true
@@ -5296,9 +5387,12 @@
             "army": 1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "军方": 1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "边关粮草充足，军心稳定。"
         },
         {
           "label": "减运纾民",
@@ -5307,9 +5401,12 @@
             "army": -1
           },
           "posthumous": {},
-          "faction": {},
+          "faction": {
+            "军方": -1
+          },
           "flags": [],
-          "unlock": []
+          "unlock": [],
+          "folk": "转运使感谢陛下，说民力总算缓了过来。"
         }
       ],
       "seasonal": true

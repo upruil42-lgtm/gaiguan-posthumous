@@ -28,6 +28,21 @@ h3{font-size:13px;color:var(--muted);margin:0 0 6px}
 .screen.active{display:block}
 .text{font-size:14px;margin:8px 0 14px}
 .note{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin:10px 0 14px}
+.balance{margin:14px 0 4px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:var(--bg)}
+.balance h4{font-size:12px;color:var(--muted);font-weight:500;margin:0 0 8px}
+.balance .bl-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.balance .bl-name{font-family:"Songti SC",serif;font-size:17px;color:var(--accent)}
+.balance .bl-fit{font-size:11px;color:var(--muted)}
+.balance .bl-row{display:flex;align-items:center;gap:7px;font-size:11px;margin-top:6px}
+.balance .bl-row .k{width:18px;flex:none;text-align:center}
+.balance .bl-row .bar{flex:1;height:5px;background:var(--line);border-radius:3px;overflow:hidden}
+.balance .bl-row .bar i{display:block;height:100%;border-radius:3px;background:var(--gold)}
+.balance .bl-row .v{width:16px;flex:none;text-align:right;color:var(--muted)}
+.balance .bl-row.on .k{color:var(--accent)}
+.balance .bl-row.on .bar i{background:var(--accent)}
+.balance .bl-foot{font-size:11px;color:var(--muted);margin-top:9px;border-top:1px solid var(--line);padding-top:7px}
+.balance .bl-foot b{color:var(--ink);font-weight:500}
+.folkwu{font-size:12px;color:var(--gold);border-left:2px solid var(--gold);padding-left:10px;margin:10px 0 0;line-height:1.5}
 .opt{display:block;width:100%;text-align:left;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:9px;padding:11px 13px;margin-top:8px;cursor:pointer;font-family:inherit;font-size:14px}
 .opt:hover:not(:disabled){border-color:var(--accent);background:var(--bg)}
 .opt:disabled{opacity:.4;cursor:not-allowed}
@@ -125,6 +140,7 @@ aside li{margin-bottom:7px}
 <div class="text" id="play-text"></div>
 <div class="chips" id="play-flags"></div>
 <div class="note" id="play-note"></div>
+<div class="folkwu" id="play-folk"></div>
 <div id="play-options"></div>
 </section>
 
@@ -219,6 +235,12 @@ aside li{margin-bottom:7px}
 <aside>
 <h3>本朝</h3>
 <div class="note" id="dyn-feature" style="margin-top:0"></div>
+<div class="balance" id="balance-box">
+  <h4>谥号天平 · 今日若崩</h4>
+  <div class="bl-top"><span class="bl-name" id="bl-name">—</span><span class="bl-fit" id="bl-fit"></span></div>
+  <div id="bl-rows"></div>
+  <div class="bl-foot" id="bl-foot"></div>
+</div>
 <h3 style="margin-top:14px">起居注</h3>
 <ol id="log"></ol>
 <h3 style="margin-top:20px">朝堂派系</h3>
@@ -424,7 +446,7 @@ function newDynasty(){
   S = { stats, factions, scores, flags, year:1, era:eraFor(1), drawCount,
         cards:[], cardIdx:0, log:[], records:[], unlocked:{}, chainUsed:{}, dan:0, lock:null,
         death:null, official:null, scribe:null, blended:null, fate:null, recorded:false,
-        echoQueue:[], echoCount:{}, selected:null, screen:'intro', chronicleBack:'death' };
+        echoQueue:[], echoCount:{}, selected:null, lastFolk:'', screen:'intro', chronicleBack:'death' };
   initIntro();
 }
 
@@ -455,6 +477,30 @@ function renderStats(){
   $('#log').innerHTML = S.log.map(x => '<li>'+x+'</li>').join('');
   renderFactions();
   renderDanger();
+  renderBalance();
+}
+
+/* 谥号天平：把权宜抉择与最终定谥之间的黑箱摊开在玩家眼前 */
+function renderBalance(){
+  if(!$('#bl-rows')) return;
+  const sc = predict();
+  const list = LIB.chars.filter(c => (sc[c.char]||0) > 0)
+    .sort((a,b)=>sc[b.char]-sc[a.char] || a.char.localeCompare(b.char)).slice(0,5);
+  const off = officialChars(sc);
+  $('#bl-name').textContent = off.length ? (off.join('')+'皇帝') : '尚无定论';
+  const hits = hitOf(targetChars(), off);
+  $('#bl-fit').textContent = '天命 '+G.target+' · 相合 '+hits+'/'+targetChars().length;
+  $('#bl-rows').innerHTML = list.length ? list.map(c=>{
+    const v=sc[c.char], on=off.indexOf(c.char)>=0, tgt=targetChars().indexOf(c.char)>=0;
+    return '<div class="bl-row'+(on?' on':'')+'"><span class="k">'+c.char+'</span>'
+      +'<span class="bar"><i style="width:'+Math.min(100,Math.round(v/12*100))+'%"></i></span>'
+      +'<span class="v">'+v+'</span><span class="k">'+(tgt?'命':'　')+'</span></div>';
+  }).join('') : '<div class="bl-row"><span class="k">谥分尚空，史官无从措笔。</span></div>';
+  const lead=list[0];
+  const gap = lead ? (sc[lead.char]-(list[1]?sc[list[1].char]:0)) : 0;
+  $('#bl-foot').innerHTML = lead
+    ? '当前领谥 <b>'+lead.char+'</b>（'+sc[lead.char]+' 分'+(gap>0?'，领先 '+gap+' 分':'')+'）　｜　标注「命」者为天命字。'
+    : '每一次抉择都会在此留下谥分，年终礼部据此预判。';
 }
 
 function targetChars(){
@@ -569,6 +615,7 @@ function renderPlay(){
   $('#play-title').textContent = S.era+' '+S.year+' 年 · '+(S.cards[S.cardIdx]._season||'')+' · 第 '+(S.cardIdx+1)+'/'+S.cards.length+' 事';
   $('#play-text').textContent = localize(c.text);
   $('#play-note').textContent = localize(c.context || '');
+  $('#play-folk').textContent = S.lastFolk || '';
   const flagNames = Object.keys(S.flags).filter(k=>S.flags[k]>0);
   const pred = computeOfficial().top;
   const chips = ['余寿 '+Math.round(S.stats.life)+' 年', '天命谥号 '+G.target+' · '+fateHitText(targetChars(),pred)]
@@ -581,7 +628,7 @@ function renderPlay(){
     const pp = Object.keys(o.posthumous).map(k=>k+sign(o.posthumous[k])).join(' · ');
     const ff = Object.keys(o.faction||{}).map(k=>k+sign(o.faction[k])).join(' · ');
     const fg = (o.flags||[]).map(k=>'标记 '+k).join(' · ');
-    box.appendChild(optionButton(localize(o.label), ss+'　'+pp+(ff?'　'+ff:'')+(fg?'　'+fg:''), echoPreview(o), () => chooseOption(i)));
+    box.appendChild(optionButton(localize(o.label), ss+'　'+pp+(ff?'　'+ff:'')+(fg?'　'+fg:''), echoPreview(o)+(o.folk?'坊闻 · '+localize(o.folk):''), () => chooseOption(i)));
   });
   renderStats(); show('play');
 }
@@ -627,7 +674,13 @@ function chooseOption(i){
   const c = S.cards[S.cardIdx], o = c.options[i];
   Object.keys(o.stats).forEach(k => { S.stats[k] = clamp(S.stats[k]+o.stats[k],0,100); });
   Object.keys(o.posthumous).forEach(k => { S.scores[k] = clamp(S.scores[k]+o.posthumous[k],0,24); });
-  Object.keys(o.faction||{}).forEach(k => { S.factions[k] = clamp((S.factions[k]||0)+o.faction[k],-5,5); });
+  Object.keys(o.faction||{}).forEach(k => {
+    const cur = S.factions[k]||0, d = o.faction[k];
+    // 季事只在派系未走极端时施加影响：已到 ±3 后不再叠加，
+    // 避免轻量小事成为岁末失衡惩罚的主因（大事仍可推到极端）。
+    if(c.seasonal && Math.abs(cur) >= 3 && Math.sign(d)===Math.sign(cur)) return;
+    S.factions[k] = clamp(cur+d,-5,5);
+  });
   (o.flags||[]).forEach(f => {
     S.flags[f] = (S.flags[f]||0)+1;
     const lk = LOCK_FLAG[f];
@@ -635,6 +688,11 @@ function chooseOption(i){
   });
   (o.unlock||[]).forEach(id => { S.unlocked[id] = (S.unlocked[id]||0)+1; });
   queueEchoes(o, c.name);
+  // 即时口碑：优先用条目自带短评，其次用本次增益谥字的坊间语
+  const gain = Object.keys(o.posthumous||{}).filter(k=>o.posthumous[k]>0)
+    .sort((a,b)=>o.posthumous[b]-o.posthumous[a])[0];
+  const lip = (LIB.chars.find(x=>x.char===gain)||{}).folk_line;
+  S.lastFolk = o.folk ? localize(o.folk) : (lip ? '坊闻 · '+lip : '');
   if(c.id==='E034' && o.label==='服丹') S.dan++;
   const eff = Object.keys(o.posthumous).map(k=>k+sign(o.posthumous[k])).join('、')||'无';
   const rec = { year:S.year, era:S.era, stage:stageKey(), card:c.id, name:c.name,
