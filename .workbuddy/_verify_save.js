@@ -50,6 +50,29 @@ function boot(){
   return {els,doc,ctx,active,get,step};
 }
 
+// 零、同一屏内连续抉择也必须立即落盘（玩家中途离开的真实场景）
+const c = boot();
+c.doc.querySelector('#btn-start').onclick();
+for(let i=0;i<2;i++){
+  if(c.active().id!=='s-play') throw new Error('即时存档测试前提失效：未停在议政屏');
+  const opt = c.els['play-options'].children.find(x=>!x.disabled && x.onclick);
+  if(!opt) throw new Error('即时存档测试无可用选项');
+  opt.onclick();
+}
+if(c.active().id!=='s-play') throw new Error('两次抉择后不应换屏');
+const mid = { idx:c.get('S.cardIdx'), life:c.get('S.stats.life'), folk:c.get('S.lastFolk') };
+const midRaw = store['gaiguan-save-v2'];
+if(!midRaw) throw new Error('同屏抉择后未自动落盘');
+const midDisk = JSON.parse(midRaw);
+if(midDisk.S.cardIdx!==mid.idx || midDisk.S.stats.life!==mid.life)
+  throw new Error('同屏存档落后于当前状态');
+const d = boot();
+if(d.els['btn-resume'].style.display==='none') throw new Error('同屏存档未显示续前朝');
+d.doc.querySelector('#btn-resume').onclick();
+if(d.get('S.cardIdx')!==mid.idx || d.get('S.stats.life')!==mid.life)
+  throw new Error('同屏断点恢复不一致');
+console.log('同屏即时存档：第', (mid.idx+1), '事 ｜ 余寿', mid.life, '｜', mid.folk);
+
 // 一、第一会话走到中途
 const a = boot();
 if(!store['gaiguan-codex-v2'] && a.get('READY')!==true) throw new Error('启动未完成');

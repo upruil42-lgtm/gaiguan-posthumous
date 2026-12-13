@@ -13,3 +13,8 @@
 __pycache__/
 *.pyc
 .DS_Store
+
+# 大体积原始图、生成元数据与推送诊断日志，仅提交网页用压缩图
+配图/*.png
+配图/*.miora
+gcm-diagnose.log

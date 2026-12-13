@@ -5,6 +5,7 @@
 """
 import json
 import re
+import shutil
 from pathlib import Path
 
 BASE = Path(r"C:\Users\18531\Desktop\朝代")
@@ -124,7 +125,7 @@ GUIDES = {
             {"t": "看选项的三行小字", "d": "第一行是六维与谥分变化，第二行是派系与标记，第三行预告三年后的政策回响。"},
             {"t": "天命谥号始终在右侧", "d": "「成谶」「未竟」等提示会随当前议谥实时变化，可据此调整打法。"},
             {"t": "点错可撤回", "d": "右下角「撤回上一诏」能退回上一个抉择之前，每朝三次，自动同步存档。"},
-            {"t": "不必担心中途离开", "d": "每次换屏都会自动落盘；回到首页点「续前朝」即可接着写。"}
+            {"t": "不必担心中途离开", "d": "每次抉择、换屏、切到后台或关闭页面都会自动落盘；回到首页点「续前朝」即可接着写。"}
         ]
     },
     "scribe": {
@@ -218,6 +219,15 @@ for name, html in pages.items():
     if "<title>" not in html or "</body>" not in html:
         errors.append(f"{name} 结构不完整")
     (OUT / name).write_text(html, encoding="utf-8")
+
+# 配图随站点一起发布：线上站点与 VibeHub 素材包各放一份
+art_src = BASE / "配图"
+art_files = sorted(art_src.glob("*.jpg")) if art_src.exists() else []
+for target in (OUT, BASE / "发布素材" / "盖棺-站点四页"):
+    dest = target / "配图"
+    dest.mkdir(parents=True, exist_ok=True)
+    for img in art_files:
+        shutil.copy2(img, dest / img.name)
 
 # 链接完整性
 for target in ["index.html", "game.html", "scribe.html", "codex.html"]:

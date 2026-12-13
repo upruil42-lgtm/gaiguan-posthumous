@@ -52,7 +52,10 @@ body{
 
 /* 首页 */
 .gg-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;
-  background:var(--card);box-shadow:var(--gg-shadow);padding:44px 40px 38px;margin-top:10px}
+  background-color:var(--card);box-shadow:var(--gg-shadow);padding:44px 40px 38px;margin-top:10px;
+  background-image:linear-gradient(90deg,rgba(255,254,251,.96),rgba(255,254,251,.84) 46%,rgba(255,254,251,.28)),url('配图/封面.jpg');
+  background-size:cover;background-position:center}
+@media(prefers-color-scheme:dark){.gg-hero{background-image:linear-gradient(90deg,rgba(35,35,31,.96),rgba(35,35,31,.84) 46%,rgba(35,35,31,.34)),url('配图/封面.jpg')}}
 .gg-hero::before{content:"盖棺";position:absolute;right:-12px;top:-24px;font-family:var(--gg-serif);
   font-size:150px;line-height:1;color:var(--accent);opacity:.055;letter-spacing:14px;pointer-events:none}
 .gg-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
@@ -75,10 +78,24 @@ body{
 .gg-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);
   border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:var(--gg-shadow);transition:.18s ease;position:relative;overflow:hidden}
 .gg-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--gg-shadow-hi)}
+.gg-card-art{height:92px;margin:-20px -20px 14px;overflow:hidden;background:var(--bg)}
+.gg-card-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 26%;opacity:.92;transition:transform .35s ease}
+.gg-card:hover .gg-card-art img{transform:scale(1.035)}
 .gg-card .gg-num{font-family:var(--gg-serif);font-size:12px;color:var(--gold);letter-spacing:2px}
 .gg-card h3{font-family:var(--gg-serif);font-size:19px;letter-spacing:2px;margin:8px 0 8px;font-weight:500}
 .gg-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 14px;min-height:44px}
 .gg-card .gg-go{font-size:12px;color:var(--accent)}
+.gg-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gg-shot{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--card);box-shadow:var(--gg-shadow)}
+.gg-shot img{display:block;width:100%;height:104px;object-fit:cover;object-position:center 26%;opacity:.92}
+.gg-shot b{display:block;padding:9px 11px 0;font-family:var(--gg-serif);font-size:13px;font-weight:500;letter-spacing:2px}
+.gg-shot small{display:block;padding:4px 11px 10px;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:760px){.gg-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gg-banner{position:relative;height:170px;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--card)}
+.gg-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.9}
+.gg-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,254,251,.42),rgba(255,254,251,0) 60%)}
+@media(prefers-color-scheme:dark){.gg-banner::after{background:linear-gradient(90deg,rgba(35,35,31,.55),rgba(35,35,31,0) 60%)}}
+.gg-banner span{position:absolute;left:16px;bottom:12px;z-index:1;font-family:var(--gg-serif);font-size:14px;letter-spacing:4px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.75)}
 .gg-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .gg-step{border-left:2px solid var(--line);padding:2px 0 2px 14px}
 .gg-step b{display:block;font-family:var(--gg-serif);font-size:15px;font-weight:500}

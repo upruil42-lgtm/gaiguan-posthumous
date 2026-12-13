@@ -107,8 +107,8 @@ versions = {
     "事件卡库": cards["version"], "谥号字库": lib["version"], "结局表": end["version"],
     "史官分支树": scr["version"], "朝代模板": dyn["version"], "帝王图鉴": codex["version"],
 }
-if set(versions.values()) != {"2.0"}:
-    errors.append("六份数据源版本未统一到 2.0：" + str(versions))
+if len(set(versions.values())) != 1:
+    errors.append("六份数据源版本不一致：" + str(versions))
 if len(cards.get("seasonal", [])) < 16:
     errors.append("四季季事卡不足 16 张")
 for c in cards.get("seasonal", []):

@@ -308,7 +308,10 @@ function must(ok, msg) { if (!ok) throw new Error(msg); }
       .replace(/<[^>]*>/g, ' ');
     const bad = visible.match(/\b(undefined|null|true|false|JSON|HTML|CSS|TODO|Lorem)\b/g);
     must(!bad, f + ' 可见文案含英文残留 ' + (bad || []).join(','));
+    const arts = [...s.matchAll(/配图\/([\u4e00-\u9fa5]+)\.jpg/g)].map(m => m[1]);
+    must(arts.length > 0, f + ' 未引用任何配图');
+    for (const a of arts) must(fs.existsSync(SITE + '配图/' + a + '.jpg'), f + ' 配图缺失：' + a);
   }
-  console.log('[7] 四页静态检查通过｜占位符 / 共享层 / 导航 / 标题 / 中文');
+  console.log('[7] 四页静态检查通过｜占位符 / 共享层 / 导航 / 标题 / 中文 / 配图');
 }
 console.log('线上站点专项回归全部通过');

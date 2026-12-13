@@ -26,6 +26,11 @@ h3{font-size:13px;color:var(--muted);margin:0 0 6px}
 @media(max-width:760px){.stack{grid-template-columns:1fr}}
 .screen{display:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px}
 .screen.active{display:block}
+.scene{position:relative;height:150px;border-radius:9px;overflow:hidden;margin:0 0 14px;background:var(--bg)}
+.scene img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 26%;opacity:.92}
+.scene::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,254,251,.52),rgba(255,254,251,0) 62%)}
+@media(prefers-color-scheme:dark){.scene::after{background:linear-gradient(90deg,rgba(35,35,31,.62),rgba(35,35,31,0) 62%)}}
+.scene-cap{position:absolute;left:12px;bottom:9px;z-index:1;font-family:"Songti SC","Noto Serif SC",serif;font-size:12px;letter-spacing:3px;color:#fff;text-shadow:0 1px 5px rgba(0,0,0,.75)}
 .text{font-size:14px;margin:8px 0 14px}
 .note{font-size:12px;color:var(--muted);border-left:2px solid var(--gold);padding-left:10px;margin:10px 0 14px}
 .balance{margin:14px 0 4px;border:1px solid var(--line);border-radius:9px;padding:11px 12px;background:var(--bg)}
@@ -126,6 +131,7 @@ aside li{margin-bottom:7px}
 <div class="stack">
 <main>
 <section class="screen active" id="s-intro">
+<div class="scene"><img src="配图/封面.jpg" alt=""><span class="scene-cap">受 命</span></div>
 <h2 id="intro-title"></h2>
 <div class="text" id="intro-text"></div>
 <div class="note" id="intro-note"></div>
@@ -136,6 +142,7 @@ aside li{margin-bottom:7px}
 </section>
 
 <section class="screen" id="s-play">
+<div class="scene"><img src="配图/议政.jpg" alt=""><span class="scene-cap">议 政</span></div>
 <h2 id="play-title"></h2>
 <div class="text" id="play-text"></div>
 <div class="chips" id="play-flags"></div>
@@ -145,6 +152,7 @@ aside li{margin-bottom:7px}
 </section>
 
 <section class="screen" id="s-yearend">
+<div class="scene"><img src="配图/岁末.jpg" alt=""><span class="scene-cap">岁 末</span></div>
 <h2>岁末 · 礼部奏谥</h2>
 <div class="text" id="year-text"></div>
 <div class="chips" id="year-pred"></div>
@@ -153,6 +161,7 @@ aside li{margin-bottom:7px}
 </section>
 
 <section class="screen" id="s-death">
+<div class="scene"><img id="death-art" src="配图/史馆.jpg" alt=""><span class="scene-cap" id="death-cap">盖 棺</span></div>
 <h2 id="death-title"></h2>
 <div class="big" id="death-name"></div>
 <div class="text" id="death-text"></div>
@@ -321,8 +330,9 @@ function saveGame(){
   try{
     if(typeof localStorage==='undefined') return;
     const sel = (S.selected instanceof Set) ? Array.from(S.selected) : (S.selected||[]);
-    const snap = { v:2, G:G, S:Object.assign({},S,{selected:sel}),
-      info:'第 '+G.dynasty+' 朝 · '+S.era+S.year+' 年 · '+(SCREEN_LABEL[S.screen]||'本朝') };
+    const snap = { v:2, savedAt:Date.now(), G:G, S:Object.assign({},S,{selected:sel}),
+      info:'第 '+G.dynasty+' 朝 · '+S.era+S.year+' 年 · '+(SCREEN_LABEL[S.screen]||'本朝')
+           + ' · 第 '+((S.cardIdx||0)+1)+' 事' };
     localStorage.setItem(SAVE_KEY, JSON.stringify(snap));
     HAS_SAVE = true; SAVE_INFO = snap.info;
   }catch(e){ /* 隐私模式、容量不足或测试环境无存储时退回内存 */ }
@@ -611,6 +621,7 @@ function drawCards(){
 }
 
 function renderPlay(){
+  saveGame();
   const c = S.cards[S.cardIdx];
   $('#play-title').textContent = S.era+' '+S.year+' 年 · '+(S.cards[S.cardIdx]._season||'')+' · 第 '+(S.cardIdx+1)+'/'+S.cards.length+' 事';
   $('#play-text').textContent = localize(c.text);
@@ -840,6 +851,12 @@ function die(){
 }
 
 function renderDeath(){
+  saveGame();
+  const artMap = {'丹药暴崩':['丹药','丹 药'],'北伐惨败':['北伐','北 伐'],'藩镇割据':['北伐','边 患'],
+                  '继承危机':['史馆','争 立'],'宫室之祸':['史馆','宫 变'],'寿终正寝':['图鉴','千 载']};
+  const art = artMap[S.death.name] || ['史馆','盖 棺'];
+  $('#death-art').src = '配图/'+art[0]+'.jpg';
+  $('#death-cap').textContent = art[1];
   $('#death-title').textContent = S.death.kind==='reign' ? '在位中止' : '驾崩';
   $('#death-name').textContent = S.death.name;
   $('#death-text').textContent = S.death.desc;
@@ -882,6 +899,7 @@ function yearEnd(){
 }
 
 function renderYearEnd(){
+  saveGame();
   const sc = predict();
   const pred = Object.keys(sc).filter(k=>sc[k]>=2).sort((a,b)=>sc[b]-sc[a]).slice(0,4)
     .map(k=>k+sc[k]).join(' · ')||'尚无定论';
@@ -987,6 +1005,7 @@ const topChars = Scribe.topChars;
 const scoreText = Scribe.scoreText;
 
 function renderScribeEntry(){
+  saveGame();
   const s=S.scribe, e=s.entries[s.idx];
   $('#s-title').textContent = '起居注 '+(s.idx+1)+'/'+s.entries.length+' · '+localize(e.title)+(e.flag_entry?'（大事专条）':'');
   $('#s-text').textContent = localize(e.truth_text);
@@ -1029,6 +1048,7 @@ function sCP(cp,k){ scribeStep(Scribe.checkpoint(S.scribe, SCR, cp, k)); }
 function sFinal(k){ scribeStep(Scribe.final(S.scribe, SCR, k)); }
 
 function sFinish(){
+  saveGame();
   Scribe.settle(S.scribe, SCR);
   const s=S.scribe, r=Scribe.result(s);
   const base=predict(), blend=Object.assign({},r.blended);
@@ -1249,6 +1269,16 @@ loadCodex();
 loadGame();
 newDynasty();
 READY = true;
+if(!HAS_SAVE) saveGame();
+if(typeof window!=='undefined' && window.addEventListener){
+  window.addEventListener('pagehide', saveGame);
+  window.addEventListener('beforeunload', saveGame);
+}
+if(typeof document!=='undefined' && document.addEventListener){
+  document.addEventListener('visibilitychange', function(){
+    if(document.visibilityState==='hidden') saveGame();
+  });
+}
 </script>
 </body>
 </html>

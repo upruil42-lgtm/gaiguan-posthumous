@@ -69,7 +69,10 @@ body{
 
 /* 首页 */
 .gg-hero{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:16px;
-  background:var(--card);box-shadow:var(--gg-shadow);padding:44px 40px 38px;margin-top:10px}
+  background-color:var(--card);box-shadow:var(--gg-shadow);padding:44px 40px 38px;margin-top:10px;
+  background-image:linear-gradient(90deg,rgba(255,254,251,.96),rgba(255,254,251,.84) 46%,rgba(255,254,251,.28)),url('配图/封面.jpg');
+  background-size:cover;background-position:center}
+@media(prefers-color-scheme:dark){.gg-hero{background-image:linear-gradient(90deg,rgba(35,35,31,.96),rgba(35,35,31,.84) 46%,rgba(35,35,31,.34)),url('配图/封面.jpg')}}
 .gg-hero::before{content:"盖棺";position:absolute;right:-12px;top:-24px;font-family:var(--gg-serif);
   font-size:150px;line-height:1;color:var(--accent);opacity:.055;letter-spacing:14px;pointer-events:none}
 .gg-hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;
@@ -92,10 +95,24 @@ body{
 .gg-card{display:block;text-decoration:none;color:var(--ink);background:var(--card);
   border:1px solid var(--line);border-radius:13px;padding:20px;box-shadow:var(--gg-shadow);transition:.18s ease;position:relative;overflow:hidden}
 .gg-card:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:var(--gg-shadow-hi)}
+.gg-card-art{height:92px;margin:-20px -20px 14px;overflow:hidden;background:var(--bg)}
+.gg-card-art img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 26%;opacity:.92;transition:transform .35s ease}
+.gg-card:hover .gg-card-art img{transform:scale(1.035)}
 .gg-card .gg-num{font-family:var(--gg-serif);font-size:12px;color:var(--gold);letter-spacing:2px}
 .gg-card h3{font-family:var(--gg-serif);font-size:19px;letter-spacing:2px;margin:8px 0 8px;font-weight:500}
 .gg-card p{font-size:12px;color:var(--muted);line-height:1.8;margin:0 0 14px;min-height:44px}
 .gg-card .gg-go{font-size:12px;color:var(--accent)}
+.gg-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.gg-shot{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:var(--card);box-shadow:var(--gg-shadow)}
+.gg-shot img{display:block;width:100%;height:104px;object-fit:cover;object-position:center 26%;opacity:.92}
+.gg-shot b{display:block;padding:9px 11px 0;font-family:var(--gg-serif);font-size:13px;font-weight:500;letter-spacing:2px}
+.gg-shot small{display:block;padding:4px 11px 10px;color:var(--muted);font-size:11px;line-height:1.5}
+@media(max-width:760px){.gg-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gg-banner{position:relative;height:170px;border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:18px;background:var(--card)}
+.gg-banner img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 30%;opacity:.9}
+.gg-banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,254,251,.42),rgba(255,254,251,0) 60%)}
+@media(prefers-color-scheme:dark){.gg-banner::after{background:linear-gradient(90deg,rgba(35,35,31,.55),rgba(35,35,31,0) 60%)}}
+.gg-banner span{position:absolute;left:16px;bottom:12px;z-index:1;font-family:var(--gg-serif);font-size:14px;letter-spacing:4px;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.75)}
 .gg-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .gg-step{border-left:2px solid var(--line);padding:2px 0 2px 14px}
 .gg-step b{display:block;font-family:var(--gg-serif);font-size:15px;font-weight:500}
@@ -229,16 +246,19 @@ body{
   <p class="gg-section-sub">完整流程、独立小局与考据资料，各自成页，进度互通。</p>
   <div class="gg-grid">
     <a class="gg-card gg-anim" href="game.html">
+      <div class="gg-card-art"><img src="配图/议政.jpg" alt=""></div>
       <div class="gg-num">其 一</div><h3>入朝理政</h3>
       <p>受天命谥号，逐年处置事件卡，权衡六维、派系与政策回响，直至驾崩、付史馆、定谥、开启下一朝。</p>
       <span class="gg-go">进入完整主循环 →</span>
     </a>
     <a class="gg-card gg-anim" href="scribe.html">
+      <div class="gg-card-art"><img src="配图/史馆.jpg" alt=""></div>
       <div class="gg-num">其 二</div><h3>史官试笔</h3>
       <p>不必经营一朝，直接坐进史馆：六条起居注、十格篇幅，直书、曲笔、隐去、移祸，看三种版本如何分流。</p>
       <span class="gg-go">进入独立小局 →</span>
     </a>
     <a class="gg-card gg-anim" href="codex.html">
+      <div class="gg-card-art"><img src="配图/图鉴.jpg" alt=""></div>
       <div class="gg-num">其 三</div><h3>历代图鉴</h3>
       <p>十六谥字出处与加分条件、十九位真实帝王对照、五朝模板、结局体系、成就与全部术语。</p>
       <span class="gg-go">翻查资料 →</span>
@@ -253,13 +273,24 @@ body{
 </section>
 
 <section class="gg-section">
+  <h2 class="gg-section-title">画境 · 一朝四季</h2>
+  <p class="gg-section-sub">赈灾、北伐、求仙、封禅——你写下的每一道诏令，都会落进这样的画面里。</p>
+  <div class="gg-gallery">
+    <div class="gg-shot"><img src="配图/赈灾.jpg" alt=""><b>开仓赈灾</b><small>民望可救，国库难填。</small></div>
+    <div class="gg-shot"><img src="配图/北伐.jpg" alt=""><b>塞外北伐</b><small>军备一掷，胜负三年后见。</small></div>
+    <div class="gg-shot"><img src="配图/丹药.jpg" alt=""><b>丹药求仙</b><small>续命有价，礼法先受损。</small></div>
+    <div class="gg-shot"><img src="配图/封禅.jpg" alt=""><b>泰山封禅</b><small>礼法极盛，亦藏危局之始。</small></div>
+  </div>
+</section>
+
+<section class="gg-section">
   <h2 class="gg-section-title">常见术语</h2>
   <p class="gg-section-sub">点任一词条查看释义，或到图鉴页看完整对照表。</p>
   <div class="gg-pills" id="gg-term-pills"></div>
 </section>
 
 <div class="gg-footer">
-  <div><span>《盖棺：一字千年》 v2.0 · 线上完整版</span><span>存档保存在本机浏览器，无需登录</span></div>
+  <div><span>《盖棺：一字千年》 v2.1 · 线上完整版</span><span>存档保存在本机浏览器，无需登录</span></div>
   <div>
     <button class="gg-link" id="gg-export">导出存档</button>
     <button class="gg-link" id="gg-import">导入存档</button>
